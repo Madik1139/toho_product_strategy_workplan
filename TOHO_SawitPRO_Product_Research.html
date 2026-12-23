@@ -1,0 +1,2706 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TOHO × SawitPRO — Riset Produk &amp; Analisis Kesenjangan Strategis | PT Satunol MikroSistem</title>
+  <style>
+    /* ============================================================
+       DESIGN SYSTEM — Industrial IoT × Palm Oil Plantation Identity
+       Palette: Deep Forest Green, Forest Green, Palm, Brass Accent,
+                Neutral White & Subtle Sage Gray (Offline-Safe Fonts)
+       ============================================================ */
+    :root {
+      --forest-950: #081c14;
+      --forest-900: #0d2b1f;
+      --forest-800: #133e2d;
+      --forest-700: #1b543c;
+      --palm-600:   #247150;
+      --palm-500:   #2f8a62;
+      --palm-100:   #e5f2eb;
+      --palm-050:   #f2f8f5;
+
+      --brass-700:  #8a5f10;
+      --brass-500:  #c58e26;
+      --brass-400:  #d9a841;
+      --brass-100:  #faf1dc;
+
+      --white:      #ffffff;
+      --canvas:     #f1f4f2;
+      --surface-alt:#f7f9f7;
+      --line:       #d5ddd8;
+      --line-strong:#b9c7bf;
+      --ink:        #16221c;
+      --ink-sec:    #3c4d44;
+      --ink-muted:  #5b6c63;
+
+      /* Status / Verification Colors (WCAG AA compliant) */
+      --st-avail-bg: #e4f3eb; --st-avail-tx: #12613b; --st-avail-bd: #a8d8be;
+      --st-part-bg:  #fdf3dc; --st-part-tx:  #825300; --st-part-bd:  #ebd092;
+      --st-none-bg:  #eceff1; --st-none-tx:  #495660; --st-none-bd:  #cfd7dc;
+      --st-exist-bg: #e6f0fa; --st-exist-tx: #0d4f8b; --st-exist-bd: #adcce8;
+      --st-plan-bg:  #f5ebf7; --st-plan-tx:  #662c7a; --st-plan-bd:  #d6b7e0;
+      --st-risk-bg:  #fdecea; --st-risk-tx:  #9b241d; --st-risk-bd:  #f0b8b3;
+
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-sm: 0 2px 8px rgba(13, 43, 31, 0.06);
+      --shadow-md: 0 8px 24px rgba(13, 43, 31, 0.09);
+      --font-sans: 'Segoe UI', 'Inter', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      font-family: var(--font-sans);
+      background: var(--canvas);
+      color: var(--ink);
+      line-height: 1.48;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--palm-600); text-decoration: none; border-bottom: 1px dotted rgba(36, 113, 80, 0.45); }
+    a:hover { color: var(--forest-900); border-bottom-style: solid; }
+
+    /* ================= TOP NAVIGATION BAR ================= */
+    .topbar {
+      position: sticky; top: 0; z-index: 120;
+      height: 56px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 0 18px;
+      background: var(--forest-900);
+      color: var(--white);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px; min-width: 0;
+    }
+    .brand-mark {
+      width: 32px; height: 32px; border-radius: 7px;
+      background: var(--brass-500); color: var(--forest-950);
+      display: grid; place-items: center;
+      font-weight: 800; font-size: 13px; letter-spacing: 0.02em;
+      flex-shrink: 0;
+    }
+    .brand-text { min-width: 0; }
+    .brand-title {
+      font-size: 13.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      line-height: 1.2;
+    }
+    .brand-sub {
+      font-size: 11px; color: rgba(255,255,255,0.68); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    .controls {
+      display: flex; align-items: center; gap: 6px; flex-shrink: 0;
+    }
+    .btn {
+      appearance: none;
+      background: rgba(255,255,255,0.08);
+      color: var(--white);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 7px;
+      padding: 6px 10px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+    .btn:hover { background: rgba(255,255,255,0.16); border-color: rgba(255,255,255,0.34); }
+    .btn:focus-visible { outline: 2px solid var(--brass-400); outline-offset: 2px; }
+    .btn:disabled { opacity: 0.36; cursor: not-allowed; }
+    .btn.primary { background: var(--brass-500); border-color: var(--brass-500); color: var(--forest-950); }
+    .btn.primary:hover { background: var(--brass-400); border-color: var(--brass-400); }
+    .counter-btn {
+      background: rgba(255,255,255,0.06);
+      color: var(--brass-400);
+      border: 1px solid rgba(217,168,65,0.38);
+      border-radius: 7px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      min-width: 68px;
+      text-align: center;
+    }
+    .counter-btn:hover { background: rgba(217,168,65,0.14); }
+
+    .progress-rail {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
+      background: rgba(255,255,255,0.1);
+    }
+    .progress-bar {
+      height: 100%; width: 4.16%;
+      background: linear-gradient(90deg, var(--palm-500), var(--brass-400));
+      transition: width 0.22s ease;
+    }
+
+    /* ================= TOC DRAWER ================= */
+    .toc-backdrop {
+      position: fixed; inset: 0; z-index: 200;
+      background: rgba(8, 28, 20, 0.56);
+      display: none; justify-content: flex-end;
+      backdrop-filter: blur(2px);
+    }
+    .toc-backdrop.open { display: flex; }
+    .toc-panel {
+      width: min(410px, 94vw); height: 100%;
+      background: var(--white);
+      border-left: 1px solid var(--line);
+      display: flex; flex-direction: column;
+      box-shadow: -12px 0 36px rgba(8, 28, 20, 0.22);
+    }
+    .toc-header {
+      padding: 16px 18px;
+      background: var(--forest-900);
+      color: var(--white);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .toc-header h2 { margin: 0; font-size: 15px; font-weight: 700; }
+    .toc-list {
+      overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 5px;
+    }
+    .toc-item {
+      width: 100%; text-align: left;
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px 11px;
+      display: flex; align-items: flex-start; gap: 10px;
+      cursor: pointer; font-family: inherit;
+      transition: border-color 0.12s ease, background 0.12s ease;
+    }
+    .toc-item:hover { border-color: var(--palm-500); background: var(--palm-050); }
+    .toc-item.current { border-color: var(--forest-800); background: var(--palm-100); }
+    .toc-num {
+      font-size: 11px; font-weight: 800; color: var(--forest-800);
+      background: var(--white); border: 1px solid var(--line-strong);
+      border-radius: 5px; padding: 2px 6px; font-variant-numeric: tabular-nums;
+      flex-shrink: 0; margin-top: 1px;
+    }
+    .toc-item.current .toc-num { background: var(--forest-900); color: var(--brass-400); border-color: var(--forest-900); }
+    .toc-title { display: block; font-size: 12.5px; font-weight: 700; color: var(--ink); line-height: 1.25; }
+    .toc-group { display: block; font-size: 11px; color: var(--ink-muted); margin-top: 1px; }
+
+    /* ================= DECK & SLIDE SHELL ================= */
+    .deck {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 18px 18px 34px;
+    }
+    .slide {
+      display: none;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      min-height: min(760px, calc(100vh - 96px));
+      flex-direction: column;
+    }
+    .slide.active { display: flex; }
+    body.view-all .slide {
+      display: flex;
+      margin-bottom: 28px;
+      min-height: auto;
+    }
+    body.view-all .step-only { display: none !important; }
+
+    /* Slide Header */
+    .s-head {
+      padding: 18px 26px 14px;
+      border-bottom: 1px solid var(--line);
+      background: var(--white);
+      position: relative;
+    }
+    .s-head::before {
+      content: "";
+      position: absolute; left: 0; top: 0; bottom: 0; width: 5px;
+      background: var(--forest-800);
+    }
+    .s-meta {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      flex-wrap: wrap; margin-bottom: 6px;
+    }
+    .s-kicker {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 12px; font-weight: 600; color: var(--palm-600);
+    }
+    .s-num-badge {
+      font-variant-numeric: tabular-nums;
+      font-size: 11px; font-weight: 700;
+      padding: 2px 7px; border-radius: 5px;
+      background: var(--forest-900); color: var(--brass-400);
+    }
+    .s-title {
+      margin: 0;
+      font-size: clamp(1.32rem, 2.05vw, 1.85rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--forest-950);
+    }
+    .s-assertion {
+      margin: 5px 0 0;
+      font-size: 13.5px;
+      color: var(--ink-sec);
+      max-width: 960px;
+    }
+
+    .s-body {
+      padding: 18px 26px 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .s-foot {
+      margin-top: auto;
+      padding: 9px 26px;
+      background: var(--surface-alt);
+      border-top: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      flex-wrap: wrap;
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+    .s-foot-sources {
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    .s-foot-sources strong { color: var(--ink-sec); }
+
+    /* ================= COVER SLIDE ================= */
+    .slide.cover {
+      background: linear-gradient(135deg, var(--forest-950) 0%, var(--forest-900) 58%, #154531 100%);
+      color: var(--white);
+      border-color: var(--forest-800);
+    }
+    .cover-wrap {
+      flex: 1;
+      padding: 40px 44px;
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .cover-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.09);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 999px;
+      padding: 5px 13px;
+      font-size: 12px; font-weight: 600; color: var(--brass-400);
+      margin-bottom: 18px;
+    }
+    .cover-title {
+      margin: 0 0 14px;
+      font-size: clamp(2rem, 3.6vw, 3.05rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      color: var(--white);
+    }
+    .cover-sub {
+      margin: 0 0 26px;
+      font-size: 16px;
+      color: rgba(255,255,255,0.82);
+      max-width: 600px;
+      line-height: 1.5;
+    }
+    .cover-meta-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
+      border-top: 1px solid rgba(255,255,255,0.16);
+      padding-top: 18px;
+      max-width: 660px;
+    }
+    .cm-label { font-size: 11px; color: rgba(255,255,255,0.62); display: block; margin-bottom: 3px; }
+    .cm-val { font-size: 13px; font-weight: 600; color: var(--white); }
+    .cover-graphic {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .cover-footer {
+      padding: 12px 44px;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 11.5px; color: rgba(255,255,255,0.68);
+      gap: 12px; flex-wrap: wrap;
+    }
+
+    /* ================= EVIDENCE & STATUS BADGES ================= */
+    .tag-row { display: inline-flex; gap: 5px; flex-wrap: wrap; }
+    .etag {
+      display: inline-flex; align-items: center;
+      font-size: 10.5px; font-weight: 700;
+      padding: 2px 8px; border-radius: 999px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .etag.public { background: var(--st-avail-bg); color: var(--st-avail-tx); border-color: var(--st-avail-bd); }
+    .etag.claim  { background: var(--st-part-bg);  color: var(--st-part-tx);  border-color: var(--st-part-bd); }
+    .etag.obs    { background: #e8f4f8; color: #0e5a72; border-color: #b4dce8; }
+    .etag.base   { background: var(--st-exist-bg); color: var(--st-exist-tx); border-color: var(--st-exist-bd); }
+    .etag.infer  { background: var(--st-plan-bg);  color: var(--st-plan-tx);  border-color: var(--st-plan-bd); }
+    .etag.unver  { background: var(--st-none-bg);  color: var(--st-none-tx);  border-color: var(--st-none-bd); }
+    .etag.rec    { background: var(--brass-100);   color: var(--brass-700);   border-color: #e4cc91; }
+    .etag.risk   { background: var(--st-risk-bg);  color: var(--st-risk-tx);  border-color: var(--st-risk-bd); }
+
+    .st {
+      display: inline-block; font-size: 10.5px; font-weight: 700;
+      padding: 2px 7px; border-radius: 5px; white-space: nowrap;
+      border: 1px solid transparent;
+    }
+    .st.avail { background: var(--st-avail-bg); color: var(--st-avail-tx); border-color: var(--st-avail-bd); }
+    .st.part  { background: var(--st-part-bg);  color: var(--st-part-tx);  border-color: var(--st-part-bd); }
+    .st.none  { background: var(--st-none-bg);  color: var(--st-none-tx);  border-color: var(--st-none-bd); }
+    .st.exist { background: var(--st-exist-bg); color: var(--st-exist-tx); border-color: var(--st-exist-bd); }
+    .st.plan  { background: var(--st-plan-bg);  color: var(--st-plan-tx);  border-color: var(--st-plan-bd); }
+    .st.p1    { background: var(--forest-900);  color: var(--brass-400); }
+    .st.p2    { background: var(--palm-100);    color: var(--forest-800); border-color: #a8d8be; }
+    .st.p3    { background: var(--st-none-bg);  color: var(--st-none-tx); border-color: var(--st-none-bd); }
+    .st.hold  { background: var(--st-risk-bg);  color: var(--st-risk-tx); border-color: var(--st-risk-bd); }
+
+    /* ================= LAYOUT UTILITIES ================= */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .grid-60-40 { display: grid; grid-template-columns: 1.48fr 1fr; gap: 14px; }
+    .grid-40-60 { display: grid; grid-template-columns: 1fr 1.48fr; gap: 14px; }
+    .grid-55-45 { display: grid; grid-template-columns: 1.22fr 1fr; gap: 14px; }
+
+    .panel {
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+    .panel.white { background: var(--white); }
+    .panel.forest {
+      background: var(--forest-900);
+      color: var(--white);
+      border-color: var(--forest-800);
+    }
+    .panel.forest .p-title { color: var(--brass-400); }
+    .panel.forest .muted { color: rgba(255,255,255,0.75); }
+    .panel.forest a { color: var(--brass-400); }
+    .panel.accent-green { border-top: 3px solid var(--palm-600); }
+    .panel.accent-brass { border-top: 3px solid var(--brass-500); }
+    .panel.accent-left-green { border-left: 4px solid var(--palm-600); }
+    .panel.accent-left-brass { border-left: 4px solid var(--brass-500); }
+
+    .p-title {
+      font-size: 12.5px; font-weight: 700; color: var(--forest-900);
+      margin: 0 0 8px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .muted { color: var(--ink-muted); }
+    .small { font-size: 11.5px; }
+
+    .callout {
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      line-height: 1.45;
+      border: 1px solid var(--line);
+      background: var(--palm-050);
+      border-left: 4px solid var(--palm-600);
+    }
+    .callout.brass { background: var(--brass-100); border-color: #e4cc91; border-left-color: var(--brass-500); }
+    .callout.neutral { background: #f3f5f6; border-color: #d4dce0; border-left-color: #5b6b75; }
+    .callout.forest { background: var(--forest-900); color: var(--white); border-color: var(--forest-800); border-left-color: var(--brass-500); }
+
+    /* Lists */
+    .b-list {
+      margin: 0; padding-left: 17px;
+      display: flex; flex-direction: column; gap: 5px;
+      font-size: 12.5px; color: var(--ink-sec);
+    }
+    .b-list strong { color: var(--ink); }
+    .panel.forest .b-list { color: rgba(255,255,255,0.86); }
+    .panel.forest .b-list strong { color: var(--white); }
+
+    /* Stat strips */
+    .stat-row {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
+    }
+    .stat-box {
+      background: var(--white); border: 1px solid var(--line);
+      border-radius: var(--radius-sm); padding: 10px 12px;
+      border-top: 3px solid var(--forest-800);
+    }
+    .stat-box.brass { border-top-color: var(--brass-500); }
+    .stat-val { font-size: 18px; font-weight: 700; color: var(--forest-950); font-variant-numeric: tabular-nums; line-height: 1.2; }
+    .stat-lbl { font-size: 11px; color: var(--ink-muted); margin-top: 2px; }
+
+    /* Tables */
+    .tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--white); }
+    table.tbl {
+      width: 100%; border-collapse: collapse; font-size: 11.7px;
+    }
+    table.tbl.dense { font-size: 10.7px; }
+    table.tbl.dense th, table.tbl.dense td { padding: 5.5px 7px; }
+    table.tbl th {
+      background: var(--forest-900);
+      color: var(--white);
+      text-align: left;
+      padding: 7.5px 9px;
+      font-weight: 600;
+      font-size: 11px;
+      border-bottom: 1px solid var(--forest-800);
+      vertical-align: bottom;
+    }
+    table.tbl td {
+      padding: 6.5px 9px;
+      border-bottom: 1px solid #e4eae6;
+      vertical-align: top;
+      color: var(--ink-sec);
+    }
+    table.tbl tr:nth-child(even) td { background: #f9fbf9; }
+    table.tbl tr:last-child td { border-bottom: none; }
+    table.tbl td strong { color: var(--ink); }
+
+    /* Filter Chips (Interactive) */
+    .filter-bar {
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    }
+    .fchip {
+      background: var(--surface-alt);
+      border: 1px solid var(--line-strong);
+      color: var(--ink-sec);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11px; font-weight: 600;
+      cursor: pointer; font-family: inherit;
+    }
+    .fchip:hover { border-color: var(--palm-600); color: var(--forest-900); }
+    .fchip.active { background: var(--forest-900); color: var(--brass-400); border-color: var(--forest-900); }
+    .row-hidden { display: none !important; }
+
+    /* Flow / Step Strips */
+    .flow-strip {
+      display: flex; align-items: stretch; gap: 6px; flex-wrap: nowrap;
+    }
+    .flow-step {
+      flex: 1;
+      background: var(--white); border: 1px solid var(--line);
+      border-top: 3px solid var(--palm-600);
+      border-radius: var(--radius-sm);
+      padding: 9px 10px;
+      font-size: 11.5px;
+      min-width: 0;
+    }
+    .flow-step strong { display: block; font-size: 12px; color: var(--forest-950); margin-bottom: 2px; }
+    .flow-arrow { display: grid; place-items: center; color: var(--palm-600); font-weight: 700; font-size: 14px; flex-shrink: 0; }
+
+    /* Key-value lines */
+    .kv-item {
+      display: flex; gap: 10px; align-items: flex-start;
+      padding: 7px 10px;
+      background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-sm);
+      font-size: 12px;
+    }
+    .kv-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--palm-600);
+      margin-top: 5px; flex-shrink: 0;
+    }
+    .kv-dot.brass { background: var(--brass-500); }
+    .kv-dot.gray { background: #7b8a93; }
+
+    /* Numbered executive cards (only for true sequences / Q1-Q8) */
+    .q-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    .q-card {
+      background: var(--surface-alt); border: 1px solid var(--line);
+      border-radius: var(--radius-sm); padding: 9px 12px;
+      display: flex; gap: 10px; align-items: flex-start;
+    }
+    .q-badge {
+      font-size: 11px; font-weight: 800; color: var(--brass-400); background: var(--forest-900);
+      border-radius: 5px; padding: 2px 6px; flex-shrink: 0; margin-top: 1px;
+      font-variant-numeric: tabular-nums;
+    }
+    .q-card h4 { margin: 0 0 2px; font-size: 12px; color: var(--forest-950); }
+    .q-card p { margin: 0; font-size: 11.5px; color: var(--ink-sec); line-height: 1.4; }
+
+    /* Decision Cards */
+    .dec-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px; }
+    .dec-card {
+      background: var(--white); border: 1px solid var(--line); border-top: 4px solid var(--brass-500);
+      border-radius: var(--radius-sm); padding: 12px 13px;
+    }
+    .dec-card h4 { margin: 0 0 5px; font-size: 12.5px; color: var(--forest-950); }
+    .dec-card p { margin: 0 0 6px; font-size: 11.5px; color: var(--ink-sec); }
+    .dec-opt { font-size: 11px; background: var(--palm-050); border: 1px solid #cce3d7; padding: 5px 8px; border-radius: 5px; color: var(--forest-900); }
+
+    /* SVG wrapper */
+    .svg-box {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 10px;
+      overflow-x: auto;
+    }
+    .svg-box svg { display: block; width: 100%; height: auto; }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 1040px) {
+      .cover-wrap, .grid-2, .grid-3, .grid-4, .grid-60-40, .grid-40-60, .grid-55-45,
+      .stat-row, .q-grid, .dec-grid { grid-template-columns: 1fr; }
+      .flow-strip { flex-direction: column; }
+      .flow-arrow { transform: rotate(90deg); }
+      .cover-wrap { padding: 28px 22px; }
+      .cover-footer { padding: 12px 22px; }
+      .brand-sub { display: none; }
+    }
+    @media (max-width: 720px) {
+      .topbar { padding: 0 10px; height: auto; min-height: 54px; flex-wrap: wrap; padding-top: 6px; padding-bottom: 8px; }
+      .controls { width: 100%; justify-content: space-between; flex-wrap: wrap; }
+      .s-head, .s-body, .s-foot { padding-left: 14px; padding-right: 14px; }
+      .btn-lbl-hide { display: none; }
+    }
+
+    /* ================= DOCUMENT MODE (A4 PORTRAIT REPORT) ================= */
+    .doc-banner, .doc-cover-page, .doc-toc-page, .doc-end-note { display: none; }
+
+    body.doc-mode { background: #e3e9e5; }
+    body.doc-mode .step-only,
+    body.doc-mode #btn-view,
+    body.doc-mode #btn-fs,
+    body.doc-mode #counter { display: none !important; }
+    body.doc-mode #btn-doc {
+      background: var(--brass-500);
+      border-color: var(--brass-500);
+      color: var(--forest-950);
+    }
+    body.doc-mode .progress-rail { display: none; }
+
+    body.doc-mode .deck {
+      max-width: 840px;
+      margin: 22px auto 48px;
+      padding: 0;
+    }
+
+    body.doc-mode .doc-banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      background: var(--forest-900); color: var(--white);
+      border-radius: 10px; padding: 10px 16px; margin-bottom: 18px;
+      box-shadow: var(--shadow-sm); font-size: 12px;
+    }
+    body.doc-mode .doc-banner strong { color: var(--brass-400); }
+    body.doc-mode .doc-banner-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    /* Dedicated A4 Document Cover Page */
+    body.doc-mode .doc-cover-page {
+      display: flex; flex-direction: column; justify-content: space-between;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 22px;
+      min-height: 1060px;
+      overflow: hidden;
+      page-break-after: always;
+      break-after: page;
+    }
+    .doc-cover-hero {
+      background: linear-gradient(140deg, var(--forest-950) 0%, var(--forest-900) 68%, #1a4f38 100%);
+      color: var(--white);
+      padding: 58px 50px 48px;
+      border-bottom: 5px solid var(--brass-500);
+    }
+    .doc-cover-kicker {
+      display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.04em;
+      color: var(--brass-400); background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.18); border-radius: 999px;
+      padding: 5px 14px; margin-bottom: 22px;
+    }
+    .doc-cover-title {
+      margin: 0 0 16px; font-size: 34px; line-height: 1.15; font-weight: 700;
+      letter-spacing: -0.02em; color: var(--white);
+    }
+    .doc-cover-sub {
+      margin: 0; font-size: 15px; line-height: 1.55; color: rgba(255,255,255,0.84);
+      max-width: 640px;
+    }
+    .doc-cover-body { padding: 36px 50px; flex: 1; display: flex; flex-direction: column; gap: 24px; }
+    .doc-meta-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    .doc-meta-table td { padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .doc-meta-table td:first-child { width: 32%; font-weight: 700; color: var(--forest-900); background: var(--surface-alt); }
+    .doc-exec-box {
+      background: var(--palm-050); border: 1px solid #c6ddd0; border-left: 4px solid var(--palm-600);
+      border-radius: 8px; padding: 16px 20px;
+    }
+    .doc-exec-box h3 { margin: 0 0 8px; font-size: 13px; color: var(--forest-950); }
+    .doc-exec-box ul { margin: 0; padding-left: 18px; font-size: 12.5px; color: var(--ink-sec); display: flex; flex-direction: column; gap: 6px; }
+    .doc-cover-foot {
+      padding: 16px 50px; background: var(--surface-alt); border-top: 1px solid var(--line);
+      display: flex; justify-content: space-between; font-size: 11px; color: var(--ink-muted); gap: 12px; flex-wrap: wrap;
+    }
+
+    /* Dedicated A4 Document TOC Page */
+    body.doc-mode .doc-toc-page {
+      display: block;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      box-shadow: var(--shadow-md);
+      padding: 40px 46px;
+      margin-bottom: 22px;
+      page-break-after: always;
+      break-after: page;
+    }
+    .doc-toc-head {
+      border-bottom: 2px solid var(--forest-900);
+      padding-bottom: 10px; margin-bottom: 18px;
+      display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+    }
+    .doc-toc-head h2 { margin: 0; font-size: 20px; color: var(--forest-950); }
+    .doc-toc-head span { font-size: 11.5px; color: var(--ink-muted); }
+    .doc-toc-grid { display: flex; flex-direction: column; gap: 4px; }
+    .doc-toc-group {
+      margin-top: 10px; margin-bottom: 3px;
+      font-size: 10.5px; font-weight: 700; color: var(--palm-600);
+      border-bottom: 1px solid var(--line); padding-bottom: 2px;
+    }
+    .doc-toc-row {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+      padding: 3.5px 4px; font-size: 12px; color: var(--ink);
+      border-bottom: 1px dotted #dfe6e2; text-decoration: none;
+    }
+    .doc-toc-row:hover { background: var(--palm-050); border-bottom-style: solid; }
+    .doc-toc-row-left { display: flex; gap: 10px; align-items: baseline; }
+    .doc-toc-num { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--forest-800); min-width: 24px; font-size: 11.5px; }
+    .doc-toc-tag { font-size: 10px; color: var(--ink-muted); white-space: nowrap; }
+
+    /* Hide Slide 01 cover in doc-mode (replaced by A4 doc cover) */
+    body.doc-mode .slide.cover { display: none !important; }
+
+    /* Transform slides into clean flowing A4 document sections */
+    body.doc-mode .slide {
+      display: block !important;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      box-shadow: var(--shadow-sm);
+      min-height: auto;
+      margin: 0 0 18px 0;
+      overflow: visible;
+      page-break-after: auto;
+      break-after: auto;
+      break-inside: auto;
+    }
+    body.doc-mode .s-head {
+      padding: 20px 30px 12px;
+      border-bottom: 1.5px solid var(--forest-900);
+      background: var(--white);
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    body.doc-mode .s-head::before { width: 4px; background: var(--brass-500); }
+    body.doc-mode .s-title { font-size: 18px; line-height: 1.25; }
+    body.doc-mode .s-assertion { font-size: 12.2px; color: var(--ink-sec); margin-top: 5px; }
+    body.doc-mode .s-body { padding: 16px 30px 14px; gap: 12px; }
+    body.doc-mode .s-foot {
+      padding: 8px 30px; font-size: 10px; background: var(--surface-alt);
+      border-top: 1px solid var(--line);
+      break-inside: avoid;
+    }
+
+    /* Portrait-friendly grids in doc-mode */
+    body.doc-mode .grid-60-40,
+    body.doc-mode .grid-40-60,
+    body.doc-mode .grid-55-45,
+    body.doc-mode .grid-3,
+    body.doc-mode .q-grid { grid-template-columns: 1fr; gap: 10px; }
+    body.doc-mode .grid-4,
+    body.doc-mode .stat-row,
+    body.doc-mode .dec-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    body.doc-mode .grid-2 { grid-template-columns: 1fr 1fr; gap: 10px; }
+    body.doc-mode .flow-strip {
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px;
+    }
+    body.doc-mode .flow-arrow { display: none; }
+    body.doc-mode .flow-step { font-size: 10.5px; padding: 7px 8px; }
+    body.doc-mode .flow-step strong { font-size: 11px; }
+
+    /* Always show all table rows & hide interactive filters in doc-mode */
+    body.doc-mode .filter-bar { display: none !important; }
+    body.doc-mode .row-hidden { display: table-row !important; }
+    body.doc-mode .tbl-wrap { overflow-x: visible; border-color: #c8d3cd; }
+    body.doc-mode table.tbl { font-size: 10.6px; width: 100%; }
+    body.doc-mode table.tbl th, body.doc-mode table.tbl td { padding: 5.5px 7px; overflow-wrap: break-word; }
+    body.doc-mode table.tbl.dense { font-size: 9.8px; }
+    body.doc-mode table.tbl.dense th, body.doc-mode table.tbl.dense td { padding: 4.5px 6px; }
+    body.doc-mode thead { display: table-header-group; }
+    body.doc-mode tr, body.doc-mode .panel, body.doc-mode .callout,
+    body.doc-mode .stat-row, body.doc-mode .svg-box, body.doc-mode .q-card,
+    body.doc-mode .dec-card, body.doc-mode .kv-item {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    body.doc-mode .svg-box { overflow: visible; padding: 8px; }
+    body.doc-mode .doc-end-note {
+      display: block; text-align: center; font-size: 11px; color: var(--ink-muted);
+      padding: 16px 0 6px; border-top: 1px solid var(--line-strong); margin-top: 10px;
+    }
+    body.doc-mode .doc-page-break-before {
+      page-break-before: always;
+      break-before: page;
+    }
+
+    /* ================= PRINT / PDF EXPORT ================= */
+    @media print {
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      body { background: var(--white) !important; }
+      .topbar, .toc-backdrop, .filter-bar, .doc-banner { display: none !important; }
+      .deck { max-width: none !important; padding: 0 !important; margin: 0 !important; }
+      .row-hidden { display: table-row !important; }
+      a { text-decoration: none; color: var(--forest-800); border: none; }
+
+      /* Presentation Mode Print (A4 Landscape: 1 slide per page) */
+      body:not(.doc-mode) .slide {
+        display: flex !important;
+        box-shadow: none !important;
+        border: 1px solid var(--line-strong) !important;
+        border-radius: 6px !important;
+        overflow: visible !important;
+        min-height: 185mm !important;
+        max-height: none !important;
+        margin: 0 0 8mm 0 !important;
+        page-break-after: always !important;
+        break-after: page !important;
+        break-inside: avoid !important;
+      }
+      body:not(.doc-mode) .slide:last-child { page-break-after: auto !important; break-after: auto !important; }
+      body:not(.doc-mode) .s-body { gap: 9px; padding: 12px 18px; }
+      body:not(.doc-mode) .s-head { padding: 12px 18px 10px; }
+      body:not(.doc-mode) .s-title { font-size: 1.25rem; }
+      body:not(.doc-mode) .s-assertion { font-size: 11.5px; }
+      body:not(.doc-mode) table.tbl { font-size: 9.2px; }
+      body:not(.doc-mode) table.tbl th, body:not(.doc-mode) table.tbl td { padding: 4px 6px; }
+      body:not(.doc-mode) table.tbl.dense { font-size: 8.6px; }
+      body:not(.doc-mode) table.tbl.dense th, body:not(.doc-mode) table.tbl.dense td { padding: 3.5px 5px; }
+      body:not(.doc-mode) .b-list, body:not(.doc-mode) .callout, body:not(.doc-mode) .kv-item { font-size: 10px; }
+
+      /* Document Mode Print (A4 Portrait: Clean Executive Report) */
+      body.doc-mode .doc-cover-page {
+        box-shadow: none !important; border: none !important; border-radius: 0 !important;
+        margin: 0 !important; min-height: 266mm !important;
+      }
+      body.doc-mode .doc-cover-hero { padding: 26mm 14mm 18mm !important; }
+      body.doc-mode .doc-cover-body { padding: 12mm 14mm !important; }
+      body.doc-mode .doc-cover-foot { padding: 6mm 14mm !important; }
+      body.doc-mode .doc-toc-page {
+        box-shadow: none !important; border: none !important; border-radius: 0 !important;
+        padding: 4mm 4mm 0 !important; margin: 0 !important;
+      }
+      body.doc-mode .slide {
+        box-shadow: none !important; border: none !important;
+        border-bottom: 1px solid #d5ddd8 !important;
+        border-radius: 0 !important;
+        margin: 0 0 8mm 0 !important;
+        padding: 0 0 3mm 0 !important;
+      }
+      body.doc-mode .slide:last-of-type { border-bottom: none !important; }
+      body.doc-mode .s-head { padding: 3mm 2mm 2.5mm !important; }
+      body.doc-mode .s-title { font-size: 14pt !important; }
+      body.doc-mode .s-assertion { font-size: 9pt !important; }
+      body.doc-mode .s-body { padding: 3.5mm 2mm 3mm !important; gap: 3mm !important; }
+      body.doc-mode .s-foot { padding: 2mm 2mm !important; font-size: 7.5pt !important; background: transparent !important; }
+      body.doc-mode table.tbl { font-size: 8pt !important; table-layout: auto !important; }
+      body.doc-mode table.tbl th, body.doc-mode table.tbl td { padding: 3pt 4pt !important; line-height: 1.28 !important; overflow-wrap: break-word !important; }
+      body.doc-mode table.tbl.dense { font-size: 7.1pt !important; }
+      body.doc-mode table.tbl.dense th, body.doc-mode table.tbl.dense td { padding: 2.5pt 3pt !important; overflow-wrap: anywhere !important; }
+      body.doc-mode .b-list, body.doc-mode .callout, body.doc-mode .kv-item, body.doc-mode .panel p { font-size: 8.4pt !important; line-height: 1.4 !important; }
+      body.doc-mode .st, body.doc-mode .etag { font-size: 7pt !important; padding: 1pt 4.5pt !important; }
+      body.doc-mode .panel { padding: 7pt 9pt !important; }
+      body.doc-mode .stat-val { font-size: 12pt !important; }
+      body.doc-mode .doc-end-note { font-size: 8pt !important; }
+    }
+  </style>
+  <style id="dynamic-page-style">@media print { @page { size: A4 landscape; margin: 8mm; } }</style>
+</head>
+<body>
+
+  <!-- ==================== TOP NAVIGATION BAR ==================== -->
+  <header class="topbar" role="banner">
+    <div class="brand">
+      <div class="brand-mark">TH</div>
+      <div class="brand-text">
+        <div class="brand-title">TOHO × SawitPRO Product Research</div>
+        <div class="brand-sub">PT Satunol MikroSistem · Presentasi Strategis Manajemen</div>
+      </div>
+    </div>
+    <nav class="controls" aria-label="Navigasi presentasi">
+      <button type="button" class="btn" id="btn-toc" title="Daftar Slide (M)">☰ <span class="btn-lbl-hide">Daftar Isi</span></button>
+      <button type="button" class="btn" id="btn-doc" title="Mode Dokumen A4 Portrait untuk Cetak PDF (D)">▤ <span class="btn-lbl-hide">Mode Dokumen</span></button>
+      <button type="button" class="btn" id="btn-view" title="Tampilkan Semua Slide (V)">⊞ <span class="btn-lbl-hide">Semua Slide</span></button>
+      <button type="button" class="btn" id="btn-fs" title="Mode Layar Penuh (F)">⛶ <span class="btn-lbl-hide">Fullscreen</span></button>
+      <button type="button" class="btn" id="btn-print" title="Cetak / Simpan sebagai PDF">⎙ <span class="btn-lbl-hide">PDF</span></button>
+      <button type="button" class="counter-btn" id="counter" title="Klik untuk memilih slide">01 / 24</button>
+      <button type="button" class="btn step-only" id="btn-prev" title="Slide Sebelumnya (←)">←</button>
+      <button type="button" class="btn primary step-only" id="btn-next" title="Slide Berikutnya (→)">→</button>
+    </nav>
+    <div class="progress-rail" aria-hidden="true"><div class="progress-bar" id="progress"></div></div>
+  </header>
+
+  <!-- ==================== TOC DRAWER ==================== -->
+  <div class="toc-backdrop" id="toc-backdrop" aria-hidden="true">
+    <aside class="toc-panel" role="dialog" aria-modal="true" aria-label="Daftar Isi Slide">
+      <div class="toc-header">
+        <h2>Daftar Isi (24 Slide)</h2>
+        <button type="button" class="btn" id="btn-toc-close" aria-label="Tutup daftar isi">✕</button>
+      </div>
+      <div class="toc-list" id="toc-list"></div>
+    </aside>
+  </div>
+
+  <!-- ==================== SLIDE DECK / DOCUMENT REPORT ==================== -->
+  <main class="deck" id="deck">
+
+    <!-- DOCUMENT MODE ONLY: Preview Toolbar -->
+    <div class="doc-banner" role="region" aria-label="Kontrol Mode Dokumen">
+      <div><strong>Mode Dokumen Aktif (A4 Portrait)</strong> — Tata letak dioptimalkan agar rapi saat dicetak atau disimpan sebagai PDF.</div>
+      <div class="doc-banner-actions">
+        <button type="button" class="btn primary" id="btn-doc-print">⎙ Cetak / Simpan PDF (A4)</button>
+        <button type="button" class="btn" id="btn-doc-back">← Kembali ke Slide</button>
+      </div>
+    </div>
+
+    <!-- DOCUMENT MODE ONLY: Executive Report Cover Page -->
+    <article class="doc-cover-page" aria-label="Sampul Laporan">
+      <div class="doc-cover-hero">
+        <div class="doc-cover-kicker">PT Satunol MikroSistem · Laporan Riset Produk &amp; Strategi</div>
+        <h1 class="doc-cover-title">TOHO × SawitPRO<br>Product Research &amp;<br>Strategic Gap Analysis</h1>
+        <p class="doc-cover-sub">Evaluasi komprehensif ekosistem digital, layanan agronomi, dan Smart IoT SawitPRO terhadap baseline strategi &amp; implementation work plan TOHO untuk menentukan posisi produk perkebunan kelapa sawit yang paling defensif dan layak secara komersial.</p>
+      </div>
+      <div class="doc-cover-body">
+        <table class="doc-meta-table">
+          <tbody>
+            <tr><td>Perusahaan / Penerima</td><td>Manajemen PT Satunol MikroSistem</td></tr>
+            <tr><td>Merek Produk Dievaluasi</td><td><strong>TOHO</strong> (Proprietary Industrial IoT Brand)</td></tr>
+            <tr><td>Dokumen Baseline Acuan</td><td>TOHO Product Strategy &amp; Implementation Work Plan (<code>index.html</code>, 21 Slide)</td></tr>
+            <tr><td>Subjek Riset Kompetitif</td><td>SawitPRO — PT Digital Sawit Pro (<code>sawitpro.id</code>, <code>iot.sawitpro.com</code>, Google Play)</td></tr>
+            <tr><td>Tanggal Akses Riset Publik</td><td>23 Desember 2026</td></tr>
+            <tr><td>Disiplin Verifikasi</td><td>Memisahkan Fakta Publik, Klaim Pemasaran, Observasi, Baseline TOHO, Inferensi Strategis, Belum Terverifikasi &amp; Rekomendasi</td></tr>
+          </tbody>
+        </table>
+        <div class="doc-exec-box">
+          <h3>Ringkasan Temuan Inti (Executive Snapshot)</h3>
+          <ul>
+            <li><strong>Cakupan SawitPRO:</strong> Kuat di aplikasi alur kerja kebun/RKH (<code>KebunPRO</code>, <code>TimPRO</code>), rantai pasok TBS (<code>AgenPRO</code>, <code>SupirPRO</code>, <code>KUDPRO</code>), agronomi lab (<code>Dokter Sawit</code>), toko pupuk, dan penawaran <em>Smart IoT</em> tanah/cuaca (spesifikasi teknis rinci belum publik).</li>
+            <li><strong>Rekomendasi Positioning TOHO:</strong> Hindari meniru aplikasi ERP kebun penuh atau marketplace pupuk. Posisikan TOHO sebagai <strong>Modular Field &amp; Asset Intelligence Platform</strong> (alat berat/ECU, rekonsiliasi BBM anti-sabotase, kualitas jalan IMU, gateway IP67/offline, &amp; API Enterprise).</li>
+            <li><strong>Langkah 90 Hari Berikutnya:</strong> Audit model ECU Hitachi/Komatsu &amp; BOM internal, eksekusi survei 12 area di <strong>Kebun Lae</strong>, rakit 5 set perangkat Pilot A (ECU+Fuel), dan rilis dokumentasi OpenAPI.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="doc-cover-foot">
+        <span>Dokumen Internal Manajemen · Format Cetak A4 Portrait</span>
+        <span>Catatan: Penomoran bagian (02–24) diselaraskan dengan nomor slide presentasi untuk memudahkan rujukan rapat.</span>
+      </div>
+    </article>
+
+    <!-- DOCUMENT MODE ONLY: Table of Contents Page -->
+    <nav class="doc-toc-page" aria-label="Daftar Isi Dokumen">
+      <div class="doc-toc-head">
+        <h2>Daftar Isi Laporan</h2>
+        <span>23 Bagian + Sampul · Ref. Slide 02–24</span>
+      </div>
+      <div class="doc-toc-grid" id="doc-toc-list"></div>
+    </nav>
+
+    <!-- SLIDE 01: COVER -->
+    <section class="slide cover active" data-title="Cover: TOHO × SawitPRO Product Research" data-group="Pendahuluan">
+      <div class="cover-wrap">
+        <div>
+          <div class="cover-pill">PT Satunol MikroSistem · Riset Kompetitif &amp; Strategi Produk</div>
+          <h1 class="cover-title">TOHO × SawitPRO<br>Product Research &amp;<br>Strategic Gap Analysis</h1>
+          <p class="cover-sub">Evaluasi ekosistem digital dan Smart IoT SawitPRO terhadap baseline strategi TOHO untuk menentukan posisi produk perkebunan sawit yang paling defensif, layak secara komersial, dan tervalidasi di Kebun Lae.</p>
+          <div class="cover-meta-grid">
+            <div><span class="cm-label">Baseline Acuan</span><span class="cm-val">TOHO Product Strategy &amp; Work Plan (21 Slide)</span></div>
+            <div><span class="cm-label">Subjek Riset</span><span class="cm-val">SawitPRO (PT Digital Sawit Pro)</span></div>
+            <div><span class="cm-label">Tanggal Akses Riset</span><span class="cm-val">23 Desember 2026</span></div>
+          </div>
+        </div>
+        <div class="cover-graphic" aria-hidden="true">
+          <svg viewBox="0 0 380 340" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="covGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#2f8a62" stop-opacity="0.35"/>
+                <stop offset="100%" stop-color="#c58e26" stop-opacity="0.22"/>
+              </linearGradient>
+            </defs>
+            <rect x="8" y="8" width="364" height="324" rx="12" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.12)"/>
+            <!-- Topographic plantation contour lines -->
+            <path d="M22 250 C90 210, 160 280, 240 230 S330 210, 358 245" fill="none" stroke="rgba(47,138,98,0.35)" stroke-width="1.2"/>
+            <path d="M22 276 C100 235, 175 305, 250 258 S335 240, 358 272" fill="none" stroke="rgba(47,138,98,0.25)" stroke-width="1.2"/>
+            <path d="M22 302 C110 268, 190 325, 265 286 S340 265, 358 296" fill="none" stroke="rgba(47,138,98,0.16)" stroke-width="1.2"/>
+            <!-- Two intersecting strategic domains -->
+            <circle cx="145" cy="140" r="88" fill="rgba(47,138,98,0.22)" stroke="#52b889" stroke-width="1.8"/>
+            <circle cx="235" cy="140" r="88" fill="rgba(197,142,38,0.16)" stroke="#d9a841" stroke-width="1.8"/>
+            <text x="115" y="128" fill="#ffffff" font-size="13" font-weight="700" text-anchor="middle">SawitPRO</text>
+            <text x="115" y="146" fill="rgba(255,255,255,0.78)" font-size="10" text-anchor="middle">Workflow · Apps</text>
+            <text x="115" y="160" fill="rgba(255,255,255,0.78)" font-size="10" text-anchor="middle">Agronomi · IoT</text>
+
+            <text x="268" y="128" fill="#ffffff" font-size="13" font-weight="700" text-anchor="middle">TOHO</text>
+            <text x="268" y="146" fill="rgba(255,255,255,0.78)" font-size="10" text-anchor="middle">Rugged Edge · ECU</text>
+            <text x="268" y="160" fill="rgba(255,255,255,0.78)" font-size="10" text-anchor="middle">Fuel · GNSS · IMU</text>
+
+            <circle cx="190" cy="140" r="28" fill="url(#covGrad)" stroke="#ffffff" stroke-width="1.2" stroke-dasharray="3 3"/>
+            <text x="190" y="137" fill="#fde3a7" font-size="9.5" font-weight="700" text-anchor="middle">Overlap</text>
+            <text x="190" y="149" fill="#ffffff" font-size="8.5" text-anchor="middle">Mapping/Off</text>
+
+            <!-- Signal nodes -->
+            <circle cx="70" cy="252" r="4" fill="#52b889"/>
+            <circle cx="190" cy="248" r="5" fill="#d9a841"/>
+            <circle cx="310" cy="236" r="4" fill="#52b889"/>
+            <line x1="70" y1="252" x2="190" y2="248" stroke="rgba(255,255,255,0.28)" stroke-dasharray="3 3"/>
+            <line x1="190" y1="248" x2="310" y2="236" stroke="rgba(255,255,255,0.28)" stroke-dasharray="3 3"/>
+            <text x="190" y="294" fill="rgba(255,255,255,0.82)" font-size="10.5" font-weight="600" text-anchor="middle">Tujuan: Temukan Ruang Diferensiasi Nyata</text>
+            <text x="190" y="311" fill="rgba(255,255,255,0.58)" font-size="9.5" text-anchor="middle">Bukan Meniru Fitur Kompetitor</text>
+          </svg>
+        </div>
+      </div>
+      <div class="cover-footer">
+        <span>Dokumen Internal Manajemen · Gunakan tombol ← → untuk navigasi, F untuk Layar Penuh, M untuk Daftar Isi</span>
+        <span>Konteks: Sektor Perkebunan Kelapa Sawit &amp; Peralatan Lapangan</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 02: RESEARCH OBJECTIVES & EVIDENCE DISCIPLINE -->
+    <section class="slide" data-title="Tujuan Riset &amp; Disiplin Bukti" data-group="Pendahuluan">
+      <div class="s-head">
+        <div class="s-meta">
+          <span class="s-kicker"><span class="s-num-badge">02</span> Pendahuluan</span>
+          <span class="tag-row"><span class="etag rec">Kerangka Riset</span></span>
+        </div>
+        <h2 class="s-title">Riset ini menguji strategi TOHO agar tidak membangun fitur yang sudah komoditas atau tidak dibutuhkan</h2>
+        <p class="s-assertion">Fokus utama bukan menyusun business plan baru, melainkan mengevaluasi baseline TOHO terhadap fakta publik SawitPRO dengan pemisahan label bukti yang ketat.</p>
+      </div>
+      <div class="s-body">
+        <div class="grid-55-45">
+          <div class="panel white accent-green">
+            <h3 class="p-title">Lima Pertanyaan Kunci untuk Manajemen</h3>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div class="kv-item"><span class="kv-dot"></span><div><strong>Cakupan &amp; Kekuatan SawitPRO:</strong> Seberapa luas produk digital, agronomi, dan Smart IoT SawitPRO saat ini?</div></div>
+              <div class="kv-item"><span class="kv-dot"></span><div><strong>Posisi Kompetitif TOHO:</strong> Di mana terjadi tumpang tindih fitur, dan di mana peluang diferensiasi perangkat keras/IoT Satunol?</div></div>
+              <div class="kv-item"><span class="kv-dot brass"></span><div><strong>Bangun vs Hindari:</strong> Apakah TOHO perlu aplikasi manajemen kebun lengkap, atau fokus sebagai <em>IoT &amp; Field Intelligence Platform</em>?</div></div>
+              <div class="kv-item"><span class="kv-dot brass"></span><div><strong>Validasi Kebun Lae:</strong> Area observasi apa yang harus diperdalam agar TOHO tidak mengembangkan fitur yang sia-sia?</div></div>
+              <div class="kv-item"><span class="kv-dot"></span><div><strong>Revisi Work Plan:</strong> Aktivitas apa yang dipertahankan, ditambahkan, ditunda, atau dihapus dalam roadmap 30–180 hari?</div></div>
+            </div>
+          </div>
+          <div class="panel">
+            <h3 class="p-title">Sistem Pelabelan Bukti (Digunakan di Seluruh Slide)</h3>
+            <div style="display:flex;flex-direction:column;gap:7px;">
+              <div class="kv-item" style="padding:5.5px 9px;"><span class="etag public">Fakta Publik</span><span class="small">Tercantum eksplisit di situs resmi, Google Play, atau profil legal.</span></div>
+              <div class="kv-item" style="padding:5.5px 9px;"><span class="etag claim">Klaim Pemasaran</span><span class="small">Angka/manfaat yang diklaim vendor, <strong>belum</strong> terverifikasi independen.</span></div>
+              <div class="kv-item" style="padding:5.5px 9px;"><span class="etag obs">Observasi</span><span class="small">Pola/analisis objektif dari struktur produk dan industri sawit.</span></div>
+              <div class="kv-item" style="padding:5.5px 9px;"><span class="etag base">Baseline TOHO</span><span class="small">Diambil langsung dari dokumen strategi <code>index.html</code>.</span></div>
+              <div class="kv-item" style="padding:5.5px 9px;"><span class="etag infer">Inferensi Strategis</span><span class="small">Kesimpulan analitis dari perbandingan bukti yang ada.</span></div>
+              <div class="kv-item" style="padding:5.5px 9px;"><span class="etag unver">Belum Terverifikasi</span><span class="small">Data/spesifikasi tidak ditemukan secara publik (bukan berarti tidak ada).</span></div>
+              <div class="kv-item" style="padding:5.5px 9px;"><span class="etag rec">Rekomendasi</span><span class="small">Usulan tindakan berbasis bukti untuk keputusan manajemen.</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="callout brass">
+          <strong>Catatan Metodologis Penting:</strong> Tidak ditemukannya sebuah fitur di situs resmi SawitPRO <strong>tidak boleh disimpulkan sebagai "SawitPRO tidak punya"</strong>. Seluruh ketiadaan bukti diberi status <em>"belum ditemukan informasi publik"</em> agar manajemen tidak salah membaca kekuatan kompetitor.
+        </div>
+      </div>
+      <div class="s-foot">
+        <div class="s-foot-sources"><strong>Baseline:</strong> index.html (TOHO Strategy, 21 Slide) · <strong>Sumber Riset:</strong> sawitpro.id, iot.sawitpro.com, Google Play PT Digital Sawit Pro</div>
+        <span>Akses: 23 Des 2026</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 03: TOHO STRATEGY BASELINE -->
+    <section class="slide" data-title="Baseline Strategi &amp; Work Plan TOHO" data-group="Baseline">
+      <div class="s-head">
+        <div class="s-meta">
+          <span class="s-kicker"><span class="s-num-badge">03</span> Baseline Internal</span>
+          <span class="tag-row"><span class="etag base">Baseline TOHO</span></span>
+        </div>
+        <h2 class="s-title">Kekuatan inti TOHO bertumpu pada hardware alat berat tahan ekstrem, offline-first, dan integrasi data</h2>
+        <p class="s-assertion">Baseline strategi sebelumnya sudah tepat menahan sensor tanah masif dan memprioritaskan ECU + Fuel sebagai produk jangkar.</p>
+      </div>
+      <div class="s-body">
+        <div class="stat-row">
+          <div class="stat-box"><div class="stat-val">2 Ready</div><div class="stat-lbl">TOHO EGS &amp; Connected Ops Cloud</div></div>
+          <div class="stat-box brass"><div class="stat-val">Tier 1</div><div class="stat-lbl">Engine/ECU + Fuel Monitoring (Go)</div></div>
+          <div class="stat-box"><div class="stat-val">Tier 2</div><div class="stat-lbl">Vibration Jalan &amp; Kebun Lae (Pilot)</div></div>
+          <div class="stat-box"><div class="stat-val">Tier 3</div><div class="stat-lbl">Vibration Bearing &amp; Sensor Tanah (Hold)</div></div>
+        </div>
+        <div class="grid-2">
+          <div class="panel white">
+            <h3 class="p-title">Aset Eksisting Satunol (Fakta Baseline)</h3>
+            <div class="tbl-wrap">
+              <table class="tbl">
+                <thead><tr><th>Aset / Modul</th><th>Kesiapan</th><th>Keunggulan Terverifikasi</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>2D/3D GNSS Guidance (EGS)</strong></td><td><span class="st exist">Ready</span></td><td>Presisi 10–20 mm, kompensasi kemiringan 20°</td></tr>
+                  <tr><td><strong>RTK &amp; NTRIP Base Station</strong></td><td><span class="st exist">Ready</span></td><td>Radio hingga 3 km; multi-GNSS; opsi 4G/LAN</td></tr>
+                  <tr><td><strong>IMU Sensors (6-Axis)</strong></td><td><span class="st exist">Ready</span></td><td>Akurasi sudut ±0,1°, IP67, tahan getaran</td></tr>
+                  <tr><td><strong>Power Protector</strong></td><td><span class="st exist">Ready</span></td><td>Proteksi lonjakan listrik alat berat tua/baru</td></tr>
+                  <tr><td><strong>EGS Tablet (Offline)</strong></td><td><span class="st exist">Ready</span></td><td>Operasi penuh tanpa sinyal, sinkronisasi later</td></tr>
+                  <tr><td><strong>Connected Ops Cloud</strong></td><td><span class="st exist">Ready</span></td><td>Multi-tenant, puluhan juta titik koordinat</td></tr>
+                  <tr><td><strong>ECU (Hitachi/Komatsu) &amp; Fuel</strong></td><td><span class="st part">Proto/Test</span></td><td>Daftar model teruji perlu konfirmasi internal</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="panel white">
+            <h3 class="p-title">Ringkasan 4 Segmen &amp; Rencana Kerja Sebelumnya</h3>
+            <div class="tbl-wrap">
+              <table class="tbl">
+                <thead><tr><th>Segmen Baseline</th><th>Produk Paling Cocok</th><th>Status Awal</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>A. Kontraktor Alat Berat</strong></td><td>ECU + Fuel + EGS</td><td>Prioritas komersial tercepat</td></tr>
+                  <tr><td><strong>B. Kebun Swasta (Kecil–Men.)</strong></td><td>App ringan + GPS truk</td><td>Tunggu validasi Kebun Lae</td></tr>
+                  <tr><td><strong>C. Distributor / Rental</strong></td><td>Multi-brand ECU + Geofence</td><td>Kanal B2B2B (unit bekas/rental)</td></tr>
+                  <tr><td><strong>D. Enterprise (SMF, dll)</strong></td><td>API Gateway + Vibration Jalan</td><td>Pelengkap ERP (bukan pengganti)</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="callout" style="margin-top:10px;">
+              <strong>Alasan Evaluasi Ulang:</strong> Riset SawitPRO dibutuhkan karena <strong>Segmen B (Kebun Sawit Swasta)</strong> beririsan langsung dengan solusi digital SawitPRO — kita harus tahu bagian mana yang sudah jenuh dan bagian mana yang masih terbuka untuk IoT Satunol.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="s-foot">
+        <div class="s-foot-sources"><strong>Sumber:</strong> Baseline internal <code>index.html</code> (Slide 02–03, 06–11, 14–21) merujuk pada <code>toho-gps.com</code></div>
+        <span>Baseline Tidak Diubah Tanpa Bukti Riset</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 04: SAWITPRO COMPANY & PRODUCT ECOSYSTEM -->
+    <section class="slide" data-title="Ekosistem Perusahaan &amp; Produk SawitPRO" data-group="Riset SawitPRO">
+      <div class="s-head">
+        <div class="s-meta">
+          <span class="s-kicker"><span class="s-num-badge">04</span> Riset SawitPRO (1/6)</span>
+          <span class="tag-row"><span class="etag public">Fakta Publik</span><span class="etag unver">Sebagian Belum Publik</span></span>
+        </div>
+        <h2 class="s-title">SawitPRO membangun ekosistem end-to-end berbasis aplikasi peran dari hulu petani hingga pabrik</h2>
+        <p class="s-assertion">Berbeda dari vendor IoT murni, kekuatan SawitPRO terletak pada efek jaringan aplikasi mobile multi-peran, layanan agronomi, dan perdagangan sarana produksi.</p>
+      </div>
+      <div class="s-body">
+        <div class="stat-row">
+          <div class="stat-box"><div class="stat-val">PT Digital Sawit Pro</div><div class="stat-lbl">Berbadan hukum Des 2022 · Operasi Jan 2023</div></div>
+          <div class="stat-box"><div class="stat-val">5 Lokasi</div><div class="stat-lbl">HQ Pekanbaru · Jkt · Jambi · Medan · Mamuju Tgh</div></div>
+          <div class="stat-box brass"><div class="stat-val">8+ Produk</div><div class="stat-lbl">App multi-peran + Toko Sawit + Dokter + IoT</div></div>
+          <div class="stat-box"><div class="stat-val">Belum Publik</div><div class="stat-lbl">Detail pendanaan Seri A / investor institusional</div></div>
+        </div>
+        <div class="svg-box">
+          <svg viewBox="0 0 1180 288" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Peta ekosistem produk SawitPRO">
+            <rect x="0" y="0" width="1180" height="288" fill="#ffffff"/>
+            <!-- Layer Bands -->
+            <rect x="14" y="14" width="1152" height="68" rx="8" fill="#f2f8f5" stroke="#cde1d5"/>
+            <text x="28" y="34" fill="#1b543c" font-size="11.5" font-weight="700">Lapis 1 · Operasional Kebun &amp; Petani</text>
+            <rect x="14" y="96" width="1152" height="68" rx="8" fill="#f7f9f7" stroke="#d5ddd8"/>
+            <text x="28" y="116" fill="#1b543c" font-size="11.5" font-weight="700">Lapis 2 · Rantai Pasok, Logistik &amp; Perdagangan TBS</text>
+            <rect x="14" y="178" width="1152" height="68" rx="8" fill="#faf6ea" stroke="#e4d6ad"/>
+            <text x="28" y="198" fill="#8a5f10" font-size="11.5" font-weight="700">Lapis 3 · Input Sarana Produksi, Agronomi &amp; Smart IoT</text>
+
+            <!-- Row 1 Cards -->
+            <g transform="translate(280,26)">
+              <rect width="195" height="44" rx="7" fill="#0d2b1f"/>
+              <text x="14" y="19" fill="#d9a841" font-size="12" font-weight="700">KebunPRO (Web &amp; Mobile)</text>
+              <text x="14" y="35" fill="#d8e6de" font-size="10">Manajemen kebun · RKH · Panen</text>
+            </g>
+            <g transform="translate(490,26)">
+              <rect width="195" height="44" rx="7" fill="#1b543c"/>
+              <text x="14" y="19" fill="#ffffff" font-size="12" font-weight="700">TimPRO</text>
+              <text x="14" y="35" fill="#dcece3" font-size="10">Pekerja/mandor · Dokumentasi · Antre PKS</text>
+            </g>
+            <g transform="translate(700,26)">
+              <rect width="195" height="44" rx="7" fill="#247150"/>
+              <text x="14" y="19" fill="#ffffff" font-size="12" font-weight="700">PetaniPRO</text>
+              <text x="14" y="35" fill="#e2f2e9" font-size="10">Swadaya · Catat kebun · Cek hama</text>
+            </g>
+            <g transform="translate(910,26)">
+              <rect width="238" height="44" rx="7" fill="#ffffff" stroke="#247150" stroke-width="1.3"/>
+              <text x="14" y="19" fill="#133e2d" font-size="12" font-weight="700">DutaPRO</text>
+              <text x="14" y="35" fill="#4e5e55" font-size="10">Katalis digitalisasi · Akuisisi akun/mitra</text>
+            </g>
+
+            <!-- Row 2 Cards -->
+            <g transform="translate(280,108)">
+              <rect width="265" height="44" rx="7" fill="#133e2d"/>
+              <text x="14" y="19" fill="#ffffff" font-size="12" font-weight="700">AgenPRO (+ Panen Emas / PROTim)</text>
+              <text x="14" y="35" fill="#dcece3" font-size="10">Agen/supplier TBS · Antrean PKS · Transaksi</text>
+            </g>
+            <g transform="translate(560,108)">
+              <rect width="265" height="44" rx="7" fill="#247150"/>
+              <text x="14" y="19" fill="#ffffff" font-size="12" font-weight="700">SupirPRO</text>
+              <text x="14" y="35" fill="#e2f2e9" font-size="10">Sopir angkut TBS · Sortasi · Trip · Bukti kirim</text>
+            </g>
+            <g transform="translate(840,108)">
+              <rect width="308" height="44" rx="7" fill="#ffffff" stroke="#1b543c" stroke-width="1.3"/>
+              <text x="14" y="19" fill="#133e2d" font-size="12" font-weight="700">KUDPRO</text>
+              <text x="14" y="35" fill="#4e5e55" font-size="10">Koperasi Unit Desa · Anggota · Rekap panen</text>
+            </g>
+
+            <!-- Row 3 Cards -->
+            <g transform="translate(280,190)">
+              <rect width="210" height="44" rx="7" fill="#8a5f10"/>
+              <text x="14" y="19" fill="#ffffff" font-size="12" font-weight="700">MitraPRO &amp; Toko Sawit</text>
+              <text x="14" y="35" fill="#fbf0d9" font-size="10">Pupuk, bibit, pestisida · Grosir/B2B</text>
+            </g>
+            <g transform="translate(505,190)">
+              <rect width="215" height="44" rx="7" fill="#c58e26"/>
+              <text x="14" y="19" fill="#081c14" font-size="12" font-weight="700">Dokter Sawit (Agronomi)</text>
+              <text x="14" y="35" fill="#2d2007" font-size="10">Uji tanah/daun lab · Konsultasi · Onsite</text>
+            </g>
+            <g transform="translate(735,190)">
+              <rect width="205" height="44" rx="7" fill="#0d2b1f" stroke="#d9a841" stroke-width="1.5"/>
+              <text x="14" y="19" fill="#d9a841" font-size="12" font-weight="700">Smart IoT / Nursery IoT</text>
+              <text x="14" y="35" fill="#e6f2ec" font-size="10">Sensor NPK/pH · Cuaca 6-in-1</text>
+            </g>
+            <g transform="translate(955,190)">
+              <rect width="193" height="44" rx="7" fill="#ffffff" stroke="#8a5f10" stroke-width="1.2" stroke-dasharray="4 3"/>
+              <text x="14" y="19" fill="#8a5f10" font-size="12" font-weight="700">Akses Pembiayaan*</text>
+              <text x="14" y="35" fill="#5b6c63" font-size="10">Posisi data utk scoring KUR/bank</text>
+            </g>
+
+            <!-- Connectors -->
+            <text x="28" y="269" fill="#4e5e55" font-size="10.5">Pimpinan terpublikasi: CEO Abhishek Singh · VP Technology Petra Barus (sumber: sawitpro.id &amp; ulb.ac.id). Wilayah aktif: Sumatra (Riau, Jambi, Sumut), Sulawesi Barat, &amp; jaringan Jakarta.</text>
+            <text x="28" y="283" fill="#6b7a72" font-size="9.5">*Catatan: Skema pembiayaan langsung tidak selalu dipublikasikan sebagai produk terpisah; data transaksi/kebun diposisikan untuk mendukung kelayakan akses pendanaan.</text>
+          </svg>
+        </div>
+        <div class="callout neutral">
+          <strong>Observasi Kunci:</strong> SawitPRO sudah menguasai <strong>lapisan transaksi, distribusi pupuk/bibit, dan aplikasi kerja manusia</strong> di ekosistem sawit rakyat hingga kebun menengah. Tidak efisien bagi TOHO untuk meniru model <em>super-app agritech + marketplace</em> yang sangat padat modal distribusi fisik.
+        </div>
+      </div>
+      <div class="s-foot">
+        <div class="s-foot-sources"><strong>Sumber:</strong> <a href="https://www.sawitpro.id/" target="_blank" rel="noopener">sawitpro.id</a> · <a href="https://www.sawitpro.id/produk" target="_blank" rel="noopener">sawitpro.id/produk</a> · <a href="https://play.google.com/store/apps/developer?id=PT+Digital+Sawit+Pro" target="_blank" rel="noopener">Google Play: PT Digital Sawit Pro</a></div>
+        <span>Akses: 23 Des 2026</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 05: SAWITPRO PLANTATION MANAGEMENT -->
+    <section class="slide" data-title="SawitPRO Plantation Management (KebunPRO)" data-group="Riset SawitPRO">
+      <div class="s-head">
+        <div class="s-meta">
+          <span class="s-kicker"><span class="s-num-badge">05</span> Riset SawitPRO (2/6)</span>
+          <span class="tag-row"><span class="etag public">Fakta Publik</span><span class="etag claim">Klaim Pemasaran</span><span class="etag unver">Sebagian Belum Publik</span></span>
+        </div>
+        <h2 class="s-title">KebunPRO memfokuskan digitalisasi manajemen kebun pada RKH, rotasi panen, dan kontrol operasional</h2>
+        <p class="s-assertion">Penawaran publik sangat kuat pada administrasi dan alur kerja harian kebun; pemetaan dilakukan sebagai layanan (darat/drone), bukan sistem GIS/RTK presisi.</p>
+      </div>
+      <div class="s-body">
+        <div class="grid-60-40">
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th style="width:28%">Fungsi Evaluasi</th><th style="width:17%">Status Publik</th><th>Temuan Terverifikasi dari Sumber Resmi</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Plantation Mapping</strong></td><td><span class="st avail">Tersedia</span></td><td>Layanan pemetaan kebun di Toko Sawit: <strong>pemetaan darat</strong> (batas kebun/blok) &amp; <strong>pemetaan udara drone</strong>.</td></tr>
+                <tr><td><strong>Block Management</strong></td><td><span class="st avail">Tersedia</span></td><td>Pencatatan aktivitas dan pelaporan hasil kerja dikelompokkan per blok pada KebunPRO.</td></tr>
+                <tr><td><strong>Tree Inventory / Sensus</strong></td><td><span class="st none">Belum Publik</span></td><td>Tidak ditemukan bukti publik fitur sensus pohon otomatis per koordinat di KebunPRO.</td></tr>
+                <tr><td><strong>Daily Work Plan (RKH)</strong></td><td><span class="st avail">Tersedia</span></td><td>KebunPRO Web memfasilitasi admin/asisten/krani menyusun RKH &amp; sistem rotasi panen.</td></tr>
+                <tr><td><strong>Activity Monitoring</strong></td><td><span class="st avail">Tersedia</span></td><td>Pencatatan real-time aktivitas perawatan &amp; panen dari lokasi kerja ke dashboard web.</td></tr>
+                <tr><td><strong>Workforce Management</strong></td><td><span class="st avail">Tersedia</span></td><td>Delegasi tugas pekerja, pelacakan pergerakan pekerja, &amp; dokumentasi kinerja harian.</td></tr>
+                <tr><td><strong>Harvest &amp; Transport</strong></td><td><span class="st avail">Tersedia</span></td><td>Mencatat panen, pemuatan, pengiriman, hingga surat jalan/DO serta pemantauan harga TBS.</td></tr>
+                <tr><td><strong>Reporting &amp; Productivity</strong></td><td><span class="st avail">Tersedia</span></td><td>Laporan operasional terstruktur, perbandingan hasil panen vs standar industri, laba kotor.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div class="panel white accent-green">
+              <h3 class="p-title">Arsitektur Platform KebunPRO</h3>
+              <ul class="b-list">
+                <li><strong>KebunPRO Web:</strong> Untuk admin, asisten kebun, &amp; krani (RKH, harga TBS, laporan, audit).</li>
+                <li><strong>KebunPRO Mobile:</strong> Untuk pemilik/manajer &amp; mandor memantau aktivitas real-time.</li>
+                <li><strong>Onboarding:</strong> Menawarkan <em>Plantation Health Check</em> lalu <strong>trial gratis 30 hari</strong>.</li>
+              </ul>
+            </div>
+            <div class="panel accent-brass">
+              <h3 class="p-title">Harga &amp; Integrasi (Transparansi)</h3>
+              <ul class="b-list">
+                <li><strong>Pricing:</strong> <span class="st none">Belum Publik</span> — skema berlangganan penuh (per hektar/user) bersifat B2B kustom.</li>
+                <li><strong>API / ERP Publik:</strong> <span class="st none">Belum Publik</span> — tidak ditemukan dokumentasi Open API publik untuk KebunPRO.</li>
+              </ul>
+            </div>
+            <div class="callout">
+              <strong>Klaim Pemasaran vs Bukti:</strong> Frasa <em>"visibilitas real-time"</em> dan <em>"mencegah kebocoran"</em> tercantum pada halaman produk — angka ROI spesifik KebunPRO belum diverifikasi secara independen.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="s-foot">
+        <div class="s-foot-sources"><strong>Sumber:</strong> <a href="https://www.sawitpro.id/produk/kebunpro" target="_blank" rel="noopener">sawitpro.id/produk/kebunpro</a> · <a href="https://www.sawitpro.id/manajemenkebun" target="_blank" rel="noopener">sawitpro.id/manajemenkebun</a> · Artikel pemetaan sawitpro.id</div>
+        <span>Akses: 23 Des 2026</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 06: WORKFORCE & FIELD OPERATIONS -->
+    <section class="slide" data-title="Workforce &amp; Field Operations" data-group="Riset SawitPRO">
+      <div class="s-head">
+        <div class="s-meta">
+          <span class="s-kicker"><span class="s-num-badge">06</span> Riset SawitPRO (3/6)</span>
+          <span class="tag-row"><span class="etag public">Fakta Publik</span><span class="etag obs">Observasi Industri</span></span>
+        </div>
+        <h2 class="s-title">Mode offline dan pembagian aplikasi per peran menjadi keunggulan praktis adopsi lapangan SawitPRO</h2>
+        <p class="s-assertion">Mandor dan pekerja sudah dilayani oleh aplikasi seluler ringan; titik rawan tetap berada pada validasi input manual tanpa bukti sensor fisik.</p>
+      </div>
+      <div class="s-body">
+        <div class="flow-strip">
+          <div class="flow-step"><strong>1. Perencanaan (Web)</strong>Admin / asisten menyusun RKH, rotasi panen &amp; alokasi blok kerja.</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step"><strong>2. Delegasi (Mandor)</strong>Distribusi tugas harian ke tim pekerja lapangan melalui aplikasi.</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step"><strong>3. Input Offline</strong>Mandor/pekerja mencatat panen &amp; rawat di area minim sinyal.</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step"><strong>4. Sinkronisasi</strong>Data otomatis terunggah ke server begitu koneksi tersedia.</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step"><strong>5. Review &amp; Audit</strong>Dashboard menampilkan progres, absensi &amp; anomali kerja.</div>
+        </div>
+        <div class="grid-2">
+          <div class="panel white">
+            <h3 class="p-title">Kemampuan Operasional Tenaga Kerja yang Teridentifikasi</h3>
+            <div class="tbl-wrap">
+              <table class="tbl">
+                <thead><tr><th>Aspek</th><th>Status</th><th>Detail Publik</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Aktivitas Mandor &amp; Pekerja</strong></td><td><span class="st avail">Tersedia</span></td><td>KebunPRO Mobile &amp; <strong>TimPRO</strong> untuk dokumentasi harian pekerja/pemanen.</td></tr>
+                  <tr><td><strong>Distribusi Tugas</strong></td><td><span class="st avail">Tersedia</span></td><td>RKH &amp; rotasi panen terhubung langsung ke daftar kerja lapangan.</td></tr>
+                  <tr><td><strong>Pencatatan Panen</strong></td><td><span class="st avail">Tersedia</span></td><td>Input hasil panen digital dari lapangan, plus poin/reward di TimPRO.</td></tr>
+                  <tr><td><strong>Verifikasi Aktivitas</strong></td><td><span class="st part">Parsial</span></td><td>Audit digital &amp; jejak pergerakan disebut; detail metode anti-fake GPS/foto belum publik.</td></tr>
+                  <tr><td><strong>Location Tracking</strong></td><td><span class="st avail">Tersedia</span></td><td>Pemantauan jejak pergerakan pekerja disebutkan di halaman KebunPRO/manajemen kebun.</td></tr>
+                  <tr><td><strong>Offline Recording &amp; Sync</strong></td><td><span class="st avail">Tersedia</span></td><td><strong>Offline Mode</strong> eksplisit diumumkan untuk pencatatan tanpa internet &amp; sync later.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="panel accent-left-brass">
+            <h3 class="p-title">Observasi Kritis: Batas Sistem Berbasis Input Manusia</h3>
+            <ul class="b-list" style="gap:9px;">
+              <li><strong>Offline Mode bukan lagi pembeda unik:</strong> Karena SawitPRO sudah menyediakan fitur ini, memiliki aplikasi offline saja tidak cukup untuk membedakan TOHO.</li>
+              <li><strong>Ketergantungan disiplin mandor:</strong> Aplikasi mobile tetap bergantung pada kejujuran dan konsistensi ketikan/foto manusia di lapangan.</li>
+              <li><strong>Celah verifikasi otomatis:</strong> Tidak ada bukti publik bahwa aplikasi SawitPRO membaca data langsung dari <em>alat berat, truk, BBM, atau sensor mesin</em> untuk memverifikasi pekerjaan secara independen.</li>
+              <li><strong>Implikasi bagi TOHO:</strong> Peluang TOHO bukan membuat versi lain TimPRO, melainkan <strong>otomatisasi bukti fisik</strong> (telemetri kendaraan, BBM, sensor kerja).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="s-foot">
+        <div class="s-foot-sources"><strong>Sumber:</strong> <a href="https://www.sawitpro.id/produk/kebunpro" target="_blank" rel="noopener">sawitpro.id/produk/kebunpro</a> · <a href="https://play.google.com/store/apps/developer?id=PT+Digital+Sawit+Pro" target="_blank" rel="noopener">TimPRO (Google Play)</a></div>
+        <span>Akses: 23 Des 2026</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 07: HARVEST & SUPPLY CHAIN MONITORING -->
+    <section class="slide" data-title="Harvest &amp; Supply Chain Monitoring" data-group="Riset SawitPRO">
+      <div class="s-head">
+        <div class="s-meta">
+          <span class="s-kicker"><span class="s-num-badge">07</span> Riset SawitPRO (4/6)</span>
+          <span class="tag-row"><span class="etag public">Fakta Publik</span><span class="etag claim">Klaim Pemasaran</span></span>
+        </div>
+        <h2 class="s-title">Rantai panen hingga pabrik (PKS) adalah salah satu pilar terkuat dalam ekosistem SawitPRO</h2>
+        <p class="s-assertion">Aplikasi terpisah untuk pekerja, supir, agen, dan KUD menciptakan jejaring transparansi TBS yang sangat matang di pasar sawit rakyat &amp; agen.</p>
+      </div>
+      <div class="s-body">
+        <div class="svg-box">
+          <svg viewBox="0 0 1180 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Alur rantai pasok TBS SawitPRO">
+            <rect x="10" y="16" width="198" height="82" rx="8" fill="#e5f2eb" stroke="#247150" stroke-width="1.3"/>
+            <text x="109" y="38" fill="#0d2b1f" font-size="12" font-weight="700" text-anchor="middle">1. Panen di Blok</text>
+            <text x="109" y="56" fill="#3c4d44" font-size="10.5" text-anchor="middle">KebunPRO · TimPRO · PetaniPRO</text>
+            <text x="109" y="76" fill="#1b543c" font-size="9.5" text-anchor="middle">Catat hasil &amp; rotasi panen</text>
+
+            <polygon points="216,52 232,57 216,62" fill="#247150"/>
+            <rect x="240" y="16" width="205" height="82" rx="8" fill="#e5f2eb" stroke="#247150" stroke-width="1.3"/>
+            <text x="342" y="38" fill="#0d2b1f" font-size="12" font-weight="700" text-anchor="middle">2. Kumpul &amp; Muat</text>
+            <text x="342" y="56" fill="#3c4d44" font-size="10.5" text-anchor="middle">KebunPRO · KUDPRO</text>
+            <text x="342" y="76" fill="#1b543c" font-size="9.5" text-anchor="middle">Loading, rekap anggota &amp; DO</text>
+
+            <polygon points="453,52 469,57 453,62" fill="#247150"/>
+            <rect x="477" y="16" width="210" height="82" rx="8" fill="#faf1dc" stroke="#c58e26" stroke-width="1.4"/>
+            <text x="582" y="38" fill="#0d2b1f" font-size="12" font-weight="700" text-anchor="middle">3. Angkut &amp; Trip</text>
+            <text x="582" y="56" fill="#3c4d44" font-size="10.5" text-anchor="middle">SupirPRO (terhubung AgenPRO)</text>
+            <text x="582" y="76" fill="#8a5f10" font-size="9.5" text-anchor="middle">Manajemen trip &amp; bukti kirim</text>
+
+            <polygon points="695,52 711,57 695,62" fill="#c58e26"/>
+            <rect x="719" y="16" width="210" height="82" rx="8" fill="#e5f2eb" stroke="#247150" stroke-width="1.3"/>
+            <text x="824" y="38" fill="#0d2b1f" font-size="12" font-weight="700" text-anchor="middle">4. Agen &amp; Antre PKS</text>
+            <text x="824" y="56" fill="#3c4d44" font-size="10.5" text-anchor="middle">AgenPRO · TimPRO</text>
+            <text x="824" y="76" fill="#1b543c" font-size="9.5" text-anchor="middle">Pantau antrean pabrik &amp; transaksi</text>
+
+            <polygon points="937,52 953,57 937,62" fill="#247150"/>
+            <rect x="961" y="16" width="208" height="82" rx="8" fill="#0d2b1f"/>
+            <text x="1065" y="38" fill="#d9a841" font-size="12" font-weight="700" text-anchor="middle">5. Sortasi &amp; Harga TBS</text>
+            <text x="1065" y="56" fill="#e5f2eb" font-size="10.5" text-anchor="middle">SupirPRO · KebunPRO Web</text>
+            <text x="1065" y="76" fill="#c5e2d3" font-size="9.5" text-anchor="middle">Lapor sortasi/pulangan &amp; harga</text>
+          </svg>
+        </div>
+        <div class="grid-2">
+          <div class="panel white">
+            <h3 class="p-title">Ringkasan Bukti Fitur Supply Chain</h3>
+            <ul class="b-list">
+              <li><strong>Harvest Tracking &amp; TBS:</strong> <span class="st avail">Tersedia</span> — pencatatan produksi panen, rekap anggota KUD (<code>KUDPRO</code>), dan perbandingan terhadap standar industri.</li>
+              <li><strong>Loading, DO &amp; Pengiriman:</strong> <span class="st avail">Tersedia</span> — pencatatan pemuatan, pengiriman, serta bukti pengiriman real-time via <code>SupirPRO</code>.</li>
+              <li><strong>Sortasi &amp; Pulangan:</strong> <span class="st avail">Tersedia</span> — supir melaporkan hasil sortasi &amp; buah pulangan langsung ke agen/supplier.</li>
+              <li><strong>Harga &amp; Penjualan TBS:</strong> <span class="st avail">Tersedia</span> — pemantauan harga TBS pada <code>KebunPRO Web</code> &amp; <code>PetaniPRO</code>.</li>
+              <li><strong>Deteksi Kebocoran:</strong> <span class="st part">Parsial</span> — diklaim melalui audit digital dan transparansi pencatatan; <em>mekanisme hardware anti-fraud belum terlihat secara publik</em>.</li>
+            </ul>
+          </div>
+          <div class="panel accent-left-green">
+            <h3 class="p-title">Celah Fisik yang Belum Terlihat Publik</h3>
+            <ul class="b-list">
+              <li><strong>Integrasi Timbangan PKS Otomatis:</strong> Belum ditemukan informasi publik spesifikasi jembatan timbang IoT / hardware pembaca tiket otomatis dari PKS.</li>
+              <li><strong>Telemetri Truk TBS &amp; BBM:</strong> <code>SupirPRO</code> fokus pada alur laporan pengiriman &amp; sortasi; belum terlihat info publik terkait <em>sensor BBM tangki, CAN bus truk, atau sensor berat muatan</em>.</li>
+              <li><strong>Audit Kondisi Jalan Angkut:</strong> Belum ditemukan bukti publik pemantauan kualitas jalan blok/hauling road menggunakan sensor getaran kendaraan.</li>
+            </ul>
+            <p class="small muted" style="margin:8px 0 0;">Status: <span class="etag unver">Belum Terverifikasi</span> — perlu dicek ulang pada wawancara pasar apakah mitra/klien SawitPRO menggunakan vendor GPS truk terpisah.</p>
+          </div>
+        </div>
+      </div>
+      <div class="s-foot">
+        <div class="s-foot-sources"><strong>Sumber:</strong> <a href="https://www.sawitpro.id/produk" target="_blank" rel="noopener">sawitpro.id/produk</a> · Google Play: <code>SupirPRO</code>, <code>AgenPRO</code>, <code>KUDPRO</code>, <code>TimPRO</code> · <a href="https://www.sawitpro.id/produk/kebunpro" target="_blank" rel="noopener">sawitpro.id/produk/kebunpro</a></div>
+        <span>Akses: 23 Des 2026</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 08: AGRONOMY & PLANTATION SERVICES -->
+    <section class="slide" data-title="Agronomy &amp; Plantation Services (Dokter Sawit)" data-group="Riset SawitPRO">
+      <div class="s-head">
+        <div class="s-meta">
+          <span class="s-kicker"><span class="s-num-badge">08</span> Riset SawitPRO (5/6)</span>
+          <span class="tag-row"><span class="etag public">Fakta Publik</span><span class="etag infer">Inferensi Strategis</span></span>
+        </div>
+        <h2 class="s-title">Layanan agronomi SawitPRO menggabungkan lab tanah/daun, ahli manusia, dan distribusi pupuk terverifikasi</h2>
+        <p class="s-assertion">Model bisnis agronomi SawitPRO dirancang untuk mendorong penjualan pupuk &amp; input kebun melalui konsultasi Dokter Sawit.</p>
+      </div>
+      <div class="s-body">
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead><tr><th style="width:24%">Layanan Agronomi</th><th style="width:14%">Status Publik</th><th style="width:36%">Temuan Publik Terverifikasi</th><th style="width:26%">Implikasi bagi Strategi TOHO</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Rekomendasi Pemupukan</strong></td><td><span class="st avail">Tersedia</span></td><td>Kalkulator &amp; rekomendasi dosis di <code>PetaniPRO</code> serta rekomendasi 1 tahun berbasis hasil uji lab.</td><td><strong>Jangan bersaing di konten agronomi</strong>; fokus ke verifikasi distribusi fisik di lapangan.</td></tr>
+              <tr><td><strong>Analisis Tanah &amp; Daun Lab</strong></td><td><span class="st avail">Tersedia</span></td><td><em>Dokter Sawit Uji Tanah</em> (tekstur, pH, C-org, N, P, K, KTK) &amp; <em>Uji Daun/Hara Lengkap</em> + laporan PDF.</td><td>Uji lab 1×/tahun jauh lebih murah daripada sensor tanah permanen bagi kebun kecil.</td></tr>
+              <tr><td><strong>Sensor pH &amp; Hara Real-Time</strong></td><td><span class="st avail">Tersedia</span></td><td>Ditawarkan melalui <code>iot.sawitpro.com</code> (Smart IoT / Nursery IoT) — dibahas rinci di Slide 09.</td><td>Tunggu validasi Kebun Lae sebelum investasi R&amp;D sensor tanah.</td></tr>
+              <tr><td><strong>Kesehatan Tanaman &amp; Hama</strong></td><td><span class="st avail">Tersedia</span></td><td>Fitur <em>Cek Hama &amp; Penyakit</em> mandiri di PetaniPRO + diagnosis agronomis (Ganoderma, ulat, defisiensi).</td><td>Bukan inti kompetensi R&amp;D elektronik Satunol.</td></tr>
+              <tr><td><strong>Distribusi / Pembelian Pupuk</strong></td><td><span class="st avail">Tersedia</span></td><td>Toko Sawit &amp; <code>MitraPRO</code> (grosir pupuk/bibit/pestisida teruji lab, gudang Medan dll).</td><td>Monetisasi fisik padat logistik; di luar bisnis Satunol.</td></tr>
+              <tr><td><strong>Rekomendasi Irigasi &amp; Cuaca</strong></td><td><span class="st avail">Tersedia</span></td><td>Diposisikan di ekosistem Smart IoT (stasiun cuaca 6-in-1 → kalkulasi air &amp; prediksi risiko hama).</td><td>Relevan terutama di <em>nursery</em> / blok bernilai tinggi, bukan otomatis semua kebun.</td></tr>
+              <tr><td><strong>Konsultasi Agronomis</strong></td><td><span class="st avail">Tersedia</span></td><td>Video call/GMeet, pendampingan WhatsApp privat/grup, dan kunjungan lapangan (<em>onsite</em>).</td><td>Layanan padat tenaga ahli; tidak sesuai model skalabilitas produk TOHO.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout brass">
+          <strong>Inferensi Strategis:</strong> Kompetisi di layanan agronomi mengharuskan tim agronomis lapangan, kerja sama lab, dan rantai pasok pupuk fisik. Justru hal ini memperkuat rekomendasi baseline TOHO: <strong>jangan meniru Dokter Sawit/Toko Sawit</strong> — jika klien butuh agronomi, fokus TOHO adalah memastikan <em>pupuk/air/alat kerja benar-benar dieksekusi di blok yang tepat</em>.
+        </div>
+      </div>
+      <div class="s-foot">
+        <div class="s-foot-sources"><strong>Sumber:</strong> <a href="https://www.sawitpro.id/produk" target="_blank" rel="noopener">sawitpro.id/produk</a> · Halaman <em>Dokter Sawit</em> (sawitpro.id) · <a href="https://iot.sawitpro.com/" target="_blank" rel="noopener">iot.sawitpro.com</a> · PetaniPRO (Google Play)</div>
+        <span>Akses: 23 Des 2026</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 09: SAWITPRO SMART IOT ANALYSIS -->
+    <section class="slide" data-title="Analisis Smart IoT Plantation SawitPRO" data-group="Riset SawitPRO">
+      <div class="s-head">
+        <div class="s-meta">
+          <span class="s-kicker"><span class="s-num-badge">09</span> Riset SawitPRO (6/6)</span>
+          <span class="tag-row"><span class="etag public">Fakta Publik</span><span class="etag claim">Klaim Pemasaran</span><span class="etag unver">Spesifikasi Belum Publik</span></span>
+        </div>
+        <h2 class="s-title">Smart IoT SawitPRO fokus pada tanah dan cuaca mikro, namun spesifikasi teknis kunci belum dipublikasikan</h2>
+        <p class="s-assertion">Penawaran publik menyasar presisi agronomi (nursery hingga kebun); tidak ada bukti publik terkait telemetri alat berat, ECU, BBM, atau getaran mesin.</p>
+      </div>
+      <div class="s-body">
+        <div class="grid-55-45">
+          <div class="panel white accent-green">
+            <h3 class="p-title">Parameter &amp; Fitur IoT yang Terpublikasi (<code>iot.sawitpro.com</code>)</h3>
+            <div class="tbl-wrap">
+              <table class="tbl">
+                <thead><tr><th>Komponen / Fokus</th><th>Detail Publik Terverifikasi</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Segmen Target</strong></td><td><em>Nursery IoT</em> (pembibitan) &amp; <em>Kebun Sawit Pintar IoT</em> (tahap menghasilkan).</td></tr>
+                  <tr><td><strong>Soil Monitoring</strong></td><td>Sensor nutrisi tanah <strong>N, P, K</strong> &amp; derajat keasaman <strong>pH</strong> real-time untuk deteksi defisiensi hara dini.</td></tr>
+                  <tr><td><strong>Weather Station 6-in-1</strong></td><td>Curah hujan, suhu udara, kelembapan udara, kecepatan &amp; arah angin, serta radiasi matahari.</td></tr>
+                  <tr><td><strong>Fertilizer &amp; Irrigation</strong></td><td>Rekomendasi dosis pemupukan &amp; penjadwalan irigasi/air otomatis berbasis data sensor &amp; historis.</td></tr>
+                  <tr><td><strong>Klaim Manfaat</strong></td><td><span class="etag claim">Klaim Pemasaran</span> <em>"Optimasi produksi TBS hingga 30%"</em>, tekan biaya operasional, perpanjang usia produktif.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="callout brass" style="margin-top:10px;">
+              <strong>Penting:</strong> Klaim peningkatan TBS hingga 30% adalah pernyataan pemasaran vendor, <strong>bukan hasil uji independen</strong> yang dapat dijadikan acuan ROI pasti.
+            </div>
+          </div>
+          <div class="panel white">
+            <h3 class="p-title">Audit Transparansi Spesifikasi Teknis <span class="etag unver">Belum Publik</span></h3>
+            <div class="tbl-wrap">
+              <table class="tbl dense">
+                <thead><tr><th>Item Spesifikasi</th><th>Status Publik</th><th>Catatan Verifikasi</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Merek / Model Hardware</strong></td><td><span class="st none">Belum Publik</span></td><td>Tidak disebutkan OEM/produksi mandiri</td></tr>
+                  <tr><td><strong>Akurasi &amp; Resolusi Sensor</strong></td><td><span class="st none">Belum Publik</span></td><td>Tidak ada datasheet NPK/pH/cuaca</td></tr>
+                  <tr><td><strong>Sampling Interval</strong></td><td><span class="st none">Belum Publik</span></td><td>Frekuensi pembacaan tidak dirinci</td></tr>
+                  <tr><td><strong>Konektivitas &amp; Gateway</strong></td><td><span class="st none">Belum Publik</span></td><td>Protokol spesifik (LoRa/4G/Satelit) tidak tertulis</td></tr>
+                  <tr><td><strong>Daya / Baterai / Solar</strong></td><td><span class="st none">Belum Publik</span></td><td>Tidak ditemukan datasheet catu daya</td></tr>
+                  <tr><td><strong>Rating Ketahanan (IP)</strong></td><td><span class="st none">Belum Publik</span></td><td>Belum terverifikasi publik (vs IP67 TOHO)</td></tr>
+                  <tr><td><strong>Model Instalasi &amp; SLA</strong></td><td><span class="st none">Belum Publik</span></td><td>Prosedur kalibrasi/perawatan belum dirinci</td></tr>
+                  <tr><td><strong>Pricing &amp; Skema Sewa</strong></td><td><span class="st none">Belum Publik</span></td><td>Berbasis penawaran kustom / quote</td></tr>
+                  <tr><td><strong>Integrasi API / ERP</strong></td><td><span class="st none">Belum Publik</span></td><td>Tidak ditemukan dokumentasi teknis terbuka</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="callout neutral">
+          <strong>Catatan Disiplin Anti-Spekulasi:</strong> Walaupun arsitektur IoT kebun secara umum di industri memakai LoRaWAN/GSM dan panel surya, presentasi ini <strong>tidak mengasumsikan</strong> bahwa perangkat SawitPRO memakai teknologi spesifik tertentu sebelum ada datasheet resmi.
+        </div>
+      </div>
+      <div class="s-foot">
+        <div class="s-foot-sources"><strong>Sumber:</strong> <a href="https://iot.sawitpro.com/" target="_blank" rel="noopener">iot.sawitpro.com</a> · <a href="https://www.sawitpro.id/produk" target="_blank" rel="noopener">sawitpro.id/produk</a></div>
+        <span>Akses: 23 Des 2026</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: COMPETITIVE FEATURE MATRIX (15 CATEGORIES) -->
+    <section class="slide" data-title="Matriks Perbandingan 15 Kategori Fitur" data-group="Analisis Kompetitif">
+      <div class="s-head">
+        <div class="s-meta">
+          <span class="s-kicker"><span class="s-num-badge">10</span> Analisis Kompetitif</span>
+          <div class="filter-bar" role="group" aria-label="Filter matriks kompetitif">
+            <button type="button" class="fchip active" data-target="comp-tbl" data-filter="all">Semua (15)</button>
+            <button type="button" class="fchip" data-target="comp-tbl" data-filter="overlap">Overlap</button>
+            <button type="button" class="fchip" data-target="comp-tbl" data-filter="sawit-strong">Kuat di SawitPRO</button>
+            <button type="button" class="fchip" data-target="comp-tbl" data-filter="toho-edge">Peluang TOHO</button>
+          </div>
+        </div>
+        <h2 class="s-title">Matriks 15 kategori menegaskan pembagian jelas: SawitPRO di agronomi/workflow, TOHO di aset &amp; mesin</h2>
+        <p class="s-assertion">Status "Belum info publik" berarti tidak ditemukan bukti publik terverifikasi — bukan bukti absolut ketiadaan fitur di internal SawitPRO.</p>
+      </div>
+      <div class="s-body" style="gap:10px;">
+        <div class="tbl-wrap">
+          <table class="tbl dense" id="comp-tbl">
+            <thead>
+              <tr>
+                <th style="width:17%">Kategori</th>
+                <th style="width:20%">Fokus Riset</th>
+                <th style="width:15%">SawitPRO (Publik)</th>
+                <th style="width:16%">TOHO (Baseline)</th>
+                <th style="width:32%">Catatan Bukti &amp; Implikasi Strategis</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-cat="overlap"><td><strong>1. Plantation Mapping</strong></td><td>Peta kebun, blok, pohon</td><td><span class="st avail">Tersedia</span></td><td><span class="st exist">Existing (GNSS)</span></td><td>SawitPRO: layanan darat/drone; sensus pohon belum publik. TOHO: presisi RTK/GeoJSON.</td></tr>
+              <tr data-cat="sawit-strong"><td><strong>2. Workforce Monitoring</strong></td><td>Mandor &amp; pekerja</td><td><span class="st avail">Tersedia</span></td><td><span class="st plan">Planned (Ringan)</span></td><td>SawitPRO kuat (KebunPRO/TimPRO/offline). TOHO tidak perlu duplikasi penuh.</td></tr>
+              <tr data-cat="sawit-strong"><td><strong>3. Fertilizer Management</strong></td><td>Pemupukan &amp; distribusi</td><td><span class="st avail">Tersedia</span></td><td><span class="st plan">Planned (Validasi)</span></td><td>SawitPRO: kalkulator, dosis, toko pupuk. TOHO uji kebutuhan verifikasi sebar di Lae.</td></tr>
+              <tr data-cat="sawit-strong"><td><strong>4. Plant Health</strong></td><td>Kesehatan tanaman &amp; agronomi</td><td><span class="st avail">Tersedia</span></td><td><span class="st none">Di luar fokus</span></td><td>SawitPRO punya Dokter Sawit + Cek Hama. TOHO sebaiknya tidak masuk ke sini.</td></tr>
+              <tr data-cat="sawit-strong"><td><strong>5. Soil Monitoring</strong></td><td>pH, NPK, moisture</td><td><span class="st avail">Tersedia (IoT)</span></td><td><span class="st hold">Hold (Tier 3)</span></td><td>SawitPRO menawarkan sensor NPK/pH di Smart IoT; spesifikasi teknis belum publik.</td></tr>
+              <tr data-cat="sawit-strong"><td><strong>6. Weather Monitoring</strong></td><td>Cuaca, hujan, suhu</td><td><span class="st avail">Tersedia (IoT)</span></td><td><span class="st none">Belum direncanakan</span></td><td>SawitPRO: stasiun cuaca 6-in-1. Peluang TOHO hanya jika diminta integrasi lokal.</td></tr>
+              <tr data-cat="sawit-strong"><td><strong>7. Harvest Monitoring</strong></td><td>Panen &amp; produksi TBS</td><td><span class="st avail">Tersedia</span></td><td><span class="st plan">Planned (Validasi)</span></td><td>SawitPRO matang (KebunPRO/KUDPRO/PetaniPRO). Evaluasi celah fisik di Kebun Lae.</td></tr>
+              <tr data-cat="overlap"><td><strong>8. Transportation</strong></td><td>Pengangkutan &amp; kirim</td><td><span class="st part">Parsial (App)</span></td><td><span class="st plan">Planned (GPS)</span></td><td>SawitPRO kuat di dokumen/trip (SupirPRO); telemetri truk/BBM belum info publik.</td></tr>
+              <tr data-cat="toho-edge"><td><strong>9. Equipment Monitoring</strong></td><td>Monitoring alat berat</td><td><span class="st none">Belum info publik</span></td><td><span class="st exist">Existing (EGS)</span></td><td><strong>Keunggulan inti TOHO:</strong> GNSS/IMU/HM alat berat (excavator, grader, compactor).</td></tr>
+              <tr data-cat="toho-edge"><td><strong>10. Fuel Monitoring</strong></td><td>Konsumsi &amp; distribusi BBM</td><td><span class="st none">Belum info publik</span></td><td><span class="st plan">Tier 1 (Go)</span></td><td><strong>Peluang diferensiasi besar:</strong> tangki + ECU + dispenser + anti-sabotase.</td></tr>
+              <tr data-cat="toho-edge"><td><strong>11. ECU Monitoring</strong></td><td>Data mesin &amp; health</td><td><span class="st none">Belum info publik</span></td><td><span class="st plan">Tier 1 (Go)</span></td><td>CAN/J1939 read-only Hitachi/Komatsu + fallback mesin mekanikal.</td></tr>
+              <tr data-cat="toho-edge"><td><strong>12. Vibration Monitoring</strong></td><td>Mesin &amp; getaran jalan</td><td><span class="st none">Belum info publik</span></td><td><span class="st exist">IMU / Tier 2</span></td><td>Fase 1: pemadat &amp; kualitas jalan hauling (IMU 6-axis TOHO). Fase 2 (bearing) hold.</td></tr>
+              <tr data-cat="toho-edge"><td><strong>13. IoT Gateway</strong></td><td>Integrasi perangkat/sensor</td><td><span class="st none">Belum info publik</span></td><td><span class="st exist">Existing / Core</span></td><td>Power Protector, IP67, offline buffer 7–30 hari — aset inti R&amp;D Satunol.</td></tr>
+              <tr data-cat="overlap"><td><strong>14. Data Analytics</strong></td><td>Analitik operasional</td><td><span class="st avail">Tersedia (Agro)</span></td><td><span class="st exist">Existing (Fleet)</span></td><td>Fokus berbeda: SawitPRO ke yield/agronomi; TOHO ke efisiensi alat, BBM &amp; anomali.</td></tr>
+              <tr data-cat="toho-edge"><td><strong>15. System Integration</strong></td><td>Integrasi API eksternal</td><td><span class="st none">Belum info publik</span></td><td><span class="st plan">Planned (API)</span></td><td>Keunggulan Enterprise TOHO: REST/MQTT/SFTP/GeoJSON ke ERP eksisting klien.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;font-size:10.5px;align-items:center;">
+          <strong>Legenda:</strong>
+          <span class="st avail">Tersedia</span><span class="st part">Parsial</span><span class="st none">Belum info publik</span><span class="st exist">TOHO Existing</span><span class="st plan">TOHO Planned</span><span class="st hold">Hold / Tunda</span>
+        </div>
+      </div>
+      <div class="s-foot">
+        <div class="s-foot-sources"><strong>Sumber:</strong> sawitpro.id, iot.sawitpro.com, Google Play PT Digital Sawit Pro vs TOHO Baseline <code>index.html</code></div>
+        <span>Akses: 23 Des 2026</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: FEATURE OVERLAP ANALYSIS -->
+    <section class="slide" data-title="Analisis Tumpang Tindih Fitur (Feature Overlap)" data-group="Analisis Strategis">
+      <div class="s-head">
+        <div class="s-meta">
+          <span class="s-kicker"><span class="s-num-badge">11</span> Analisis Kesenjangan (1/4)</span>
+          <span class="tag-row"><span class="etag infer">Inferensi Strategis</span><span class="etag rec">Rekomendasi</span></span>
+        </div>
+        <h2 class="s-title">Pada 5 area yang tumpang tindih, TOHO sebaiknya memilih efisiensi modular bukan membangun duplikasi</h2>
+        <p class="s-assertion">Membuat ulang fitur dasar yang sudah ditawarkan gratis selama 30 hari oleh kompetitor hanya akan menguras jam kerja tim R&amp;D.</p>
+      </div>
+      <div class="s-body">
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th style="width:18%">Area Overlap</th>
+                <th style="width:20%">Pendekatan SawitPRO</th>
+                <th style="width:15%">Kebutuhan Dasar Pasar?</th>
+                <th style="width:23%">Cara Lebih Efisien bagi TOHO</th>
+                <th style="width:24%">Keputusan: Bangun / Integrasi / Alternatif</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Pemetaan Kebun &amp; Blok</strong></td>
+                <td>Layanan pemetaan darat &amp; drone via Toko Sawit.</td>
+                <td><strong>Ya</strong> (fondasi semua data blok &amp; luas).</td>
+                <td>Gunakan <em>GeoJSON impor standar</em> dari peta klien atau survei GNSS RTK hanya saat presisi tinggi dibutuhkan.</td>
+                <td><span class="st p2">Manfaatkan Eksisting</span> — jangan jual jasa drone massal.</td>
+              </tr>
+              <tr>
+                <td><strong>2. Mode Offline &amp; Mobile App</strong></td>
+                <td>Offline Mode pada KebunPRO Mobile/TimPRO.</td>
+                <td><strong>Ya</strong> (wajib di kebun blankspot).</td>
+                <td>Gunakan basis <em>Toho Supervisor/EGS Offline</em> untuk log ringan &amp; buffer gateway hardware.</td>
+                <td><span class="st p2">Standar Wajib</span> — tapi bukan nilai jual utama tunggal.</td>
+              </tr>
+              <tr>
+                <td><strong>3. Monitoring Aktivitas &amp; Panen</strong></td>
+                <td>RKH, delegasi mandor, absensi, catat panen &amp; reward.</td>
+                <td><strong>Ya</strong> (terutama kebun menengah–besar).</td>
+                <td>Fokus ke <strong>bukti fisik otomatis</strong> (jam kerja mesin, lintasan truk, titik foto geotag) — bukan form HR kompleks.</td>
+                <td><span class="st hold">Jangan Duplikasi Penuh</span> — integrasi jika klien sudah pakai KebunPRO/ERP.</td>
+              </tr>
+              <tr>
+                <td><strong>4. Logistik / Pengiriman TBS</strong></td>
+                <td>SupirPRO &amp; AgenPRO untuk trip, sortasi, &amp; DO.</td>
+                <td><strong>Ya</strong> (rentan susut &amp; restan).</td>
+                <td>Lengkapi dengan <strong>telemetri kendaraan</strong> (GPS tahan banting, BBM, durasi berhenti, kondisi jalan).</td>
+                <td><span class="st p1">Lengkapi via IoT</span> — beda lapis dengan aplikasi trip.</td>
+              </tr>
+              <tr>
+                <td><strong>5. Sensor Tanah &amp; Cuaca Mikro</strong></td>
+                <td>Smart IoT (NPK, pH, stasiun cuaca 6-in-1).</td>
+                <td><strong>Kondisional</strong> (kuat di nursery/korporasi).</td>
+                <td>Jika diminta klien, integrasikan sensor pihak ketiga via TOHO Gateway atau pakai alat handheld + lab.</td>
+                <td><span class="st p3">Tunda / Integrasi</span> — jangan R&amp;D sensor dari nol.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="grid-2">
+          <div class="callout">
+            <strong>Kapan Harus Tetap Dibangun?</strong> Hanya jika fitur tersebut menjadi syarat minimum agar data IoT TOHO bisa dibaca klien (contoh: overlay batas blok GeoJSON, offline sync perangkat, dan alert anomali WhatsApp/Excel).
+          </div>
+          <div class="callout brass">
+            <strong>Kapan Harus Dihindari?</strong> Jika fitur tersebut memerlukan tenaga operasional padat (jasa survei drone murah, logistik pupuk, admin payroll pekerja) atau bersaing langsung dengan layanan bundling <em>trial gratis</em> SawitPRO.
+          </div>
+        </div>
+      </div>
+      <div class="s-foot">
+        <div class="s-foot-sources"><strong>Dasar Analisis:</strong> Perbandingan fitur publik SawitPRO vs baseline TOHO (<code>index.html</code> Slide 07, 10–13)</div>
+        <span>Inferensi Strategis Berbasis Bukti</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 12: STRATEGIC GAP ANALYSIS -->
+    <section class="slide" data-title="Strategic Gap Analysis &amp; Peta Posisi" data-group="Analisis Strategis">
+      <div class="s-head">
+        <div class="s-meta">
+          <span class="s-kicker"><span class="s-num-badge">12</span> Analisis Kesenjangan (2/4)</span>
+          <span class="tag-row"><span class="etag infer">Inferensi Strategis</span><span class="etag obs">Observasi Model Bisnis</span></span>
+        </div>
+        <h2 class="s-title">Celah paling defensif berada pada kuadran Industrial IoT, alat berat, bahan bakar, dan integrasi sistem</h2>
+        <p class="s-assertion">SawitPRO mendominasi kuadran software agronomi &amp; supply chain manusia; ruang terbuka untuk TOHO berada pada data otomatis berbasis aset fisik.</p>
+      </div>
+      <div class="s-body">
+        <div class="grid-55-45">
+          <div class="svg-box">
+            <svg viewBox="0 0 560 365" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kuadran Posisi Strategis SawitPRO vs TOHO">
+              <rect x="0" y="0" width="560" height="365" fill="#ffffff"/>
+              <!-- Quadrant Backgrounds -->
+              <rect x="64" y="28" width="232" height="145" fill="#f3f6f4" stroke="#d5ddd8"/>
+              <rect x="296" y="28" width="232" height="145" fill="#e5f2eb" stroke="#a8d8be"/>
+              <rect x="64" y="173" width="232" height="145" fill="#f8faf9" stroke="#d5ddd8"/>
+              <rect x="296" y="173" width="232" height="145" fill="#faf1dc" stroke="#e4cc91"/>
+
+              <!-- Axes -->
+              <line x1="64" y1="318" x2="534" y2="318" stroke="#16221c" stroke-width="1.5"/>
+              <line x1="64" y1="318" x2="64" y2="22" stroke="#16221c" stroke-width="1.5"/>
+              <text x="296" y="346" fill="#16221c" font-size="11" font-weight="700" text-anchor="middle">Kedalaman Hardware / Edge IoT &amp; Otomasi Aset Berat →</text>
+              <text x="22" y="175" fill="#16221c" font-size="11" font-weight="700" text-anchor="middle" transform="rotate(-90 22 175)">Kedalaman Workflow Kebun &amp; Agronomi →</text>
+
+              <!-- Quadrant Labels -->
+              <text x="74" y="46" fill="#5b6c63" font-size="10" font-weight="700">Software Manajemen &amp; Agronomi</text>
+              <text x="306" y="46" fill="#12613b" font-size="10" font-weight="700">Integrated Plantation Intelligence</text>
+              <text x="74" y="191" fill="#6b7a72" font-size="10" font-weight="700">Tracker GPS Murah / Komoditas</text>
+              <text x="306" y="191" fill="#8a5f10" font-size="10" font-weight="700">ZONA PELUANG UTAMA TOHO</text>
+
+              <!-- Bubbles -->
+              <circle cx="150" cy="88" r="36" fill="rgba(27,84,60,0.85)"/>
+              <text x="150" y="84" fill="#ffffff" font-size="10.5" font-weight="700" text-anchor="middle">SawitPRO</text>
+              <text x="150" y="98" fill="#dcece3" font-size="8.5" text-anchor="middle">Kebun/Tim/Agen</text>
+              <text x="150" y="109" fill="#dcece3" font-size="8.5" text-anchor="middle">Dokter/Toko</text>
+
+              <circle cx="248" cy="112" r="24" fill="rgba(47,138,98,0.68)" stroke="#0d2b1f" stroke-dasharray="3 2"/>
+              <text x="248" y="109" fill="#0d2b1f" font-size="8.5" font-weight="700" text-anchor="middle">SawitPRO</text>
+              <text x="248" y="120" fill="#0d2b1f" font-size="8" text-anchor="middle">Smart IoT</text>
+
+              <circle cx="145" cy="252" r="26" fill="rgba(123,138,147,0.45)" stroke="#5b6b75"/>
+              <text x="145" y="249" fill="#2c3a42" font-size="9" font-weight="700" text-anchor="middle">Vendor</text>
+              <text x="145" y="261" fill="#2c3a42" font-size="8.5" text-anchor="middle">GPS China</text>
+
+              <circle cx="430" cy="248" r="40" fill="#0d2b1f" stroke="#d9a841" stroke-width="2.5"/>
+              <text x="430" y="241" fill="#d9a841" font-size="11.5" font-weight="700" text-anchor="middle">TOHO Core</text>
+              <text x="430" y="255" fill="#e5f2eb" font-size="8.5" text-anchor="middle">EGS · ECU · Fuel</text>
+              <text x="430" y="267" fill="#e5f2eb" font-size="8.5" text-anchor="middle">IMU · Edge Gateway</text>
+
+              <circle cx="385" cy="126" r="23" fill="rgba(197,142,38,0.32)" stroke="#c58e26" stroke-width="1.5" stroke-dasharray="4 2"/>
+              <text x="385" y="123" fill="#8a5f10" font-size="8.5" font-weight="700" text-anchor="middle">TOHO Ops</text>
+              <text x="385" y="134" fill="#8a5f10" font-size="7.8" text-anchor="middle">(Jika Lae Go)</text>
+
+              <path d="M408 212 L392 152" stroke="#c58e26" stroke-width="1.6" stroke-dasharray="3 3" marker-end="url(#arrGold)"/>
+              <defs><marker id="arrGold" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#c58e26"/></marker></defs>
+              <text x="444" y="182" fill="#8a5f10" font-size="8.2" font-weight="600">Ekspansi selektif</text>
+            </svg>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:9px;">
+            <div class="panel white">
+              <h3 class="p-title">A. Product Gaps (Tidak Terlihat Publik di SawitPRO)</h3>
+              <ul class="b-list">
+                <li><strong>Alat Berat Kebun &amp; Infrastruktur:</strong> Pemantauan excavator parit, land clearing, grader, dan compactor jalan.</li>
+                <li><strong>Kontrol BBM End-to-End:</strong> Rekonsiliasi tangki–ECU–dispenser–truk angkut di lokasi terpencil.</li>
+                <li><strong>Kesehatan Mesin &amp; Jalan:</strong> ECU read-only + deteksi kualitas jalan angkut/hauling road (penyebab truk amblas/boros).</li>
+                <li><strong>API Terbuka untuk Enterprise:</strong> Integrasi perangkat keras lapangan langsung ke ERP internal perusahaan besar.</li>
+              </ul>
+            </div>
+            <div class="panel white">
+              <h3 class="p-title">B. Perbedaan Model Bisnis &amp; Deployment</h3>
+              <ul class="b-list">
+                <li><strong>SawitPRO:</strong> <em>Software-first + Agronomy + Input Commerce</em> → monetisasi via ekosistem transaksi, toko pupuk, langganan software &amp; Smart IoT kustom.</li>
+                <li><strong>TOHO (Satunol):</strong> <em>Hardware + Edge Intelligence + Technical Support</em> → monetisasi via paket perangkat, instalasi presisi, SLA/AMC, &amp; langganan data per unit aset.</li>
+              </ul>
+            </div>
+            <div class="callout neutral small">
+              <em>Catatan Verifikasi:</em> Gap di atas didasarkan pada audit situs resmi, Play Store, dan sumber publik per 23 Des 2026; wajib divalidasi kembali di wawancara pelanggan.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="s-foot">
+        <div class="s-foot-sources"><strong>Sumber:</strong> Sintesis riset publik SawitPRO (Slide 04–10) &amp; Baseline TOHO (Slide 03)</div>
+        <span>Inferensi Strategis</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 13: IOT & HARDWARE OPPORTUNITIES -->
+    <section class="slide" data-title="Peluang IoT &amp; Hardware Berdasarkan R&amp;D Satunol" data-group="Analisis Strategis">
+      <div class="s-head">
+        <div class="s-meta">
+          <span class="s-kicker"><span class="s-num-badge">13</span> Analisis Kesenjangan (3/4)</span>
+          <span class="tag-row"><span class="etag base">Baseline R&amp;D Satunol</span><span class="etag rec">Rekomendasi</span></span>
+        </div>
+        <h2 class="s-title">Evaluasi 10 kapabilitas R&amp;D menunjukkan 5 pembeda teknis terkuat untuk pasar perkebunan sawit</h2>
+        <p class="s-assertion">Jangan membangun sensor komoditas dari nol; pusatkan daya R&amp;D pada gateway tangguh, akuisisi data real-time mesin/BBM, dan edge computing.</p>
+      </div>
+      <div class="s-body">
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th style="width:20%">Kapabilitas R&amp;D Satunol</th>
+                <th style="width:15%">Tingkat Diferensiasi</th>
+                <th style="width:22%">Kesesuaian Masalah Sawit</th>
+                <th style="width:15%">Aset Internal</th>
+                <th style="width:28%">Strategi Produk yang Masuk Akal</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>1. Equipment ECU (CAN/J1939)</strong></td><td><span class="st p1">Sangat Kuat</span></td><td>Excavator parit, dozer, grader, truk TBS modern</td><td><span class="st part">Proto / Riset</span></td><td>Fokus Hitachi/Komatsu &amp; fallback mekanikal; non-intrusif read-only.</td></tr>
+              <tr><td><strong>2. Fuel Monitoring</strong></td><td><span class="st p1">Sangat Kuat</span></td><td>Pencurian solar di gudang kebun, truk &amp; alat berat</td><td><span class="st part">Integrasi</span></td><td>Rekonsiliasi 3 lapis (tangki + ECU/flow + dispenser) anti-sabotase.</td></tr>
+              <tr><td><strong>3. Machine / Road Vibration</strong></td><td><span class="st p1">Kuat (Niche)</span></td><td>Jalan angkut (hauling road) rusak &amp; pemadatan jalan</td><td><span class="st exist">IMU 6-Axis</span></td><td>Fase 1: audit jalan/compactor. Fase 2 (bearing mesin): tunda.</td></tr>
+              <tr><td><strong>4. IoT Gateway + Power Prot.</strong></td><td><span class="st p1">Sangat Kuat</span></td><td>Tegangan tidak stabil, cuaca ekstrem, blankspot</td><td><span class="st exist">Siap (IP67)</span></td><td><strong>Tulang punggung modular</strong> bagi seluruh sensor pihak ketiga.</td></tr>
+              <tr><td><strong>5. Edge Computing &amp; Buffer</strong></td><td><span class="st p1">Kuat</span></td><td>Area kebun tanpa sinyal 4G berhari-hari</td><td><span class="st exist">Offline-First</span></td><td>Deteksi anomali lokal + buffer 7–30 hari + store-and-forward.</td></tr>
+              <tr><td><strong>6. GPS &amp; Geospatial Presisi</strong></td><td><span class="st p2">Kuat (Presisi)</span></td><td>Pembukaan lahan, pembuatan parit, batas blok</td><td><span class="st exist">RTK / EGS</span></td><td>Jual di segmen presisi (kontraktor/korporasi), bukan GPS polos.</td></tr>
+              <tr><td><strong>7. Sensor Integration (Multi)</strong></td><td><span class="st p2">Sedang–Kuat</span></td><td>Kebutuhan khusus korporasi (timbang, gate, genset)</td><td><span class="st exist">PLC/SCADA</span></td><td>Menghubungkan sensor komoditas ke satu dashboard / API.</td></tr>
+              <tr><td><strong>8. Real-Time Acquisition</strong></td><td><span class="st p2">Sedang</span></td><td>Alert pencurian BBM, overheat, atau keluar geofence</td><td><span class="st exist">Cloud TOHO</span></td><td>Nilai jual ada pada kecepatan peringatan &amp; akurasi (bukan spam log).</td></tr>
+              <tr><td><strong>9. Environmental Sensors</strong></td><td><span class="st p3">Rendah (Komoditas)</span></td><td>Curah hujan, suhu, kelembapan (sudah ada di SawitPRO)</td><td><span class="st none">Beli/Integrasi</span></td><td>Cukup beli OEM &amp; sambungkan ke TOHO Gateway jika klien minta.</td></tr>
+              <tr><td><strong>10. Soil Sensors (NPK/pH)</strong></td><td><span class="st hold">Rendah / Risiko Tinggi</span></td><td>Rentan rusak/hilang, kalibrasi sulit, sudah ada lab &amp; SawitPRO</td><td><span class="st none">Belum Ada</span></td><td>Tunda R&amp;D; jika diperlukan di Lae, evaluasi alat ukur handheld.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout">
+          <strong>Inti Pelajaran Teknis:</strong> Di perkebunan sawit, biaya terbesar yang paling mudah diukur oleh perangkat keras Satunol adalah <strong>biaya BBM, alat berat perawatan infrastruktur/parit, truk angkut, dan perbaikan jalan</strong> — jauh lebih cepat ROI-nya dibanding menanam sensor tanah NPK permanen di ratusan hektar.
+        </div>
+      </div>
+      <div class="s-foot">
+        <div class="s-foot-sources"><strong>Sumber:</strong> Baseline kapabilitas R&amp;D Satunol (<code>index.html</code> Slide 02–04, 12–13) vs temuan publik SawitPRO</div>
+        <span>Evaluasi Teknis Internal</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 14: RECOMMENDED PRODUCT POSITIONING -->
+    <section class="slide" data-title="Rekomendasi Posisi Produk Perkebunan TOHO" data-group="Rekomendasi">
+      <div class="s-head">
+        <div class="s-meta">
+          <span class="s-kicker"><span class="s-num-badge">14</span> Analisis Kesenjangan (4/4) &amp; Posisi Produk</span>
+          <span class="tag-row"><span class="etag rec">Rekomendasi</span></span>
+        </div>
+        <h2 class="s-title">TOHO tidak perlu menjadi aplikasi ERP kebun penuh — jadilah Modular Field &amp; Asset Intelligence Platform</h2>
+        <p class="s-assertion">Model modular memungkinkan TOHO menjual paket tajam sesuai masalah mahal pelanggan, baik mandiri maupun terintegrasi ke sistem yang sudah ada.</p>
+      </div>
+      <div class="s-body">
+        <div class="grid-3">
+          <div class="panel white" style="border-top:4px solid #b9c7bf; opacity:0.92;">
+            <h3 class="p-title">Opsi A: Full Plantation App <span class="st hold">Tidak Direkomendasikan</span></h3>
+            <p class="small muted" style="margin:0 0 8px;">Meniru KebunPRO / ERP kebun lengkap (RKH, HR, payroll, agronomi, marketplace pupuk).</p>
+            <ul class="b-list">
+              <li>Berbenturan langsung dengan SawitPRO yang sudah punya <em>trial 30 hari</em> &amp; ekosistem lengkap.</li>
+              <li>Menyerap tim software besar &amp; menggeser fokus dari kekuatan hardware Satunol.</li>
+              <li>Siklus adopsi manusia lama &amp; margin tipis.</li>
+            </ul>
+          </div>
+          <div class="panel white" style="border-top:4px solid var(--palm-600);">
+            <h3 class="p-title">Opsi B: Pure IoT Hardware <span class="st part">Terlalu Sempit</span></h3>
+            <p class="small muted" style="margin:0 0 8px;">Hanya menjual kotak perangkat keras &amp; gateway tanpa laporan siap pakai bagi pemilik usaha.</p>
+            <ul class="b-list">
+              <li>Cocok untuk segmen Enterprise ber-IT (seperti SMF) yang punya dashboard sendiri.</li>
+              <li>Kurang ramah bagi kontraktor &amp; pemilik kebun swasta yang tidak punya tim IT.</li>
+              <li>Pendapatan berulang lebih sulit dikunci tanpa lapisan analitik/alert.</li>
+            </ul>
+          </div>
+          <div class="panel forest" style="border-top:4px solid var(--brass-500);">
+            <h3 class="p-title">Opsi C: Modular Intelligence <span class="st p1">Direkomendasikan</span></h3>
+            <p class="small muted" style="margin:0 0 8px;">Satu inti hardware &amp; data platform modular + aplikasi lapangan ringan <strong>hanya jika tervalidasi</strong>.</p>
+            <ul class="b-list">
+              <li><strong>Modul Inti:</strong> TOHO Edge Gateway (Power Prot., IP67, offline) + Cloud/Alert/Excel + API.</li>
+              <li><strong>Paket 1 (Utama):</strong> ECU + Fuel + Truk/Alat Berat + Road Quality.</li>
+              <li><strong>Paket 2 (Opsional):</strong> Log ringan offline (pupuk/TBS/foto geotag) khusus pasca bukti Lae.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="panel white accent-left-green">
+          <h3 class="p-title">Perbandingan Posisi Berdampingan: Komplementer, Bukan Salinan</h3>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th style="width:22%">Dimensi</th><th style="width:39%">SawitPRO (Posisi Teridentifikasi)</th><th style="width:39%">TOHO (Posisi yang Direkomendasikan)</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Tagline Internal</strong></td><td>Digitalisasi ekosistem kebun, agronomi &amp; rantai pasok TBS</td><td>Kecerdasan lapangan berbasis hardware tangguh untuk aset, BBM &amp; infrastruktur</td></tr>
+                <tr><td><strong>Titik Masuk Pasar</strong></td><td>Petani swadaya, agen TBS, toko tani, mandor kebun menengah</td><td>Kontraktor alat berat, rental multi-merek, pemilik aset/armada kebun, korporasi (API)</td></tr>
+                <tr><td><strong>Bukti Nilai Utama</strong></td><td>Kontrol RKH, transparansi panen/DO, efisiensi pemupukan</td><td>Penurunan bocor solar, cegah breakdown, audit jalan/pemadatan, akurasi HM</td></tr>
+                <tr><td><strong>Koeksistensi</strong></td><td colspan="2"><strong>Sangat memungkinkan bekerja berdampingan:</strong> Klien dapat memakai KebunPRO/ERP untuk RKH &amp; agronomi, sementara TOHO memasok data otomatis dari alat berat, truk TBS, gudang solar, dan sensor jalan melalui API.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="s-foot">
+        <div class="s-foot-sources"><strong>Dasar Keputusan:</strong> Seluruh bukti riset Slide 04–13 · Menjaga fokus R&amp;D Satunol pada kompetensi inti</div>
+        <span>Rekomendasi Posisi Strategis</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 15: PROPOSED TOHO PLANTATION ARCHITECTURE -->
+    <section class="slide" data-title="Arsitektur Teknis TOHO untuk Perkebunan" data-group="Arsitektur">
+      <div class="s-head">
+        <div class="s-meta">
+          <span class="s-kicker"><span class="s-num-badge">15</span> Rekomendasi Arsitektur Produk</span>
+          <span class="tag-row"><span class="etag rec">Rekomendasi Arsitektur</span><span class="etag base">Leverage Aset Eksisting</span></span>
+        </div>
+        <h2 class="s-title">Arsitektur 10-komponen dirancang offline-first, bertenaga surya/aki terproteksi, dan siap multi-lokasi</h2>
+        <p class="s-assertion">Aliran data dari perangkat lapangan hingga pengambil keputusan memisahkan lapisan edge, komunikasi tidak stabil, penyimpanan pusat, dan integrasi API.</p>
+      </div>
+      <div class="s-body" style="gap:10px;">
+        <div class="svg-box">
+          <svg viewBox="0 0 1180 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram arsitektur 10 komponen TOHO untuk perkebunan sawit">
+            <defs>
+              <marker id="arrG" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#1b543c"/></marker>
+              <marker id="arrB" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#c58e26"/></marker>
+            </defs>
+            <rect x="0" y="0" width="1180" height="330" fill="#ffffff"/>
+
+            <!-- Column Zones -->
+            <rect x="12" y="14" width="230" height="252" rx="10" fill="#f2f8f5" stroke="#b9d4c6"/>
+            <text x="127" y="34" fill="#133e2d" font-size="11.5" font-weight="700" text-anchor="middle">LAPANGAN (SITE / KEBUN)</text>
+
+            <rect x="258" y="14" width="205" height="252" rx="10" fill="#faf6ea" stroke="#e2d1a0"/>
+            <text x="360" y="34" fill="#8a5f10" font-size="11.5" font-weight="700" text-anchor="middle">EDGE &amp; KONEKTIVITAS</text>
+
+            <rect x="479" y="14" width="380" height="252" rx="10" fill="#f4f7f5" stroke="#cdd8d2"/>
+            <text x="669" y="34" fill="#133e2d" font-size="11.5" font-weight="700" text-anchor="middle">PLATFORM PUSAT (CLOUD TOHO)</text>
+
+            <rect x="875" y="14" width="292" height="252" rx="10" fill="#eef3f1" stroke="#b9c7bf"/>
+            <text x="1021" y="34" fill="#0d2b1f" font-size="11.5" font-weight="700" text-anchor="middle">PENGGUNA &amp; INTEGRASI</text>
+
+            <!-- 1. Devices -->
+            <rect x="26" y="48" width="202" height="62" rx="7" fill="#ffffff" stroke="#247150" stroke-width="1.4"/>
+            <text x="36" y="67" fill="#0d2b1f" font-size="11" font-weight="700">1. TOHO IoT Devices</text>
+            <text x="36" y="83" fill="#4e5e55" font-size="9.5">• Unit ECU/HM Alat Berat (J1939)</text>
+            <text x="36" y="96" fill="#4e5e55" font-size="9.5">• Tracker Truk TBS &amp; EGS GNSS</text>
+
+            <!-- 2. Sensors -->
+            <rect x="26" y="122" width="202" height="68" rx="7" fill="#ffffff" stroke="#247150" stroke-width="1.4"/>
+            <text x="36" y="141" fill="#0d2b1f" font-size="11" font-weight="700">2. TOHO &amp; 3rd-Party Sensors</text>
+            <text x="36" y="157" fill="#4e5e55" font-size="9.5">• Sensor level/flow BBM + RFID</text>
+            <text x="36" y="170" fill="#4e5e55" font-size="9.5">• IMU 6-Axis (jalan/compactor)</text>
+            <text x="36" y="183" fill="#6b7a72" font-size="8.8">• Opsional: Cuaca/handheld pH</text>
+
+            <!-- 9. Mobile Offline (Field Side) -->
+            <rect x="26" y="202" width="202" height="52" rx="7" fill="#e5f2eb" stroke="#1b543c" stroke-width="1.2"/>
+            <text x="36" y="220" fill="#0d2b1f" font-size="10.8" font-weight="700">9. Mobile App (Offline-First)</text>
+            <text x="36" y="235" fill="#3c4d44" font-size="9.3">Supervisor/Mandor: GeoJSON, foto</text>
+            <text x="36" y="247" fill="#3c4d44" font-size="9.3">geotag pupuk/panen &amp; cek kalibrasi</text>
+
+            <!-- 3. Gateway -->
+            <rect x="272" y="64" width="177" height="84" rx="7" fill="#0d2b1f" stroke="#d9a841" stroke-width="1.6"/>
+            <text x="282" y="84" fill="#d9a841" font-size="11" font-weight="700">3. TOHO Edge Gateway</text>
+            <text x="282" y="100" fill="#e5f2eb" font-size="9.3">• IP67 + Power Protector</text>
+            <text x="282" y="114" fill="#e5f2eb" font-size="9.3">• Tamper alert &amp; CAN isolated</text>
+            <text x="282" y="128" fill="#e5f2eb" font-size="9.3">• Local buffer 7–30 hari</text>
+            <text x="282" y="141" fill="#b8d9c8" font-size="8.6">Daya: Aki 12/24V + Solar node</text>
+
+            <!-- 4. Connectivity -->
+            <rect x="272" y="168" width="177" height="86" rx="7" fill="#ffffff" stroke="#c58e26" stroke-width="1.4"/>
+            <text x="282" y="187" fill="#8a5f10" font-size="11" font-weight="700">4. Connectivity &amp; Sync</text>
+            <text x="282" y="203" fill="#4e5e55" font-size="9.3">• Seluler 4G/LTE (area ber-sinyal)</text>
+            <text x="282" y="216" fill="#4e5e55" font-size="9.3">• LoRa / Radio lokal (opsional site)</text>
+            <text x="282" y="229" fill="#4e5e55" font-size="9.3">• Wi-Fi/sync pos kantor kebun</text>
+            <text x="282" y="242" fill="#8a5f10" font-size="8.8">Store-and-forward (TLS/MQTT)</text>
+
+            <!-- 5. Data Acquisition -->
+            <rect x="494" y="64" width="165" height="84" rx="7" fill="#ffffff" stroke="#1b543c" stroke-width="1.4"/>
+            <text x="504" y="84" fill="#0d2b1f" font-size="11" font-weight="700">5. Data Acquisition</text>
+            <text x="504" y="100" fill="#4e5e55" font-size="9.3">• MQTT / HTTPS Ingestion</text>
+            <text x="504" y="114" fill="#4e5e55" font-size="9.3">• Validasi payload &amp; dedup</text>
+            <text x="504" y="128" fill="#4e5e55" font-size="9.3">• Device heartbeat monitor</text>
+            <text x="504" y="141" fill="#4e5e55" font-size="9.3">• Remote diagnostics OTA</text>
+
+            <!-- 6. Backend & Storage -->
+            <rect x="678" y="64" width="166" height="84" rx="7" fill="#ffffff" stroke="#1b543c" stroke-width="1.4"/>
+            <text x="688" y="84" fill="#0d2b1f" font-size="11" font-weight="700">6. Backend &amp; Storage</text>
+            <text x="688" y="100" fill="#4e5e55" font-size="9.3">• Multi-tenant (isolasi kebun)</text>
+            <text x="688" y="114" fill="#4e5e55" font-size="9.3">• Time-series (sensor/BBM)</text>
+            <text x="688" y="128" fill="#4e5e55" font-size="9.3">• GIS/PostGIS (blok/jalan)</text>
+            <text x="688" y="141" fill="#4e5e55" font-size="9.3">• Audit log &amp; media arsip</text>
+
+            <!-- 7. Analytics & Alerting -->
+            <rect x="494" y="168" width="350" height="86" rx="7" fill="#133e2d"/>
+            <text x="506" y="189" fill="#d9a841" font-size="11.2" font-weight="700">7. Analytics, Reconciliation &amp; Alerting Engine</text>
+            <text x="506" y="206" fill="#e5f2eb" font-size="9.5">• Rekonsiliasi BBM: Dispenser vs Tangki vs ECU · Deteksi draining &amp; idle tinggi</text>
+            <text x="506" y="221" fill="#e5f2eb" font-size="9.5">• Kesehatan Mesin: Fault code DM1, overheat, jadwal servis 250/500 HM</text>
+            <text x="506" y="236" fill="#e5f2eb" font-size="9.5">• Peta Kualitas Jalan (roughness) · Notifikasi instan WA/Telegram/Email</text>
+
+            <!-- 8. Web Dashboard -->
+            <rect x="890" y="64" width="262" height="84" rx="7" fill="#ffffff" stroke="#0d2b1f" stroke-width="1.5"/>
+            <text x="902" y="84" fill="#0d2b1f" font-size="11" font-weight="700">8. Web Dashboard Multi-Lokasi</text>
+            <text x="902" y="100" fill="#4e5e55" font-size="9.4">• Owner: Ringkasan biaya, anomali &amp; ROI</text>
+            <text x="902" y="114" fill="#4e5e55" font-size="9.4">• Manajer: Peta blok, jalan &amp; armada</text>
+            <text x="902" y="128" fill="#4e5e55" font-size="9.4">• Admin/Mekanik: Ekspor Excel/PDF otomatis</text>
+            <text x="902" y="141" fill="#1b543c" font-size="8.8">Filter per estate / kontraktor / unit</text>
+
+            <!-- 10. API Integration -->
+            <rect x="890" y="168" width="262" height="86" rx="7" fill="#faf1dc" stroke="#c58e26" stroke-width="1.5"/>
+            <text x="902" y="188" fill="#8a5f10" font-size="11" font-weight="700">10. API Integration Layer</text>
+            <text x="902" y="205" fill="#3c4d44" font-size="9.4">• REST API (JSON) + OAuth2/API Key</text>
+            <text x="902" y="219" fill="#3c4d44" font-size="9.4">• Webhook alert &amp; SFTP/GeoJSON batch</text>
+            <text x="902" y="233" fill="#3c4d44" font-size="9.4">• Siap suplai ke ERP Enterprise (SMF)</text>
+            <text x="902" y="246" fill="#8a5f10" font-size="8.8">atau software kebun eksisting klien</text>
+
+            <!-- Arrows -->
+            <line x1="228" y1="80" x2="270" y2="95" stroke="#1b543c" stroke-width="1.6" marker-end="url(#arrG)"/>
+            <line x1="228" y1="150" x2="270" y2="118" stroke="#1b543c" stroke-width="1.6" marker-end="url(#arrG)"/>
+            <line x1="228" y1="228" x2="270" y2="215" stroke="#1b543c" stroke-width="1.4" stroke-dasharray="4 2" marker-end="url(#arrG)"/>
+            <line x1="360" y1="148" x2="360" y2="166" stroke="#c58e26" stroke-width="1.6" marker-end="url(#arrB)"/>
+            <line x1="449" y1="196" x2="492" y2="116" stroke="#c58e26" stroke-width="1.8" marker-end="url(#arrB)"/>
+            <line x1="659" y1="106" x2="676" y2="106" stroke="#1b543c" stroke-width="1.6" marker-end="url(#arrG)"/>
+            <line x1="760" y1="148" x2="760" y2="166" stroke="#1b543c" stroke-width="1.6" marker-end="url(#arrG)"/>
+            <line x1="576" y1="148" x2="576" y2="166" stroke="#1b543c" stroke-width="1.4" stroke-dasharray="3 2" marker-end="url(#arrG)"/>
+            <line x1="844" y1="196" x2="888" y2="116" stroke="#1b543c" stroke-width="1.7" marker-end="url(#arrG)"/>
+            <line x1="844" y1="212" x2="888" y2="212" stroke="#c58e26" stroke-width="1.7" marker-end="url(#arrB)"/>
+
+            <!-- Bottom Engineering Strip -->
+            <rect x="12" y="278" width="1155" height="40" rx="7" fill="#f7f9f7" stroke="#d5ddd8"/>
+            <text x="26" y="302" fill="#0d2b1f" font-size="10.2" font-weight="700">Ketahanan Operasional:</text>
+            <text x="155" y="302" fill="#3c4d44" font-size="10">Blankspot (Buffer 7–30 hr)  |  Solar + LiFePO4 (Node Statis)  |  Plug-and-Play (Mekanik Ganti Sendiri)  |  Kalibrasi Awal BBM/IMU + Re-check 6 Bln  |  Multi-Site Tenant Scaling</text>
+          </svg>
+        </div>
+        <div class="grid-4">
+          <div class="panel" style="padding:10px 12px;"><strong class="small">Blankspot &amp; Sync</strong><p class="small muted" style="margin:3px 0 0;">Data tersimpan lokal dengan timestamp asli; diunggah otomatis saat sinyal muncul tanpa duplikasi.</p></div>
+          <div class="panel" style="padding:10px 12px;"><strong class="small">Daya &amp; Proteksi</strong><p class="small muted" style="margin:3px 0 0;">Node kendaraan pakai aki + Power Protector; node gudang/dispenser pakai panel surya + baterai cadangan.</p></div>
+          <div class="panel" style="padding:10px 12px;"><strong class="small">Kalibrasi &amp; Rawat</strong><p class="small muted" style="margin:3px 0 0;">Tabel kalibrasi tangki wajib dibuat saat instalasi; modul <em>heartbeat</em> deteksi kabel lepas lebih awal.</p></div>
+          <div class="panel" style="padding:10px 12px;"><strong class="small">Skalabilitas Multi-Kebun</strong><p class="small muted" style="margin:3px 0 0;">Satu cloud menampung banyak kebun/kontraktor dengan hak akses terpisah &amp; kuota API.</p></div>
+        </div>
+      </div>
+      <div class="s-foot">
+        <div class="s-foot-sources"><strong>Dasar Arsitektur:</strong> Mengembangkan fondasi <code>index.html</code> (Slide 02, 12–13) — <em>buffer 7–30 hari</em> [Perlu Konfirmasi Spesifikasi Hardware Satunol]</div>
+        <span>Arsitektur Referensi v1</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 16: LAE PLANTATION PILOT RESEARCH -->
+    <section class="slide" data-title="Riset Lapangan Kebun Lae (12 Area Validasi)" data-group="Kebun Lae">
+      <div class="s-head">
+        <div class="s-meta">
+          <span class="s-kicker"><span class="s-num-badge">16</span> Validasi Lapangan: Kebun Lae</span>
+          <span class="tag-row"><span class="etag base">Baseline 12 Area</span><span class="etag rec">Anti Over-Engineering</span></span>
+        </div>
+        <h2 class="s-title">Survei Kebun Lae diperdalam untuk menguji celah yang tidak terjawab oleh pendekatan digital SawitPRO</h2>
+        <p class="s-assertion">Jangan bertanya "apakah mau sensor?" — amati bukti fisik, cek cakupan sinyal, dan ukur kerugian riil di 12 area operasional sebelum menulis kode.</p>
+      </div>
+      <div class="s-body" style="gap:9px;">
+        <div class="tbl-wrap">
+          <table class="tbl dense">
+            <thead>
+              <tr>
+                <th style="width:15%">Research Area</th>
+                <th style="width:20%">What to Observe (Fisik)</th>
+                <th style="width:24%">Questions to Ask (Netral)</th>
+                <th style="width:22%">Potential TOHO Solution</th>
+                <th style="width:19%">Validation Method</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>1. Plantation Mapping</strong></td><td>Peta kertas/PDF/Google Earth vs batas blok aktual</td><td>Pernah salah hitung dosis pupuk/luas akibat peta tak akurat?</td><td>Impor GeoJSON / RTK hanya bila butuh presisi tinggi</td><td>Cek selisih luas sampel vs catatan kebun</td></tr>
+              <tr><td><strong>2. Block &amp; Tree Inventory</strong></td><td>Pohon mati/sisipan, parit &amp; tanggal sensus terakhir</td><td>Seberapa sering jumlah pokok diperbarui &amp; untuk apa?</td><td>Overlay titik masalah di app ringan (bukan drone wajib)</td><td>Audit dokumen sensus &amp; sampling 2–3 blok</td></tr>
+              <tr><td><strong>3. Fertilizer Distribution</strong></td><td>Kartu stok gudang vs nota keluar vs tebaran blok</td><td>Di titik mana selisih stok paling sering terjadi?</td><td>Foto geotag + audit keluar gudang (RFID jika masif)</td><td>Rekonsiliasi 3 bulan nota vs blok</td></tr>
+              <tr><td><strong>4. Pesticide Usage</strong></td><td>Log bahan kimia, takaran tangki &amp; bukti semprot</td><td>Ada blok yang disemprot ulang / gulma tak tuntas?</td><td>Form offline ringan + peta cakupan blok</td><td>Bandingkan biaya kimia vs area selesai</td></tr>
+              <tr><td><strong>5. Mandor &amp; Worker</strong></td><td>Apel pagi, buku absen, laporan WA &amp; sinyal blok</td><td>Berapa lama pemilik tahu progres harian &amp; blok mana blankspot?</td><td>Integrasi/sederhana (cek apakah cukup SOP/KebunPRO)</td><td>Ikuti 1 hari kerja mandor + tes sinyal</td></tr>
+              <tr><td><strong>6. Maintenance &amp; Road</strong></td><td>Kondisi jalan blok, parit, &amp; frekuensi excavator</td><td>Jalan mana paling sering bikin truk amblas/telat?</td><td><strong>IMU road roughness</strong> + ECU/Fuel alat berat kebun</td><td>Foto jalan rusak + log sewa alat berat</td></tr>
+              <tr><td><strong>7. Harvest Recording</strong></td><td>Cara hitung janjang/brondolan di TPH sore hari</td><td>Seberapa sering buah <em>restan</em> menginap &gt;24 jam?</td><td>Catat janjang offline + timestamp TPH (jika celah besar)</td><td>Observasi langsung TPH pukul 16.00–18.00</td></tr>
+              <tr><td><strong>8. TBS Transportation</strong></td><td>Surat jalan kebun vs tiket timbang PKS &amp; rute</td><td>Selisih berat &amp; waktu tempuh paling besar di armada mana?</td><td><strong>GPS + BBM truk TBS</strong> + alert deviasi rute/stop lama</td><td>Cocokkan 20 trip surat jalan vs tiket PKS</td></tr>
+              <tr><td><strong>9. Soil pH &amp; Moisture</strong></td><td>Riwayat uji lab tanah &amp; cara tentukan jenis pupuk</td><td>Kapan terakhir cek lab &amp; apa keputusan yang berubah?</td><td><strong>Tunda sensor permanen;</strong> cek cukup lab 1×/thn</td><td>Cek apakah anggaran pupuk sudah berbasis lab</td></tr>
+              <tr><td><strong>10. Plant Health</strong></td><td>Gejala Ganoderma/ulat api &amp; alur pelaporan</td><td>Berapa lama sejak gejala dilihat hingga ditangani?</td><td>Pin foto lokasi (hindari duplikasi Dokter Sawit)</td><td>Wawancara pekerja + cek arsip kasus hama</td></tr>
+              <tr><td><strong>11. Weather Monitoring</strong></td><td>Apakah ada alat ukur hujan manual &amp; catatannya?</td><td>Bagaimana hujan mengubah jadwal panen/pupuk/jalan?</td><td>Cukup 1 gauge standar/integrasi jika diminta</td><td>Cek apakah catatan hujan memengaruhi keputusan</td></tr>
+              <tr><td><strong>12. Security &amp; Asset</strong></td><td>Titik keluar-masuk, gudang BBM/pupuk, kunci</td><td>Aset apa paling rawan hilang (TBS, solar, pupuk)?</td><td><strong>Fuel monitoring gudang/genset</strong> + geofence aset</td><td>Audit catatan kehilangan 12 bulan terakhir</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout">
+          <strong>Pembeda dari Pendekatan SawitPRO:</strong> Jika Kebun Lae sudah rapi di RKH/administrasi namun bocor di <strong>BBM gudang, truk angkut TBS, jalan rusak, dan alat berat parit</strong>, maka TOHO langsung masuk lewat jalur IoT fisiknya tanpa membangun ulang aplikasi mandor seperti KebunPRO.
+        </div>
+      </div>
+      <div class="s-foot">
+        <div class="s-foot-sources"><strong>Sumber:</strong> Pengembangan dari Baseline Kebun Lae (<code>index.html</code> Slide 14–15, 6 peran wawancara) · Benchmark proses SawitPRO</div>
+        <span>Durasi Survei Est.: 3–5 Hari Lapangan</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 17: PRODUCT PRIORITIZATION (10 CRITERIA) -->
+    <section class="slide" data-title="Prioritas Portofolio Produk Sawit TOHO" data-group="Prioritas &amp; Rencana Kerja">
+      <div class="s-head">
+        <div class="s-meta">
+          <span class="s-kicker"><span class="s-num-badge">17</span> Prioritas Produk</span>
+          <span class="tag-row"><span class="etag rec">Rekomendasi</span><span class="etag infer">Evaluasi 10 Kriteria</span></span>
+        </div>
+        <h2 class="s-title">Tiga tingkat prioritas memfokuskan modal R&amp;D pada nilai finansial terukur dan kesiapan internal</h2>
+        <p class="s-assertion">Penilaian kualitatif 1–5 (Estimasi Strategis) terhadap 10 kriteria keputusan sebelum mengunci anggaran pengembangan.</p>
+      </div>
+      <div class="s-body" style="gap:10px;">
+        <div class="svg-box" style="padding:8px 12px;">
+          <svg viewBox="0 0 1140 156" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ringkasan skor komparatif prioritas produk TOHO">
+            <rect x="0" y="0" width="1140" height="156" fill="#ffffff"/>
+            <text x="16" y="20" fill="#133e2d" font-size="11.5" font-weight="700">Skor Indikatif Kelayakan Komersial &amp; Teknis (Skala 1–5 · Total Maks 50 — Estimasi Kualitatif)</text>
+            <!-- Grid lines -->
+            <line x1="330" y1="30" x2="330" y2="144" stroke="#b9c7bf"/>
+            <line x1="480" y1="30" x2="480" y2="144" stroke="#e4eae6" stroke-dasharray="3 3"/>
+            <line x1="630" y1="30" x2="630" y2="144" stroke="#e4eae6" stroke-dasharray="3 3"/>
+            <line x1="780" y1="30" x2="780" y2="144" stroke="#e4eae6" stroke-dasharray="3 3"/>
+            <line x1="930" y1="30" x2="930" y2="144" stroke="#e4eae6" stroke-dasharray="3 3"/>
+            <line x1="1080" y1="30" x2="1080" y2="144" stroke="#d5ddd8"/>
+            <text x="330" y="154" fill="#5b6c63" font-size="9" text-anchor="middle">0</text>
+            <text x="480" y="154" fill="#5b6c63" font-size="9" text-anchor="middle">10</text>
+            <text x="630" y="154" fill="#5b6c63" font-size="9" text-anchor="middle">20</text>
+            <text x="780" y="154" fill="#5b6c63" font-size="9" text-anchor="middle">30</text>
+            <text x="930" y="154" fill="#5b6c63" font-size="9" text-anchor="middle">40</text>
+            <text x="1080" y="154" fill="#5b6c63" font-size="9" text-anchor="middle">50</text>
+
+            <!-- Bars (15px per point) -->
+            <text x="16" y="47" fill="#0d2b1f" font-size="11" font-weight="700">P1 · ECU + Fuel Monitoring Bundle</text>
+            <rect x="330" y="34" width="615" height="17" rx="4" fill="#0d2b1f"/>
+            <text x="953" y="47" fill="#0d2b1f" font-size="10.5" font-weight="700">41 / 50</text>
+
+            <text x="16" y="70" fill="#1b543c" font-size="11" font-weight="700">P2 · Road Quality / Compactor (IMU)</text>
+            <rect x="330" y="57" width="540" height="17" rx="4" fill="#247150"/>
+            <text x="878" y="70" fill="#1b543c" font-size="10.5" font-weight="700">36 / 50</text>
+
+            <text x="16" y="93" fill="#1b543c" font-size="11" font-weight="700">P2 · Enterprise API Edge Gateway</text>
+            <rect x="330" y="80" width="525" height="17" rx="4" fill="#2f8a62"/>
+            <text x="863" y="93" fill="#1b543c" font-size="10.5" font-weight="700">35 / 50</text>
+
+            <text x="16" y="116" fill="#8a5f10" font-size="11" font-weight="700">P2 · Log Kebun Ringan (Pupuk/Truk)</text>
+            <rect x="330" y="103" width="435" height="17" rx="4" fill="#c58e26"/>
+            <text x="773" y="116" fill="#8a5f10" font-size="10.5" font-weight="700">29 / 50</text>
+
+            <text x="16" y="139" fill="#5b6c63" font-size="11" font-weight="700">P3 · Sensor Tanah NPK/pH &amp; Vib. Bearing</text>
+            <rect x="330" y="126" width="285" height="17" rx="4" fill="#8c9aa2"/>
+            <text x="623" y="139" fill="#5b6c63" font-size="10.5" font-weight="700">19 / 50</text>
+          </svg>
+        </div>
+        <div class="tbl-wrap">
+          <table class="tbl dense">
+            <thead>
+              <tr>
+                <th>Prioritas &amp; Produk</th>
+                <th>Severity</th><th>Demand</th><th>WTP</th><th>Persaingan*</th><th>Feasibility</th><th>R&amp;D Ready</th><th>Biaya Dev*</th><th>Kompleks Pasang*</th><th>Recurring</th><th>Nilai Terukur</th>
+                <th>Alasan Objektif</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="st p1">Priority 1</span><br><strong>ECU + Fuel Bundle</strong></td>
+                <td>5</td><td>5</td><td>5</td><td>4</td><td>4</td><td>4</td><td>3</td><td>3</td><td>4</td><td>4</td>
+                <td>Langsung tekan bocor solar &amp; downtime; SawitPRO belum terlihat di sini.</td>
+              </tr>
+              <tr>
+                <td><span class="st p2">Priority 2</span><br><strong>Road Quality / Compactor</strong></td>
+                <td>4</td><td>3</td><td>4</td><td>4</td><td>4</td><td>5</td><td>4</td><td>3</td><td>3</td><td>4</td>
+                <td>Langsung pakai IMU 6-axis &amp; GNSS TOHO; kuat untuk Enterprise &amp; kebun besar.</td>
+              </tr>
+              <tr>
+                <td><span class="st p2">Priority 2</span><br><strong>Enterprise API Gateway</strong></td>
+                <td>4</td><td>3</td><td>4</td><td>4</td><td>4</td><td>4</td><td>4</td><td>3</td><td>4</td><td>5</td>
+                <td>Mencegah benturan dengan ERP klien (SMF) &amp; perangkat lunak kebun eksisting.</td>
+              </tr>
+              <tr>
+                <td><span class="st p2">Priority 2</span><br><strong>Log Kebun Ringan (Pasca Lae)</strong></td>
+                <td>3</td><td>4</td><td>2</td><td>1</td><td>4</td><td>3</td><td>4</td><td>3</td><td>3</td><td>2</td>
+                <td>Persaingan sangat ketat (KebunPRO trial gratis); <strong>hanya jalan jika Lae validasi</strong>.</td>
+              </tr>
+              <tr>
+                <td><span class="st p3">Priority 3</span><br><strong>Sensor Tanah &amp; Vib. Bearing</strong></td>
+                <td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>1</td><td>1</td><td>2</td><td>3</td><td>2</td>
+                <td>Investasi tinggi, kalibrasi berat, &amp; SawitPRO sudah masuk Smart IoT tanah.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small muted" style="margin:0;">*Catatan skala: Untuk <em>Persaingan, Biaya Dev, dan Kompleksitas Pasang</em>, nilai lebih tinggi berarti <strong>lebih menguntungkan</strong> (persaingan lebih rendah / biaya lebih hemat / pasang lebih mudah). Skor adalah evaluasi analitis awal, bukan angka pasar absolut.</p>
+      </div>
+      <div class="s-foot">
+        <div class="s-foot-sources"><strong>Sumber:</strong> Sintesis baseline <code>index.html</code> (Slide 11) + hasil analisis kompetitif SawitPRO (Slide 10–13)</div>
+        <span>10 Kriteria Evaluasi</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 18: UPDATED TOHO WORK PLAN -->
+    <section class="slide" data-title="Evaluasi &amp; Revisi Work Plan TOHO" data-group="Prioritas &amp; Rencana Kerja">
+      <div class="s-head">
+        <div class="s-meta">
+          <span class="s-kicker"><span class="s-num-badge">18</span> Revised Work Plan</span>
+          <div class="filter-bar" role="group" aria-label="Filter track work plan">
+            <button type="button" class="fchip active" data-target="wp-tbl" data-filter="all">Semua Track (8)</button>
+            <button type="button" class="fchip" data-target="wp-tbl" data-filter="tech">Teknis (R&amp;D/HW/SW)</button>
+            <button type="button" class="fchip" data-target="wp-tbl" data-filter="field">Lapangan &amp; Uji</button>
+            <button type="button" class="fchip" data-target="wp-tbl" data-filter="biz">Bisnis &amp; Support</button>
+          </div>
+        </div>
+        <h2 class="s-title">Revisi work plan mempertahankan inti ECU+Fuel sambil menambahkan benchmark kompetitif dan API</h2>
+        <p class="s-assertion">Tidak mengganti seluruh rencana lama — hanya menajamkan prioritas, menambahkan aktivitas diferensiasi, dan membuang risiko duplikasi fitur.</p>
+      </div>
+      <div class="s-body" style="gap:9px;">
+        <div class="grid-4" style="gap:8px;">
+          <div class="panel" style="padding:7px 10px;border-left:3px solid #12613b;"><strong class="small">Dipertahankan:</strong><div class="small muted">Audit ECU, Pilot A (3–5 unit), SOP instalasi, Field Research Lae.</div></div>
+          <div class="panel" style="padding:7px 10px;border-left:3px solid #0d4f8b;"><strong class="small">Ditambahkan Baru:</strong><div class="small muted">Benchmarking spec Smart IoT, fokus audit jalan/truk TBS di Lae, posisi koeksistensi API.</div></div>
+          <div class="panel" style="padding:7px 10px;border-left:3px solid #c58e26;"><strong class="small">Ditunda (Postponed):</strong><div class="small muted">Pengembangan app mandor penuh, sensor tanah NPK permanen, vib. bearing.</div></div>
+          <div class="panel" style="padding:7px 10px;border-left:3px solid #9b241d;"><strong class="small">Dihapus (Removed):</strong><div class="small muted">Ide marketplace pupuk, konsultasi agronomi, GPS tracker polos tanpa ECU/BBM.</div></div>
+        </div>
+        <div class="tbl-wrap">
+          <table class="tbl dense" id="wp-tbl">
+            <thead>
+              <tr>
+                <th style="width:13%">Track</th><th style="width:19%">Activity</th><th style="width:15%">Objective</th><th style="width:10%">PIC</th><th style="width:16%">Deliverable</th><th style="width:9%">Timeline</th><th style="width:11%">KPI</th><th style="width:7%">Prio</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-cat="tech"><td><strong>Product R&amp;D</strong><br><span class="small muted">Fase 1</span></td><td>Audit ECU internal &amp; verifikasi ulang spec lapangan Smart IoT SawitPRO</td><td>Kunci kompatibilitas &amp; pastikan tidak ada blindspot fitur</td><td>R&amp;D Lead</td><td>Matriks ECU v1 &amp; Memo Benchmark</td><td>Hr 1–30</td><td>100% status siap/uji jelas</td><td><span class="st p1">P0</span></td></tr>
+              <tr data-cat="tech"><td><strong>Hardware &amp; FW</strong><br><span class="small muted">Fase 1–2</span></td><td>Finalisasi 5 set TOHO ECU+Fuel Gateway (Power Prot., buffer, read-only)</td><td>Paket keras aman &amp; siap uji di alat berat/truk</td><td>HW/FW Lead</td><td>5 unit Pilot A + SOP kalibrasi</td><td>Hr 20–60</td><td>0 gangguan listrik; ≥7 hr buffer</td><td><span class="st p1">P0</span></td></tr>
+              <tr data-cat="tech"><td><strong>Backend &amp; App</strong><br><span class="small muted">Fase 2</span></td><td>Modul BBM, alert WA/Excel &amp; dokumentasi API REST/MQTT/SFTP</td><td>Output mudah dipakai tanpa ERP &amp; siap koeksistensi</td><td>SW/Backend</td><td>Dashboard v1 + OpenAPI doc</td><td>Hr 30–90</td><td>Alert &lt;5 mnt; sync ≥99%</td><td><span class="st p1">P0</span></td></tr>
+              <tr data-cat="field"><td><strong>Field Survey</strong><br><span class="small muted">Fase 1</span></td><td>Eksekusi 12 area + wawancara 6 peran Kebun Lae (fokus BBM/jalan/TBS)</td><td>Validasi masalah tak terjawab software kebun</td><td>Product + Field</td><td>Laporan Lae + peta sinyal</td><td>Hr 15–45</td><td>12 area lengkap + Go/Hold</td><td><span class="st p1">P0</span></td></tr>
+              <tr data-cat="field"><td><strong>Field Testing</strong><br><span class="small muted">Fase 2–3</span></td><td>Uji Pilot A (3–5 unit) &amp; uji IMU kualitas jalan (opsional truk Lae)</td><td>Buktikan akurasi HM/BBM &amp; daya tahan medan</td><td>QA &amp; Field</td><td>Laporan Pilot A + bug list</td><td>Hr 60–120</td><td>Uptime ≥95%; HM ≥98%</td><td><span class="st p1">P0</span></td></tr>
+              <tr data-cat="biz"><td><strong>Business Dev</strong><br><span class="small muted">Fase 1–2</span></td><td>Kunci MoU Pilot A, hitung BOM/pricing &amp; jajaki 2 klien Enterprise (API)</td><td>Model langganan sehat &amp; pipeline B2B awal</td><td>BD + Finance</td><td>MoU Pilot A + Struktur Harga</td><td>Hr 1–75</td><td>1 MoU; margin BOM teruji</td><td><span class="st p1">P0</span></td></tr>
+              <tr data-cat="biz"><td><strong>Sales &amp; Mktg</strong><br><span class="small muted">Fase 3</span></td><td>Susun studi kasus ROI Pilot A &amp; narasi pembeda vs GPS murah/KebunPRO</td><td>Percepat konversi demo ke kontrak berbayar</td><td>Sales &amp; Mktg</td><td>Sales Deck + 1-Pager ROI</td><td>Hr 90–150</td><td>Konversi Pilot→Paid ≥50%</td><td><span class="st p2">P1</span></td></tr>
+              <tr data-cat="biz"><td><strong>Install &amp; Support</strong><br><span class="small muted">Fase 2–4</span></td><td>SOP pasang plug-and-play, BAST, monitoring heartbeat &amp; SLA tiket</td><td>Tekan biaya kunjungan teknisi luar kota</td><td>Ops &amp; Support</td><td>Buku SOP + Dashboard Heartbeat</td><td>Hr 60–180</td><td>Pasang ≤1 hr; respons &lt;4 jam</td><td><span class="st p1">P0</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="s-foot">
+        <div class="s-foot-sources"><strong>Sumber:</strong> Revisi dari Baseline Work Plan <code>index.html</code> (Slide 17–18) — Timeline indikatif pasca konfirmasi kapasitas tim</div>
+        <span>8 Workstream Terpadu</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 19: 30/60/90/180-DAY ROADMAP -->
+    <section class="slide" data-title="Roadmap Implementasi 30 / 60 / 90 / 180 Hari" data-group="Prioritas &amp; Rencana Kerja">
+      <div class="s-head">
+        <div class="s-meta">
+          <span class="s-kicker"><span class="s-num-badge">19</span> Roadmap Bertahap</span>
+          <span class="tag-row"><span class="etag rec">Stage-Gated</span><span class="etag base">Realistis Kapasitas Tim</span></span>
+        </div>
+        <h2 class="s-title">Roadmap 180 hari menggunakan gerbang keputusan agar tidak ada investasi R&amp;D sebelum bukti pasar</h2>
+        <p class="s-assertion">Setiap fase dibatasi kriteria lulus (Go/No-Go) dan tetap menjaga operasional produk TOHO EGS yang sudah menghasilkan pendapatan.</p>
+      </div>
+      <div class="s-body" style="gap:12px;">
+        <div class="svg-box" style="padding:10px 14px;">
+          <svg viewBox="0 0 1140 165" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gantt timeline 30 60 90 180 hari">
+            <rect x="0" y="0" width="1140" height="165" fill="#ffffff"/>
+            <!-- Column headers -->
+            <rect x="230" y="10" width="215" height="24" rx="4" fill="#0d2b1f"/>
+            <text x="337" y="26" fill="#d9a841" font-size="11" font-weight="700" text-anchor="middle">Hari 1–30 · Fondasi &amp; Audit</text>
+            <rect x="453" y="10" width="215" height="24" rx="4" fill="#133e2d"/>
+            <text x="560" y="26" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle">Hari 31–60 · Siap Pilot</text>
+            <rect x="676" y="10" width="215" height="24" rx="4" fill="#1b543c"/>
+            <text x="783" y="26" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle">Hari 61–90 · Uji &amp; Validasi</text>
+            <rect x="899" y="10" width="225" height="24" rx="4" fill="#247150"/>
+            <text x="1011" y="26" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle">Hari 91–180 · Komersialisasi</text>
+
+            <!-- Swimlanes -->
+            <line x1="16" y1="62" x2="1124" y2="62" stroke="#edf1ee"/>
+            <line x1="16" y1="90" x2="1124" y2="90" stroke="#edf1ee"/>
+            <line x1="16" y1="118" x2="1124" y2="118" stroke="#edf1ee"/>
+            <line x1="16" y1="146" x2="1124" y2="146" stroke="#edf1ee"/>
+
+            <text x="18" y="52" fill="#0d2b1f" font-size="10.5" font-weight="700">1. R&amp;D &amp; Kebun Lae</text>
+            <rect x="234" y="40" width="320" height="17" rx="4" fill="#247150"/>
+            <text x="394" y="52" fill="#ffffff" font-size="9" font-weight="600" text-anchor="middle">Audit ECU + Survei Kebun Lae (12 Area)</text>
+            <rect x="570" y="40" width="140" height="17" rx="4" fill="#c58e26"/>
+            <text x="640" y="52" fill="#081c14" font-size="9" font-weight="700" text-anchor="middle">Gate: Go / Hold Lae</text>
+
+            <text x="18" y="80" fill="#0d2b1f" font-size="10.5" font-weight="700">2. Hardware &amp; Firmware</text>
+            <rect x="330" y="68" width="290" height="17" rx="4" fill="#0d2b1f"/>
+            <text x="475" y="80" fill="#d9a841" font-size="9" font-weight="600" text-anchor="middle">5 Set ECU+Fuel Gateway + SOP Pasang</text>
+            <rect x="680" y="68" width="330" height="17" rx="4" fill="#1b543c"/>
+            <text x="845" y="80" fill="#ffffff" font-size="9" font-weight="600" text-anchor="middle">Iterasi Lapangan + IMU Road Quality</text>
+
+            <text x="18" y="108" fill="#0d2b1f" font-size="10.5" font-weight="700">3. Backend, Cloud &amp; API</text>
+            <rect x="420" y="96" width="340" height="17" rx="4" fill="#133e2d"/>
+            <text x="590" y="108" fill="#ffffff" font-size="9" font-weight="600" text-anchor="middle">Rekonsiliasi BBM + Alert WA/Excel</text>
+            <rect x="780" y="96" width="310" height="17" rx="4" fill="#2f8a62"/>
+            <text x="935" y="108" fill="#ffffff" font-size="9" font-weight="600" text-anchor="middle">Enterprise API Doc &amp; Mini-Pilot (jika Go)</text>
+
+            <text x="18" y="136" fill="#0d2b1f" font-size="10.5" font-weight="700">4. Pilot, Sales &amp; Support</text>
+            <rect x="260" y="124" width="240" height="17" rx="4" fill="#c58e26"/>
+            <text x="380" y="136" fill="#081c14" font-size="9" font-weight="700" text-anchor="middle">MoU Pilot A + Hitung BOM</text>
+            <rect x="676" y="124" width="205" height="17" rx="4" fill="#0d2b1f"/>
+            <text x="778" y="136" fill="#ffffff" font-size="9" font-weight="600" text-anchor="middle">Eksekusi Pilot A (3–5 Unit)</text>
+            <rect x="899" y="124" width="222" height="17" rx="4" fill="#8a5f10"/>
+            <text x="1010" y="136" fill="#ffffff" font-size="9" font-weight="700" text-anchor="middle">Studi Kasus + Penjualan + SLA</text>
+          </svg>
+        </div>
+        <div class="grid-4">
+          <div class="panel white accent-green">
+            <h3 class="p-title">30 Hari Pertama</h3>
+            <ul class="b-list">
+              <li>Konfirmasi 7 data internal Satunol (BOM, ECU, tim).</li>
+              <li>Finalisasi daftar model Hitachi/Komatsu teruji.</li>
+              <li>Persiapan &amp; eksekusi awal survei Kebun Lae.</li>
+              <li>Kunci 1 kandidat mitra Pilot A.</li>
+            </ul>
+          </div>
+          <div class="panel white accent-green">
+            <h3 class="p-title">60 Hari</h3>
+            <ul class="b-list">
+              <li>Laporan validasi Kebun Lae + peta sinyal selesai.</li>
+              <li>Keputusan <strong>Go / Simplify / Hold</strong> modul kebun.</li>
+              <li>5 set perangkat Pilot A siap kalibrasi.</li>
+              <li>Draf struktur harga hardware + langganan.</li>
+            </ul>
+          </div>
+          <div class="panel white accent-brass">
+            <h3 class="p-title">90 Hari</h3>
+            <ul class="b-list">
+              <li>Pilot A berjalan aktif di 3–5 alat berat/truk.</li>
+              <li>Dashboard BBM/ECU + alert WA/Excel aktif.</li>
+              <li>Dokumentasi Open API siap dibawa ke Enterprise.</li>
+              <li>Evaluasi awal ROI &amp; akurasi lapangan.</li>
+            </ul>
+          </div>
+          <div class="panel forest">
+            <h3 class="p-title">180 Hari</h3>
+            <ul class="b-list">
+              <li>Konversi Pilot A ke kontrak berbayar + studi kasus.</li>
+              <li>PoC Enterprise (API / IMU Road Quality) berjalan.</li>
+              <li>Penjajakan 2 distributor/rental alat bekas.</li>
+              <li>Mini-pilot Lae (hanya bila lolos Gate 60 hari).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="s-foot">
+        <div class="s-foot-sources"><strong>Sumber:</strong> Diselaraskan dengan Stage-Gated Roadmap <code>index.html</code> (Slide 19) · <em>Estimasi durasi bergantung kapasitas tim aktif</em></div>
+        <span>Gerbang Keputusan Ketat</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 20: RISKS & VALIDATION REQUIREMENTS -->
+    <section class="slide" data-title="Risiko &amp; Kebutuhan Validasi" data-group="Keputusan &amp; Risiko">
+      <div class="s-head">
+        <div class="s-meta">
+          <span class="s-kicker"><span class="s-num-badge">20</span> Risiko &amp; Asumsi Kritis</span>
+          <span class="tag-row"><span class="etag risk">Mitigasi Risiko</span><span class="etag unver">Wajib Divalidasi</span></span>
+        </div>
+        <h2 class="s-title">Empat kelompok risiko utama harus dikunci melalui validasi lapangan sebelum ekspansi komersial</h2>
+        <p class="s-assertion">Risiko terbesar bukan kalah fitur software dari SawitPRO, melainkan salah hitung BOM, sabotase lapangan, atau kustomisasi tak berujung.</p>
+      </div>
+      <div class="s-body">
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th style="width:16%">Kategori Risiko</th>
+                <th style="width:27%">Skenario Risiko Spesifik</th>
+                <th style="width:11%">Dampak</th>
+                <th style="width:24%">Rencana Mitigasi Konkret</th>
+                <th style="width:22%">Validasi yang Dibutuhkan</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Kompetitif</strong></td>
+                <td>SawitPRO menawarkan <em>trial 30 hari</em>, bundling pupuk, atau menambah fitur IoT armada di masa depan.</td>
+                <td><span class="st part">Sedang</span></td>
+                <td>Jangan perang di app kebun; perkuat bukti ROI fisik (ECU+BBM+Jalan) &amp; posisi koeksistensi API.</td>
+                <td>Tanyakan ke prospek apakah mereka sudah/pernah ditawari SawitPRO &amp; apa kekurangannya.</td>
+              </tr>
+              <tr>
+                <td><strong>Teknis &amp; Garansi</strong></td>
+                <td>Variasi protokol ECU proprietary (Hitachi/Komatsu), mesin tua tanpa CAN, atau klaim merusak garansi alat.</td>
+                <td><span class="st hold">Tinggi</span></td>
+                <td>Kabel Y-harness <em>read-only</em> terisolasi, Power Protector, mode fallback mekanikal, &amp; berita acara pra-pasang.</td>
+                <td>Uji langsung pada 3–5 model unit paling populer sebelum menjanjikan kompatibilitas luas.</td>
+              </tr>
+              <tr>
+                <td><strong>Manusia &amp; Lapangan</strong></td>
+                <td>Sabotase kabel sensor BBM oleh oknum operator; mandor menolak pakai aplikasi baru di Kebun Lae.</td>
+                <td><span class="st hold">Tinggi</span></td>
+                <td>Selongsong baja + segel + <em>tamper alert</em>; libatkan manajemen klien; UX mobile super sederhana (3 klik).</td>
+                <td>Amati budaya pengawasan &amp; literasi digital mandor saat survei Kebun Lae.</td>
+              </tr>
+              <tr>
+                <td><strong>Komersial &amp; Sumber Daya</strong></td>
+                <td>Kustomisasi berlebih (scope creep), BOM terlalu mahal dibanding WTP klien, atau biaya kunjungan teknisi bengkak.</td>
+                <td><span class="st hold">Tinggi</span></td>
+                <td>Pisahkan produk inti vs kustom berbayar; desain <em>plug-and-play</em>; hitung margin sebelum menetapkan harga.</td>
+                <td>Konfirmasi BOM final, kapasitas tim per divisi, &amp; kesediaan bayar (WTP) pemilik kebun.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout neutral">
+          <strong>Asumsi Belum Terverifikasi yang Wajib Diperiksa (Daftar Cek Internal):</strong>
+          (1) Daftar lengkap model Hitachi/Komatsu yang sudah berhasil dibaca Satunol ·
+          (2) Kapasitas riil tim HW/FW/SW tanpa mengganggu proyek EGS ·
+          (3) Profil kebun Lae (luas, umur tanam, jumlah truk/alat berat, sinyal seluler) ·
+          (4) Spec teknis resmi/aktual Smart IoT SawitPRO di lapangan (jika ada klien yang pernah memasang).
+        </div>
+      </div>
+      <div class="s-foot">
+        <div class="s-foot-sources"><strong>Sumber:</strong> Sintesis risiko baseline <code>index.html</code> (Slide 21) + risiko kompetitif SawitPRO</div>
+        <span>Manajemen Risiko Strategis</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 21: MANAGEMENT DECISIONS REQUIRED -->
+    <section class="slide" data-title="6 Keputusan Manajemen yang Dibutuhkan" data-group="Keputusan &amp; Risiko">
+      <div class="s-head">
+        <div class="s-meta">
+          <span class="s-kicker"><span class="s-num-badge">21</span> Pengambilan Keputusan</span>
+          <span class="tag-row"><span class="etag rec">Action Required</span></span>
+        </div>
+        <h2 class="s-title">Enam keputusan manajemen dibutuhkan hari ini agar tim dapat mengeksekusi 30 hari pertama tanpa keraguan</h2>
+        <p class="s-assertion">Setiap keputusan memiliki batas waktu dan konsekuensi alokasi sumber daya yang jelas.</p>
+      </div>
+      <div class="s-body">
+        <div class="dec-grid">
+          <div class="dec-card">
+            <h4>D1 · Arah Positioning TOHO</h4>
+            <p>Setujui posisi TOHO sebagai <strong>Modular Field &amp; Asset Intelligence Platform</strong> — bukan replika ERP/app kebun penuh seperti KebunPRO.</p>
+            <div class="dec-opt"><strong>Rekomendasi:</strong> Setujui Opsi C (Slide 14).</div>
+          </div>
+          <div class="dec-card">
+            <h4>D2 · Penghentian Scope Non-Inti</h4>
+            <p>Hentikan sementara ide R&amp;D sensor tanah NPK permanen, marketplace pupuk, dan layanan konsultasi agronomi.</p>
+            <div class="dec-opt"><strong>Rekomendasi:</strong> Status <em>Hold / Exclude</em> hingga ada bukti WTP kuat.</div>
+          </div>
+          <div class="dec-card">
+            <h4>D3 · Fokus Sumber Daya Pilot A</h4>
+            <p>Tetapkan alokasi personil HW/FW/SW untuk menyelesaikan 5 set <strong>ECU + Fuel Gateway</strong> tanpa mengganggu pengiriman TOHO EGS.</p>
+            <div class="dec-opt"><strong>Target:</strong> Konfirmasi nama PIC &amp; % alokasi minggu ini.</div>
+          </div>
+          <div class="dec-card">
+            <h4>D4 · Mandat Survei Kebun Lae</h4>
+            <p>Setujui jadwal survei 3–5 hari di Kebun Lae dengan mandat validasi 12 area (tanpa membawa janji produk/brosur sensor).</p>
+            <div class="dec-opt"><strong>Gerbang:</strong> Keputusan Go/Hold keluar H+5 pasca survei.</div>
+          </div>
+          <div class="dec-card">
+            <h4>D5 · Kebijakan Harga &amp; BOM</h4>
+            <p>Sahkan keterbukaan data BOM perangkat saat ini &amp; prinsip skema pendapatan campuran (perangkat/pasang + langganan bulanan).</p>
+            <div class="dec-opt"><strong>Target:</strong> Draf harga v1 tersedia sebelum Hari ke-60.</div>
+          </div>
+          <div class="dec-card">
+            <h4>D6 · Strategi Akun Enterprise</h4>
+            <p>Setujui pendekatan koeksistensi <strong>API-first</strong> (REST/MQTT/SFTP) untuk klien besar seperti SMF agar tidak bersaing dengan ERP internal.</p>
+            <div class="dec-opt"><strong>Target:</strong> Pilih 1–2 kasus spesifik (Road Quality / Fuel).</div>
+          </div>
+        </div>
+        <div class="callout forest" style="margin-top:4px;">
+          <strong>Mengapa keputusan cepat penting?</strong> Setiap bulan penundaan audit internal (BOM, kompatibilitas ECU, &amp; akses Kebun Lae) menunda konversi Pilot A menjadi pendapatan berulang dan membuka risiko tim R&amp;D menghabiskan energi di fitur yang sudah dikomoditisasi oleh kompetitor.
+        </div>
+      </div>
+      <div class="s-foot">
+        <div class="s-foot-sources"><strong>Dasar Keputusan:</strong> Seluruh analisis &amp; rekomendasi Slide 03–20 · Siap dibahas dalam rapat manajemen Satunol</div>
+        <span>Daftar Keputusan Eksekutif</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 22: STRATEGIC CONCLUSION (8 KEY ANSWERS) -->
+    <section class="slide" data-title="Kesimpulan Strategis (8 Pertanyaan Kunci)" data-group="Kesimpulan">
+      <div class="s-head">
+        <div class="s-meta">
+          <span class="s-kicker"><span class="s-num-badge">22</span> Kesimpulan Strategis</span>
+          <span class="tag-row"><span class="etag rec">Ringkasan Eksekutif</span><span class="etag obs">Berbasis Bukti</span></span>
+        </div>
+        <h2 class="s-title">Jawaban langsung terhadap 8 pertanyaan strategis manajemen berdasarkan fakta publik &amp; baseline TOHO</h2>
+        <p class="s-assertion">TOHO tidak disimpulkan lebih unggul secara menyeluruh — setiap kekuatan SawitPRO diakui secara objektif untuk menemukan posisi menang TOHO.</p>
+      </div>
+      <div class="s-body">
+        <div class="q-grid">
+          <div class="q-card"><span class="q-badge">01</span><div><h4>Seberapa luas cakupan SawitPRO?</h4><p>Sangat luas pada operasional manusia &amp; rantai nilai sawit rakyat–menengah: 8+ aplikasi peran, pemetaan, agronomi lab, toko pupuk, hingga Smart IoT tanah &amp; cuaca.</p></div></div>
+          <div class="q-card"><span class="q-badge">02</span><div><h4>Di mana SawitPRO paling kuat?</h4><p>Manajemen alur kerja kebun (RKH, offline mode, TimPRO), rantai pasok TBS (AgenPRO/SupirPRO/KUDPRO), layanan agronomi (Dokter Sawit), &amp; distribusi input.</p></div></div>
+          <div class="q-card"><span class="q-badge">03</span><div><h4>Di mana TOHO berpotensi berbeda?</h4><p>Hardware industri tahan ekstrem (IP67, Power Protector), alat berat/ECU (Hitachi/Komatsu), rekonsiliasi BBM anti-sabotase, audit jalan IMU, &amp; integrasi API Enterprise.</p></div></div>
+          <div class="q-card"><span class="q-badge">04</span><div><h4>Perlu app manajemen kebun lengkap?</h4><p><strong>Tidak.</strong> Membangun replika KebunPRO berisiko tinggi, mahal dirawat, &amp; langsung berbenturan dengan <em>trial 30 hari</em> serta ekosistem pupuk SawitPRO.</p></div></div>
+          <div class="q-card"><span class="q-badge">05</span><div><h4>Lebih baik fokus IoT &amp; field intelligence?</h4><p><strong>Ya.</strong> Fokus pada data otomatis dari aset fisik (mesin, BBM, truk, jalan) ditambah antarmuka sederhana (alert WA/Excel/API) sesuai kekuatan R&amp;D Satunol.</p></div></div>
+          <div class="q-card"><span class="q-badge">06</span><div><h4>Bagaimana melengkapi/berbeda dari SawitPRO?</h4><p>Bekerja berdampingan: klien dapat tetap memakai aplikasi kebun/ERP untuk RKH &amp; agronomi, sementara TOHO memasok data telemetri lapangan akurat lewat API.</p></div></div>
+          <div class="q-card"><span class="q-badge">07</span><div><h4>Pilot paling layak di Kebun Lae?</h4><p><strong>Validasi dulu 3–5 hari.</strong> Jika terbukti bocor: mini-pilot <em>BBM gudang/truk TBS + kondisi jalan</em>. Tunda penanaman sensor tanah NPK permanen.</p></div></div>
+          <div class="q-card"><span class="q-badge">08</span><div><h4>Apa yang dikerjakan 90 hari ke depan?</h4><p>Audit ECU &amp; BOM internal, survei Kebun Lae + keputusan Go/Hold, rakit 5 set ECU+Fuel, rilis alert BBM/Excel &amp; OpenAPI, serta mulai Pilot A aktif di 3–5 unit.</p></div></div>
+        </div>
+        <div class="callout brass">
+          <strong>Catatan Kejujuran Analisis:</strong> Belum ada bukti kinerja independen maupun data harga/BOM internal yang membenarkan klaim "TOHO pasti menang di seluruh pasar sawit". Keunggulan TOHO harus <strong>dibuktikan di lapangan lewat Pilot A dan survei Kebun Lae</strong>.
+        </div>
+      </div>
+      <div class="s-foot">
+        <div class="s-foot-sources"><strong>Sumber:</strong> Rangkuman terpadu seluruh temuan publik SawitPRO &amp; evaluasi baseline TOHO</div>
+        <span>Kesimpulan Manajemen</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 23: NEXT 14 DAYS ACTION PLAN -->
+    <section class="slide" data-title="Rencana Aksi 14 Hari ke Depan" data-group="Kesimpulan">
+      <div class="s-head">
+        <div class="s-meta">
+          <span class="s-kicker"><span class="s-num-badge">23</span> Langkah Operasional Terdekat</span>
+          <span class="tag-row"><span class="etag rec">Checklist Eksekusi</span></span>
+        </div>
+        <h2 class="s-title">Tindakan 14 hari pertama untuk menggerakkan keputusan rapat menjadi progres nyata</h2>
+        <p class="s-assertion">Daftar tugas pendek dan terukur lintas 4 kelompok peran sebelum tim terjun ke Kebun Lae dan Pilot A.</p>
+      </div>
+      <div class="s-body">
+        <div class="grid-2">
+          <div class="panel white accent-green">
+            <h3 class="p-title">Minggu 1 (Hari 1–7): Penguncian Data &amp; Mandat</h3>
+            <ul class="b-list" style="gap:9px;">
+              <li><strong>Manajemen (D1–D6):</strong> Sahkan posisi modular, hentikan scope non-inti, &amp; tetapkan PIC lintas tim.</li>
+              <li><strong>Tim R&amp;D &amp; Hardware:</strong> Jawab 7 pertanyaan internal dari baseline (daftar model ECU Hitachi/Komatsu teruji, status gateway, estimasi BOM awal).</li>
+              <li><strong>Tim Produk / Field:</strong> Finalisasi kuesioner cetak/offline 12 area + lembar uji sinyal seluler untuk Kebun Lae.</li>
+              <li><strong>Tim BD:</strong> Konfirmasi jadwal &amp; kontak 1–2 kandidat kontraktor/rental untuk Pilot A (ECU+Fuel).</li>
+            </ul>
+          </div>
+          <div class="panel white accent-brass">
+            <h3 class="p-title">Minggu 2 (Hari 8–14): Validasi Awal &amp; Persiapan Lapangan</h3>
+            <ul class="b-list" style="gap:9px;">
+              <li><strong>Tim R&amp;D &amp; SW:</strong> Sepakati format <em>payload</em> standar ECU+Fuel + status <em>buffer offline</em> eksisting.</li>
+              <li><strong>Tim Riset Lapangan:</strong> Konfirmasi profil awal Kebun Lae (luas, jumlah truk/alat berat, jadwal panen) &amp; atur keberangkatan.</li>
+              <li><strong>Tim BD &amp; Legal:</strong> Siapkan draf MoU Pilot A yang memuat batas waktu, kriteria sukses (uptime/HM/BBM), &amp; berita acara pra-pasang.</li>
+              <li><strong>Riset Kompetitif Lanjutan (Opsional):</strong> Jika akses tersedia, cek demo resmi / quote publik KebunPRO &amp; Smart IoT SawitPRO secara etis untuk verifikasi harga &amp; spec.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="panel forest">
+          <h3 class="p-title">Satu Kalimat Pegangan bagi Seluruh Tim PT Satunol MikroSistem</h3>
+          <p style="margin:0;font-size:15px;line-height:1.5;color:#ffffff;">
+            "Biarkan kompetitor mengelola formulir harian dan pasar pupuk — <strong>TOHO memenangkan kepercayaan industri dengan data perangkat keras yang akurat, tahan banting, tidak bisa diakali, dan langsung menyelamatkan biaya operasional di lapangan.</strong>"
+          </p>
+        </div>
+      </div>
+      <div class="s-foot">
+        <div class="s-foot-sources"><strong>Terkait:</strong> 7 Pertanyaan Klarifikasi Internal pada <code>index.html</code> (Slide 21)</div>
+        <span>Checklist Pasca Presentasi</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 24: REFERENCES & VERIFICATION REGISTER -->
+    <section class="slide" data-title="Daftar Referensi &amp; Register Verifikasi" data-group="Referensi">
+      <div class="s-head">
+        <div class="s-meta">
+          <span class="s-kicker"><span class="s-num-badge">24</span> Lampiran &amp; Sumber</span>
+          <span class="tag-row"><span class="etag public">Tautan Klikable</span><span class="etag unver">Akses 23 Des 2026</span></span>
+        </div>
+        <h2 class="s-title">Register sumber publik SawitPRO dan dokumen baseline internal TOHO</h2>
+        <p class="s-assertion">Setiap pernyataan material mengenai SawitPRO merujuk ke sumber resmi yang dapat diverifikasi ulang; hasil demo tidak resmi pihak ketiga (mis. repositori/situs klon) tidak digunakan.</p>
+      </div>
+      <div class="s-body" style="gap:10px;">
+        <div class="tbl-wrap">
+          <table class="tbl dense">
+            <thead>
+              <tr>
+                <th style="width:22%">Judul Sumber</th>
+                <th style="width:29%">URL / Lokasi File</th>
+                <th style="width:12%">Tanggal Akses</th>
+                <th style="width:21%">Halaman / Produk Relevan</th>
+                <th style="width:16%">Jenis Bukti</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>SawitPRO Official Website</strong></td><td><a href="https://www.sawitpro.id/" target="_blank" rel="noopener">https://www.sawitpro.id/</a></td><td>23 Des 2026</td><td>Profil perusahaan, lokasi kantor, visi ekosistem</td><td><span class="etag public">Fakta Publik</span></td></tr>
+              <tr><td><strong>SawitPRO Produk Hub</strong></td><td><a href="https://www.sawitpro.id/produk" target="_blank" rel="noopener">https://www.sawitpro.id/produk</a></td><td>23 Des 2026</td><td>PetaniPRO, AgenPRO, MitraPRO, TimPRO, Toko</td><td><span class="etag public">Fakta Publik</span></td></tr>
+              <tr><td><strong>KebunPRO Product Page</strong></td><td><a href="https://www.sawitpro.id/produk/kebunpro" target="_blank" rel="noopener">https://www.sawitpro.id/produk/kebunpro</a></td><td>23 Des 2026</td><td>Web/Mobile, RKH, Offline Mode, trial 30 hari</td><td><span class="etag public">Publik</span> + <span class="etag claim">Klaim</span></td></tr>
+              <tr><td><strong>Manajemen Kebun Page</strong></td><td><a href="https://www.sawitpro.id/manajemenkebun" target="_blank" rel="noopener">https://www.sawitpro.id/manajemenkebun</a></td><td>23 Des 2026</td><td>Rotasi panen, delegasi tugas, produktivitas</td><td><span class="etag public">Publik</span> + <span class="etag claim">Klaim</span></td></tr>
+              <tr><td><strong>SawitPRO Smart IoT</strong></td><td><a href="https://iot.sawitpro.com/" target="_blank" rel="noopener">https://iot.sawitpro.com/</a></td><td>23 Des 2026</td><td>Nursery IoT, NPK/pH, Cuaca 6-in-1, klaim 30%</td><td><span class="etag public">Publik</span> + <span class="etag claim">Klaim</span></td></tr>
+              <tr><td><strong>Dokter Sawit &amp; Artikel</strong></td><td><a href="https://www.sawitpro.id/" target="_blank" rel="noopener">sawitpro.id (Dokter Sawit &amp; Edukasi)</a></td><td>23 Des 2026</td><td>Uji tanah/daun lab, konsultasi, pemetaan drone</td><td><span class="etag public">Fakta Publik</span></td></tr>
+              <tr><td><strong>Google Play: PT Digital Sawit Pro</strong></td><td><a href="https://play.google.com/store/apps/developer?id=PT+Digital+Sawit+Pro" target="_blank" rel="noopener">play.google.com (PT Digital Sawit Pro)</a></td><td>23 Des 2026</td><td>PetaniPRO, TimPRO, AgenPRO, SupirPRO, KUDPRO, DutaPRO</td><td><span class="etag public">Fakta Publik</span></td></tr>
+              <tr><td><strong>Profil Legal &amp; Akademik</strong></td><td><a href="https://companieshouse.id/" target="_blank" rel="noopener">companieshouse.id</a> · <a href="https://ulb.ac.id/" target="_blank" rel="noopener">ulb.ac.id</a></td><td>23 Des 2026</td><td>Pendirian Des 2022; kepemimpinan Petra Barus</td><td><span class="etag public">Fakta Publik</span></td></tr>
+              <tr><td><strong>Tracxn Company Listing</strong></td><td><a href="https://tracxn.com/" target="_blank" rel="noopener">tracxn.com (PT Digital Sawit Pro)</a></td><td>23 Des 2026</td><td>Konfirmasi belum ada pengungkapan Seri A luas</td><td><span class="etag unver">Belum Terverifikasi</span></td></tr>
+              <tr><td><strong>Baseline Strategi TOHO</strong></td><td><a href="index.html">index.html (Folder Lokal Workspace)</a></td><td>23 Des 2026</td><td>21 Slide Strategi &amp; Work Plan TOHO (rujukan toho-gps.com)</td><td><span class="etag base">Baseline TOHO</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="grid-2">
+          <div class="panel" style="padding:10px 13px;">
+            <strong class="small">Batasan Riset &amp; Hal yang Dikecualikan:</strong>
+            <p class="small muted" style="margin:4px 0 0;">Situs demo pihak ketiga non-resmi (seperti sub-domain <code>vercel.app</code>) yang muncul pada pencarian umum <strong>sengaja dikecualikan</strong> karena tidak terverifikasi sebagai properti resmi PT Digital Sawit Pro. Demikian pula spesifikasi perangkat keras internal SawitPRO (merek sensor, akurasi, konektivitas, daya, harga) ditandai <em>belum ditemukan informasi publik</em>.</p>
+          </div>
+          <div class="panel" style="padding:10px 13px;">
+            <strong class="small">Panduan Cetak &amp; Navigasi File Mandiri:</strong>
+            <p class="small muted" style="margin:4px 0 0;">File HTML ini 100% mandiri (tanpa CDN/asset eksternal) dan tetap berfungsi penuh secara offline. Gunakan tombol <strong>PDF</strong> di bilah atas atau <code>Ctrl+P</code> (orientasi <em>Landscape</em>, aktifkan <em>Background graphics</em>) untuk mengekspor seluruh 24 slide sebagai PDF presentasi manajemen.</p>
+          </div>
+        </div>
+      </div>
+      <div class="s-foot">
+        <div class="s-foot-sources"><strong>PT Satunol MikroSistem</strong> · TOHO Proprietary IoT Brand · Presentasi Riset Produk &amp; Analisis Strategis</div>
+        <span>Slide 24 / 24 · Selesai</span>
+      </div>
+    </section>
+
+    <!-- DOCUMENT MODE ONLY: End Footer -->
+    <div class="doc-end-note">
+      <strong>PT Satunol MikroSistem</strong> · Akhir Dokumen Laporan TOHO × SawitPRO Product Research &amp; Strategic Gap Analysis · Tanggal Akses Sumber: 23 Desember 2026
+    </div>
+
+  </main>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const total = slides.length;
+      const counter = document.getElementById('counter');
+      const progress = document.getElementById('progress');
+      const btnPrev = document.getElementById('btn-prev');
+      const btnNext = document.getElementById('btn-next');
+      const btnView = document.getElementById('btn-view');
+      const btnDoc = document.getElementById('btn-doc');
+      const btnDocPrint = document.getElementById('btn-doc-print');
+      const btnDocBack = document.getElementById('btn-doc-back');
+      const docTocList = document.getElementById('doc-toc-list');
+      const dynamicPageStyle = document.getElementById('dynamic-page-style');
+      const btnFs = document.getElementById('btn-fs');
+      const btnPrint = document.getElementById('btn-print');
+      const btnToc = document.getElementById('btn-toc');
+      const btnTocClose = document.getElementById('btn-toc-close');
+      const tocBackdrop = document.getElementById('toc-backdrop');
+      const tocList = document.getElementById('toc-list');
+
+      let current = 0;
+
+      const pad = (n) => String(n).padStart(2, '0');
+
+      // Assign stable IDs to slides & build both Drawer TOC and Document TOC
+      let lastGroup = '';
+      slides.forEach((s, idx) => {
+        if (!s.id) s.id = 'slide-' + (idx + 1);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'toc-item';
+        btn.dataset.index = String(idx);
+        const title = s.dataset.title || ('Slide ' + (idx + 1));
+        const group = s.dataset.group || '';
+        btn.innerHTML =
+          '<span class="toc-num">' + pad(idx + 1) + '</span>' +
+          '<span><span class="toc-title">' + title + '</span>' +
+          '<span class="toc-group">' + group + '</span></span>';
+        btn.addEventListener('click', () => {
+          closeToc();
+          if (document.body.classList.contains('doc-mode') || document.body.classList.contains('view-all')) {
+            s.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            updateIndicators(idx);
+          } else {
+            goTo(idx);
+          }
+        });
+        tocList.appendChild(btn);
+
+        // Populate Document Mode TOC (skip Slide 01 cover since doc-cover-page replaces it)
+        if (docTocList && idx > 0) {
+          if (group && group !== lastGroup) {
+            const gEl = document.createElement('div');
+            gEl.className = 'doc-toc-group';
+            gEl.textContent = group;
+            docTocList.appendChild(gEl);
+            lastGroup = group;
+          }
+          const a = document.createElement('a');
+          a.className = 'doc-toc-row';
+          a.href = '#' + s.id;
+          a.innerHTML =
+            '<span class="doc-toc-row-left"><span class="doc-toc-num">' + pad(idx + 1) + '</span>' +
+            '<span>' + title + '</span></span>' +
+            '<span class="doc-toc-tag">Ref. Slide ' + pad(idx + 1) + '</span>';
+          a.addEventListener('click', (e) => {
+            e.preventDefault();
+            s.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+          docTocList.appendChild(a);
+        }
+      });
+
+      function setPageOrientation(mode) {
+        if (!dynamicPageStyle) return;
+        dynamicPageStyle.textContent = mode === 'portrait'
+          ? '@media print { @page { size: A4 portrait; margin: 12mm 11mm 14mm 11mm; } }'
+          : '@media print { @page { size: A4 landscape; margin: 8mm; } }';
+      }
+
+      function setDocMode(enable) {
+        document.body.classList.toggle('doc-mode', enable);
+        if (enable) {
+          document.body.classList.remove('view-all');
+          btnView.innerHTML = '⊞ <span class="btn-lbl-hide">Semua Slide</span>';
+          btnDoc.innerHTML = '▣ <span class="btn-lbl-hide">Mode Slide</span>';
+          btnPrint.innerHTML = '⎙ <span class="btn-lbl-hide">PDF (A4)</span>';
+          setPageOrientation('portrait');
+          window.scrollTo({ top: 0, behavior: 'auto' });
+          try { history.replaceState(null, '', '#doc'); } catch (_) {}
+        } else {
+          btnDoc.innerHTML = '▤ <span class="btn-lbl-hide">Mode Dokumen</span>';
+          btnPrint.innerHTML = '⎙ <span class="btn-lbl-hide">PDF</span>';
+          setPageOrientation('landscape');
+          goTo(current);
+        }
+      }
+
+      function updateIndicators(idx) {
+        current = idx;
+        counter.textContent = pad(idx + 1) + ' / ' + pad(total);
+        progress.style.width = ((idx + 1) / total * 100).toFixed(2) + '%';
+        btnPrev.disabled = idx === 0;
+        btnNext.disabled = idx === total - 1;
+        tocList.querySelectorAll('.toc-item').forEach((el, i) => {
+          el.classList.toggle('current', i === idx);
+        });
+      }
+
+      function goTo(idx) {
+        const clamped = Math.max(0, Math.min(total - 1, idx));
+        slides.forEach((s, i) => s.classList.toggle('active', i === clamped));
+        updateIndicators(clamped);
+        window.scrollTo({ top: 0, behavior: 'auto' });
+        try { history.replaceState(null, '', '#slide-' + (clamped + 1)); } catch (_) {}
+      }
+
+      function openToc() {
+        tocBackdrop.classList.add('open');
+        tocBackdrop.setAttribute('aria-hidden', 'false');
+        const activeItem = tocList.querySelector('.toc-item.current');
+        if (activeItem) activeItem.scrollIntoView({ block: 'nearest' });
+      }
+      function closeToc() {
+        tocBackdrop.classList.remove('open');
+        tocBackdrop.setAttribute('aria-hidden', 'true');
+      }
+
+      function toggleViewAll() {
+        const on = document.body.classList.toggle('view-all');
+        btnView.innerHTML = on
+          ? '▢ <span class="btn-lbl-hide">Mode Slide</span>'
+          : '⊞ <span class="btn-lbl-hide">Semua Slide</span>';
+        if (!on) goTo(current);
+      }
+
+      function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.().catch(() => {});
+        } else {
+          document.exitFullscreen?.().catch(() => {});
+        }
+      }
+
+      document.addEventListener('fullscreenchange', () => {
+        const fs = Boolean(document.fullscreenElement);
+        btnFs.innerHTML = fs
+          ? '⛌ <span class="btn-lbl-hide">Keluar FS</span>'
+          : '⛶ <span class="btn-lbl-hide">Fullscreen</span>';
+      });
+
+      btnPrev.addEventListener('click', () => goTo(current - 1));
+      btnNext.addEventListener('click', () => goTo(current + 1));
+      counter.addEventListener('click', openToc);
+      btnToc.addEventListener('click', openToc);
+      btnTocClose.addEventListener('click', closeToc);
+      tocBackdrop.addEventListener('click', (e) => { if (e.target === tocBackdrop) closeToc(); });
+      btnView.addEventListener('click', toggleViewAll);
+      btnDoc.addEventListener('click', () => setDocMode(!document.body.classList.contains('doc-mode')));
+      if (btnDocBack) btnDocBack.addEventListener('click', () => setDocMode(false));
+      if (btnDocPrint) btnDocPrint.addEventListener('click', () => window.print());
+      btnFs.addEventListener('click', toggleFullscreen);
+      btnPrint.addEventListener('click', () => window.print());
+
+      // Keyboard navigation
+      document.addEventListener('keydown', (e) => {
+        if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+        const tocOpen = tocBackdrop.classList.contains('open');
+        if (e.key === 'Escape') {
+          if (tocOpen) closeToc();
+          return;
+        }
+        if (tocOpen) return;
+
+        if (e.key === 'm' || e.key === 'M') { openToc(); return; }
+        if (e.key === 'd' || e.key === 'D') { setDocMode(!document.body.classList.contains('doc-mode')); return; }
+        if (e.key === 'v' || e.key === 'V') {
+          if (document.body.classList.contains('doc-mode')) setDocMode(false);
+          toggleViewAll();
+          return;
+        }
+        if (e.key === 'f' || e.key === 'F') { toggleFullscreen(); return; }
+
+        if (document.body.classList.contains('view-all') || document.body.classList.contains('doc-mode')) return;
+        if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+          e.preventDefault(); goTo(current + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          e.preventDefault(); goTo(current - 1);
+        } else if (e.key === 'Home') {
+          e.preventDefault(); goTo(0);
+        } else if (e.key === 'End') {
+          e.preventDefault(); goTo(total - 1);
+        }
+      });
+
+      // Interactive table filter chips (Slides 10 & 18)
+      document.querySelectorAll('.fchip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const tableId = chip.dataset.target;
+          const filter = chip.dataset.filter;
+          const bar = chip.closest('.filter-bar');
+          if (bar) bar.querySelectorAll('.fchip').forEach((c) => c.classList.remove('active'));
+          chip.classList.add('active');
+          const table = document.getElementById(tableId);
+          if (!table) return;
+          table.querySelectorAll('tbody tr').forEach((tr) => {
+            const cat = tr.dataset.cat || '';
+            const show = filter === 'all' || cat === filter;
+            tr.classList.toggle('row-hidden', !show);
+          });
+        });
+      });
+
+      // Init from URL hash if present
+      if ((location.hash || '') === '#doc') {
+        updateIndicators(0);
+        setDocMode(true);
+      } else {
+        const match = (location.hash || '').match(/^#slide-(\d+)$/);
+        const initial = match ? parseInt(match[1], 10) - 1 : 0;
+        goTo(Number.isFinite(initial) ? initial : 0);
+      }
+    })();
+  </script>
+</body>
+</html>
