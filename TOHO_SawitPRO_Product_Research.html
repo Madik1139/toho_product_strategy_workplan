@@ -596,7 +596,7 @@
     .svg-box svg { display: block; width: 100%; height: auto; }
 
     /* ================= RESPONSIVE ================= */
-    @media (max-width: 1040px) {
+    @media screen and (max-width: 1040px) {
       .cover-wrap, .grid-2, .grid-3, .grid-4, .grid-60-40, .grid-40-60, .grid-55-45,
       .stat-row, .q-grid, .dec-grid { grid-template-columns: 1fr; }
       .flow-strip { flex-direction: column; }
@@ -605,7 +605,7 @@
       .cover-footer { padding: 12px 22px; }
       .brand-sub { display: none; }
     }
-    @media (max-width: 720px) {
+    @media screen and (max-width: 720px) {
       .topbar { padding: 0 10px; height: auto; min-height: 54px; flex-wrap: wrap; padding-top: 6px; padding-bottom: 8px; }
       .controls { width: 100%; justify-content: space-between; flex-wrap: wrap; }
       .s-head, .s-body, .s-foot { padding-left: 14px; padding-right: 14px; }
@@ -779,9 +779,21 @@
     body.doc-mode table.tbl.dense { font-size: 11.8px; }
     body.doc-mode table.tbl.dense th, body.doc-mode table.tbl.dense td { padding: 5.5px 6.5px; }
     body.doc-mode thead { display: table-header-group; }
-    body.doc-mode tr, body.doc-mode .panel, body.doc-mode .callout,
+    body.doc-mode tr, body.doc-mode .callout,
     body.doc-mode .stat-row, body.doc-mode .svg-box, body.doc-mode .q-card,
-    body.doc-mode .dec-card, body.doc-mode .kv-item {
+    body.doc-mode .dec-card, body.doc-mode .kv-item, body.doc-mode .flow-strip {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    body.doc-mode .panel {
+      break-inside: auto;
+      page-break-inside: auto;
+    }
+    body.doc-mode .p-title {
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    body.doc-mode .s-head {
       break-inside: avoid;
       page-break-inside: avoid;
     }
@@ -798,74 +810,186 @@
     /* ================= PRINT / PDF EXPORT ================= */
     @media print {
       * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-      body { background: var(--white) !important; }
+      html, body { background: var(--white) !important; color: var(--ink) !important; }
       .topbar, .toc-backdrop, .filter-bar, .doc-banner { display: none !important; }
       .deck { max-width: none !important; padding: 0 !important; margin: 0 !important; }
       .row-hidden { display: table-row !important; }
+      .tbl-wrap, .svg-box { overflow: visible !important; overflow-x: visible !important; }
+      .svg-box svg { max-width: 100% !important; height: auto !important; }
+      thead { display: table-header-group !important; }
+      tr { break-inside: avoid !important; page-break-inside: avoid !important; }
       a { text-decoration: none; color: var(--forest-800); border: none; }
 
-      /* Presentation Mode Print (A4 Landscape: 1 slide per page) */
+      /* Presentation Mode Print (A4 Landscape: Clean 1 slide per page) */
       body:not(.doc-mode) .slide {
         display: flex !important;
+        flex-direction: column !important;
         box-shadow: none !important;
         border: 1px solid var(--line-strong) !important;
         border-radius: 6px !important;
-        overflow: visible !important;
-        min-height: 185mm !important;
-        max-height: none !important;
-        margin: 0 0 8mm 0 !important;
+        overflow: hidden !important;
+        min-height: 0 !important;
+        height: 193mm !important;
+        max-height: 193mm !important;
+        margin: 0 !important;
         page-break-after: always !important;
         break-after: page !important;
         break-inside: avoid !important;
+        page-break-inside: avoid !important;
       }
-      body:not(.doc-mode) .slide:last-child { page-break-after: auto !important; break-after: auto !important; }
-      body:not(.doc-mode) .s-body { gap: 9px; padding: 12px 18px; }
-      body:not(.doc-mode) .s-head { padding: 12px 18px 10px; }
-      body:not(.doc-mode) .s-title { font-size: 1.25rem; }
-      body:not(.doc-mode) .s-assertion { font-size: 11.5px; }
-      body:not(.doc-mode) table.tbl { font-size: 9.2px; }
-      body:not(.doc-mode) table.tbl th, body:not(.doc-mode) table.tbl td { padding: 4px 6px; }
-      body:not(.doc-mode) table.tbl.dense { font-size: 8.6px; }
-      body:not(.doc-mode) table.tbl.dense th, body:not(.doc-mode) table.tbl.dense td { padding: 3.5px 5px; }
-      body:not(.doc-mode) .b-list, body:not(.doc-mode) .callout, body:not(.doc-mode) .kv-item { font-size: 10px; }
+      body:not(.doc-mode) .slide:last-of-type { page-break-after: auto !important; break-after: auto !important; }
+      body:not(.doc-mode) .cover-wrap { padding: 14mm 14mm !important; gap: 22px !important; grid-template-columns: 1.35fr 0.85fr !important; }
+      body:not(.doc-mode) .cover-title { font-size: 26pt !important; margin-bottom: 10px !important; }
+      body:not(.doc-mode) .cover-sub { font-size: 11.5pt !important; margin-bottom: 16px !important; }
+      body:not(.doc-mode) .cover-visual svg { max-height: 130mm !important; width: auto !important; margin: 0 auto !important; }
+      body:not(.doc-mode) .cover-footer { padding: 8px 14mm !important; font-size: 9pt !important; }
+      body:not(.doc-mode) .s-head { padding: 8px 14px 7px !important; }
+      body:not(.doc-mode) .s-meta { margin-bottom: 3px !important; }
+      body:not(.doc-mode) .s-kicker { font-size: 10px !important; }
+      body:not(.doc-mode) .s-num-badge { font-size: 9.5px !important; padding: 1.5px 6px !important; }
+      body:not(.doc-mode) .s-title { font-size: 14.5px !important; line-height: 1.2 !important; }
+      body:not(.doc-mode) .s-assertion { font-size: 10px !important; margin-top: 3px !important; line-height: 1.34 !important; }
+      body:not(.doc-mode) .s-body { gap: 7px !important; padding: 9px 14px 8px !important; font-size: 10px !important; }
+      body:not(.doc-mode) .s-foot { padding: 5px 14px !important; font-size: 8.5px !important; }
+      body:not(.doc-mode) .stat-row { gap: 7px !important; }
+      body:not(.doc-mode) .stat { padding: 6px 9px !important; }
+      body:not(.doc-mode) .stat-val { font-size: 13.5px !important; }
+      body:not(.doc-mode) .stat-lbl { font-size: 9px !important; }
+      body:not(.doc-mode) .panel { padding: 7px 10px !important; }
+      body:not(.doc-mode) .p-title { font-size: 10.5px !important; margin-bottom: 5px !important; }
+      body:not(.doc-mode) .b-list { gap: 3px !important; font-size: 9.5px !important; line-height: 1.34 !important; }
+      body:not(.doc-mode) .callout { padding: 6px 9px !important; font-size: 9.5px !important; line-height: 1.36 !important; }
+      body:not(.doc-mode) .kv-list { gap: 4px !important; }
+      body:not(.doc-mode) .kv-item { padding: 5px 8px !important; font-size: 9.5px !important; }
+      body:not(.doc-mode) .q-grid, body:not(.doc-mode) .dec-grid { gap: 6px !important; }
+      body:not(.doc-mode) .q-card, body:not(.doc-mode) .dec-card { padding: 6px 8px !important; font-size: 9.2px !important; }
+      body:not(.doc-mode) .q-card h4, body:not(.doc-mode) .dec-card h4 { font-size: 10px !important; margin-bottom: 3px !important; }
+      body:not(.doc-mode) .q-card p, body:not(.doc-mode) .dec-card p { font-size: 9px !important; margin-bottom: 4px !important; line-height: 1.3 !important; }
+      body:not(.doc-mode) .dec-opt { font-size: 8.8px !important; padding: 4px 6px !important; }
+      body:not(.doc-mode) .flow-step { padding: 6px 7px !important; font-size: 9px !important; }
+      body:not(.doc-mode) .svg-box { padding: 5px !important; }
+      body:not(.doc-mode) .svg-box svg { max-height: 82mm !important; }
+      body:not(.doc-mode) .grid-60-40 .svg-box svg { max-height: 118mm !important; }
+      body:not(.doc-mode) table.tbl { font-size: 8.4px !important; }
+      body:not(.doc-mode) table.tbl th, body:not(.doc-mode) table.tbl td { padding: 2.8px 5px !important; line-height: 1.24 !important; }
+      body:not(.doc-mode) table.tbl.dense { font-size: 7.7px !important; }
+      body:not(.doc-mode) table.tbl.dense th, body:not(.doc-mode) table.tbl.dense td { padding: 2.2px 4px !important; line-height: 1.2 !important; }
+      body:not(.doc-mode) .st, body:not(.doc-mode) .etag { font-size: 7.5px !important; padding: 1px 5px !important; }
 
       /* Document Mode Print (A4 Portrait: Clean Executive Report) */
       body.doc-mode .doc-cover-page {
-        box-shadow: none !important; border: none !important; border-radius: 0 !important;
-        margin: 0 !important; min-height: 266mm !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        box-shadow: none !important;
+        border: 1px solid var(--line) !important;
+        border-radius: 6px !important;
+        margin: 0 !important;
+        min-height: 0 !important;
+        height: 267mm !important;
+        max-height: 267mm !important;
+        overflow: hidden !important;
+        page-break-after: always !important;
+        break-after: page !important;
       }
-      body.doc-mode .doc-cover-hero { padding: 26mm 14mm 18mm !important; }
-      body.doc-mode .doc-cover-body { padding: 12mm 14mm !important; }
-      body.doc-mode .doc-cover-foot { padding: 6mm 14mm !important; }
+      body.doc-mode .doc-cover-hero { padding: 14mm 12mm 11mm !important; }
+      body.doc-mode .doc-cover-kicker { font-size: 9pt !important; padding: 3pt 10pt !important; margin-bottom: 10pt !important; }
+      body.doc-mode .doc-cover-title { font-size: 24pt !important; line-height: 1.14 !important; margin-bottom: 8pt !important; }
+      body.doc-mode .doc-cover-sub { font-size: 10.5pt !important; line-height: 1.46 !important; }
+      body.doc-mode .doc-cover-body { padding: 8mm 12mm !important; gap: 10pt !important; }
+      body.doc-mode .doc-meta-table { font-size: 9.5pt !important; }
+      body.doc-mode .doc-meta-table td { padding: 5.5pt 8pt !important; }
+      body.doc-mode .doc-exec-box { padding: 9pt 12pt !important; }
+      body.doc-mode .doc-exec-box h3 { font-size: 10.5pt !important; margin-bottom: 5pt !important; }
+      body.doc-mode .doc-exec-box ul { font-size: 9.3pt !important; gap: 4pt !important; line-height: 1.42 !important; }
+      body.doc-mode .doc-cover-foot { padding: 5mm 12mm !important; font-size: 8.5pt !important; }
+
       body.doc-mode .doc-toc-page {
         box-shadow: none !important; border: none !important; border-radius: 0 !important;
-        padding: 4mm 4mm 0 !important; margin: 0 !important;
+        padding: 1mm 2mm 0 !important; margin: 0 !important;
+        page-break-after: always !important; break-after: page !important;
       }
+      body.doc-mode .doc-toc-head { padding-bottom: 4pt !important; margin-bottom: 5pt !important; }
+      body.doc-mode .doc-toc-head h2 { font-size: 14.5pt !important; }
+      body.doc-mode .doc-toc-group { margin-top: 4pt !important; margin-bottom: 1.5pt !important; font-size: 8.2pt !important; padding-bottom: 1pt !important; break-after: avoid !important; page-break-after: avoid !important; }
+      body.doc-mode .doc-toc-grid { gap: 1pt !important; }
+      body.doc-mode .doc-toc-row { padding: 2pt 3pt !important; font-size: 8.6pt !important; line-height: 1.3 !important; }
+      body.doc-mode .doc-toc-num { font-size: 8.2pt !important; min-width: 22px !important; }
+      body.doc-mode .doc-toc-tag { font-size: 7.8pt !important; }
+
       body.doc-mode .slide {
+        display: block !important;
         box-shadow: none !important; border: none !important;
         border-bottom: 1px solid #d5ddd8 !important;
         border-radius: 0 !important;
-        margin: 0 0 8mm 0 !important;
+        margin: 0 0 5.5mm 0 !important;
         padding: 0 0 3mm 0 !important;
+        break-inside: auto !important;
+        page-break-inside: auto !important;
       }
-      body.doc-mode .slide:last-of-type { border-bottom: none !important; }
-      body.doc-mode .s-head { padding: 3mm 2mm 2.5mm !important; }
-      body.doc-mode .s-title { font-size: 15.5pt !important; }
-      body.doc-mode .s-assertion { font-size: 10pt !important; }
-      body.doc-mode .s-body { padding: 3.5mm 2mm 3mm !important; gap: 3mm !important; }
-      body.doc-mode .s-foot { padding: 2mm 2mm !important; font-size: 8.5pt !important; background: transparent !important; }
-      body.doc-mode table.tbl { font-size: 9pt !important; table-layout: auto !important; }
-      body.doc-mode table.tbl th, body.doc-mode table.tbl td { padding: 3.5pt 4.5pt !important; line-height: 1.32 !important; overflow-wrap: break-word !important; }
-      body.doc-mode table.tbl.dense { font-size: 8pt !important; }
-      body.doc-mode table.tbl.dense th, body.doc-mode table.tbl.dense td { padding: 3pt 3.5pt !important; overflow-wrap: anywhere !important; }
-      body.doc-mode .b-list, body.doc-mode .callout, body.doc-mode .kv-item, body.doc-mode .panel p { font-size: 9.5pt !important; line-height: 1.44 !important; }
-      body.doc-mode .st, body.doc-mode .etag { font-size: 8pt !important; padding: 1.5pt 5pt !important; }
-      body.doc-mode .panel { padding: 8pt 10pt !important; }
-      body.doc-mode .stat-val { font-size: 13.5pt !important; }
-      body.doc-mode .doc-end-note { font-size: 9pt !important; }
+      body.doc-mode .slide:last-of-type { border-bottom: none !important; margin-bottom: 0 !important; }
+      body.doc-mode .s-head {
+        padding: 2mm 2mm 2mm 3mm !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+        break-after: avoid !important;
+        page-break-after: avoid !important;
+      }
+      body.doc-mode .s-title { font-size: 14pt !important; line-height: 1.22 !important; }
+      body.doc-mode .s-assertion { font-size: 9.5pt !important; margin-top: 3pt !important; line-height: 1.38 !important; }
+      body.doc-mode .s-body { display: block !important; padding: 2.5mm 1mm 2mm !important; }
+      body.doc-mode .s-body > * + * { margin-top: 2.5mm !important; }
+      body.doc-mode .s-foot {
+        padding: 1.8mm 1mm !important; font-size: 8pt !important;
+        background: transparent !important;
+        break-inside: avoid !important; page-break-inside: avoid !important;
+        break-before: avoid !important; page-break-before: avoid !important;
+      }
+      body.doc-mode .grid-60-40,
+      body.doc-mode .grid-40-60,
+      body.doc-mode .grid-55-45,
+      body.doc-mode .grid-3,
+      body.doc-mode .q-grid { display: block !important; }
+      body.doc-mode .grid-60-40 > * + *,
+      body.doc-mode .grid-40-60 > * + *,
+      body.doc-mode .grid-55-45 > * + *,
+      body.doc-mode .grid-3 > * + *,
+      body.doc-mode .q-grid > * + * { margin-top: 2.4mm !important; }
+      body.doc-mode .grid-2 { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 7px !important; }
+      body.doc-mode .grid-4,
+      body.doc-mode .stat-row,
+      body.doc-mode .dec-grid { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 7px !important; }
+      body.doc-mode .flow-strip {
+        display: grid !important; grid-template-columns: repeat(5, minmax(0, 1fr)) !important; gap: 5px !important;
+        break-inside: avoid !important; page-break-inside: avoid !important;
+      }
+      body.doc-mode .flow-step { font-size: 8.5pt !important; padding: 5pt 6pt !important; line-height: 1.3 !important; }
+      body.doc-mode .flow-step strong { font-size: 8.8pt !important; }
+      body.doc-mode .svg-box { padding: 5px !important; break-inside: avoid !important; page-break-inside: avoid !important; }
+      body.doc-mode .svg-box svg { max-height: 92mm !important; width: auto !important; max-width: 100% !important; margin: 0 auto !important; }
+      body.doc-mode table.tbl { font-size: 8.5pt !important; table-layout: auto !important; width: 100% !important; }
+      body.doc-mode table.tbl th, body.doc-mode table.tbl td { padding: 3pt 4.5pt !important; line-height: 1.3 !important; overflow-wrap: break-word !important; }
+      body.doc-mode table.tbl.dense { font-size: 7.5pt !important; }
+      body.doc-mode table.tbl.dense th { padding: 2.5pt 3pt !important; overflow-wrap: normal !important; word-break: normal !important; white-space: normal !important; }
+      body.doc-mode table.tbl.dense td { padding: 2.5pt 3pt !important; overflow-wrap: break-word !important; }
+      body.doc-mode table.tbl.score-tbl { font-size: 7pt !important; }
+      body.doc-mode table.tbl.score-tbl th { font-size: 6.6pt !important; padding: 2.5pt 2pt !important; text-align: center !important; }
+      body.doc-mode table.tbl.score-tbl th:first-child,
+      body.doc-mode table.tbl.score-tbl th:last-child { text-align: left !important; }
+      body.doc-mode table.tbl.score-tbl td { padding: 2.5pt 2.5pt !important; }
+      body.doc-mode table.tbl.score-tbl td:not(:first-child):not(:last-child) { text-align: center !important; }
+      body.doc-mode .b-list, body.doc-mode .callout, body.doc-mode .kv-item, body.doc-mode .panel p { font-size: 9pt !important; line-height: 1.4 !important; }
+      body.doc-mode .st, body.doc-mode .etag { font-size: 7.5pt !important; padding: 1pt 4.5pt !important; }
+      body.doc-mode .panel { padding: 7pt 9pt !important; break-inside: auto !important; page-break-inside: auto !important; }
+      body.doc-mode .panel.forest { break-inside: avoid !important; page-break-inside: avoid !important; }
+      body.doc-mode .p-title { font-size: 9.8pt !important; margin-bottom: 5pt !important; break-after: avoid !important; page-break-after: avoid !important; }
+      body.doc-mode .stat { padding: 6pt 8pt !important; }
+      body.doc-mode .stat-val { font-size: 12pt !important; }
+      body.doc-mode .stat-lbl { font-size: 8.5pt !important; }
+      body.doc-mode .doc-end-note { font-size: 8.5pt !important; padding: 8pt 0 2pt !important; }
     }
   </style>
-  <style id="dynamic-page-style">@media print { @page { size: A4 landscape; margin: 8mm; } }</style>
+  <style id="dynamic-page-style">@media print { @page { size: A4 landscape; margin: 7mm; } }</style>
 </head>
 <body>
 
@@ -1458,7 +1582,7 @@
       <div class="s-body">
         <div class="grid-55-45">
           <div class="panel white accent-green">
-            <h3 class="p-title">Parameter &amp; Fitur IoT yang Terpublikasi (<code>iot.sawitpro.com</code>)</h3>
+            <h3 class="p-title"><span>Parameter &amp; Fitur IoT yang Terpublikasi (<code>iot.sawitpro.com</code>)</span></h3>
             <div class="tbl-wrap">
               <table class="tbl">
                 <thead><tr><th>Komponen / Fokus</th><th>Detail Publik Terverifikasi</th></tr></thead>
@@ -2072,11 +2196,11 @@
           </svg>
         </div>
         <div class="tbl-wrap">
-          <table class="tbl dense">
+          <table class="tbl dense score-tbl">
             <thead>
               <tr>
                 <th>Prioritas &amp; Produk</th>
-                <th>Severity</th><th>Demand</th><th>WTP</th><th>Persaingan*</th><th>Feasibility</th><th>R&amp;D Ready</th><th>Biaya Dev*</th><th>Kompleks Pasang*</th><th>Recurring</th><th>Nilai Terukur</th>
+                <th>Sev.</th><th>Dem.</th><th>WTP</th><th>Saing*</th><th>Feas.</th><th>R&amp;D</th><th>Biaya*</th><th>Pasang*</th><th>Recur.</th><th>Nilai</th>
                 <th>Alasan Objektif</th>
               </tr>
             </thead>
@@ -2109,7 +2233,7 @@
             </tbody>
           </table>
         </div>
-        <p class="small muted" style="margin:0;">*Catatan skala: Untuk <em>Persaingan, Biaya Dev, dan Kompleksitas Pasang</em>, nilai lebih tinggi berarti <strong>lebih menguntungkan</strong> (persaingan lebih rendah / biaya lebih hemat / pasang lebih mudah). Skor adalah evaluasi analitis awal, bukan angka pasar absolut.</p>
+        <p class="small muted" style="margin:0;">*Keterangan kolom: <em>Sev.</em> = Severity, <em>Dem.</em> = Demand, <em>Saing</em> = Persaingan, <em>Feas.</em> = Feasibility, <em>R&amp;D</em> = R&amp;D Ready, <em>Biaya</em> = Biaya Dev, <em>Pasang</em> = Kompleksitas Pasang, <em>Recur.</em> = Recurring, <em>Nilai</em> = Nilai Terukur. Untuk <em>Persaingan, Biaya Dev, dan Kompleksitas Pasang</em>, nilai lebih tinggi berarti <strong>lebih menguntungkan</strong> (persaingan lebih rendah / biaya lebih hemat / pasang lebih mudah). Skor adalah evaluasi analitis awal, bukan angka pasar absolut.</p>
       </div>
       <div class="s-foot">
         <div class="s-foot-sources"><strong>Sumber:</strong> Sintesis baseline <code>TOHO_Product_Strategy_Workplan.html</code> (Slide 11) + hasil analisis kompetitif SawitPRO (Slide 10–13)</div>
@@ -2600,8 +2724,8 @@
       function setPageOrientation(mode) {
         if (!dynamicPageStyle) return;
         dynamicPageStyle.textContent = mode === 'portrait'
-          ? '@media print { @page { size: A4 portrait; margin: 12mm 11mm 14mm 11mm; } }'
-          : '@media print { @page { size: A4 landscape; margin: 8mm; } }';
+          ? '@media print { @page { size: A4 portrait; margin: 11mm 10mm 12mm 10mm; } }'
+          : '@media print { @page { size: A4 landscape; margin: 7mm; } }';
       }
 
       function setViewMode(mode, skipHash) {

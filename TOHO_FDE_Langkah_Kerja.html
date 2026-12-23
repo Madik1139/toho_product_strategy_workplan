@@ -217,11 +217,11 @@
     @media print {
       .glossary-overlay { display: none !important; }
       .print-glossary-appendix { display: block !important; page-break-before: always; break-before: page; }
-      .print-glossary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
-      .print-gloss-item { border: 1px solid #d1d5db; border-radius: 8px; padding: 8px 10px; break-inside: avoid; }
-      .print-gloss-term { font-weight: 800; font-size: 12.5px; color: #111; margin-bottom: 3px; }
-      .print-gloss-slide { font-weight: 600; font-size: 11px; color: #555; }
-      .print-gloss-def { font-size: 11.5px; color: #333; line-height: 1.42; }
+      .print-glossary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 10px; }
+      .print-gloss-item { border: 1px solid #d1d5db; border-radius: 6px; padding: 6px 8px; break-inside: avoid; page-break-inside: avoid; background: #fff; }
+      .print-gloss-term { font-weight: 800; font-size: 10.5px; color: #111; margin-bottom: 2px; }
+      .print-gloss-slide { font-weight: 600; font-size: 9.5px; color: #555; }
+      .print-gloss-def { font-size: 10px; color: #333; line-height: 1.38; }
     }
 
     /* Help Popover */
@@ -543,10 +543,10 @@
       padding: 1px 6px; border-radius: 5px; font-size: 14.5px;
     }
 
-    @media (max-width: 1080px) {
+    @media screen and (max-width: 1080px) {
       .hero-grid, .two-col, .three-col, .four-col, .six-grid, .stat-strip { grid-template-columns: 1fr; }
     }
-    @media (max-width: 720px) {
+    @media screen and (max-width: 720px) {
       .nav-sep { display: none; }
       .mode-btn .btn-lbl-hide { display: none; }
     }
@@ -665,27 +665,215 @@
     }
     body.doc-mode .slide-title { font-size: 22px; }
     body.doc-mode .slide-subtitle { font-size: 15px; }
-    body.doc-mode .card { box-shadow: none; padding: 16px 18px; break-inside: avoid; }
+    body.doc-mode .card { box-shadow: none; padding: 16px 18px; break-inside: auto; page-break-inside: auto; }
     body.doc-mode .hero-grid, body.doc-mode .two-col, body.doc-mode .three-col, body.doc-mode .six-grid { grid-template-columns: 1fr; gap: 14px; }
     body.doc-mode .four-col, body.doc-mode .stat-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     body.doc-mode .filter-bar, body.doc-mode .check-toolbar .btn { display: none !important; }
     body.doc-mode .row-hidden { display: table-row !important; }
+    body.doc-mode .table-scroll { overflow-x: visible; }
     body.doc-mode .doc-end-note {
       display: block; text-align: center; font-size: 13.5px; color: var(--text-muted);
       padding: 18px 0 6px; border-top: 1px solid var(--border-strong); margin-top: 12px;
     }
 
     @media print {
+      :root, html, html[data-theme="dark"], html[data-theme="light"], body {
+        --bg: #ffffff;
+        --bg-elev: #ffffff;
+        --bg-card: #ffffff;
+        --bg-subtle: #f8fafc;
+        --border: #d4dce6;
+        --border-strong: #bac6d6;
+        --text: #141923;
+        --text-muted: #4b586e;
+        --gold: #b87a00;
+        --gold-soft: rgba(201, 134, 0, 0.11);
+        --gold-border: rgba(201, 134, 0, 0.42);
+        --green: #15803d;
+        --green-soft: rgba(21, 128, 61, 0.1);
+        --amber: #b45309;
+        --amber-soft: rgba(180, 83, 9, 0.11);
+        --blue: #0369a1;
+        --blue-soft: rgba(3, 105, 161, 0.1);
+        --purple: #7e22ce;
+        --purple-soft: rgba(126, 34, 206, 0.1);
+        --red: #b91c1c;
+        --red-soft: rgba(185, 28, 28, 0.1);
+        --shadow: none;
+      }
       * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-      .topbar, .toc-overlay, .doc-banner, .filter-bar { display: none !important; }
+      html, body { background: #ffffff !important; color: #141923 !important; font-size: 11px !important; line-height: 1.44 !important; }
+      .topbar, .toc-overlay, .glossary-overlay, .doc-banner, .filter-bar, .check-toolbar .btn { display: none !important; }
       .row-hidden { display: table-row !important; }
-      body { background: #fff !important; color: #111 !important; }
-      body:not(.doc-mode) .slide { display: block !important; page-break-after: always; margin-bottom: 24px; border: none; }
-      .card, .slide-header, .stage-card, .callout, .mini-card, .pillar-item { box-shadow: none !important; break-inside: avoid; }
-      body.doc-mode .deck { max-width: none !important; margin: 0 !important; padding: 0 !important; }
-      body.doc-mode .doc-cover-page { box-shadow: none !important; border: none !important; margin: 0 !important; min-height: 266mm !important; }
-      body.doc-mode .doc-toc-page { box-shadow: none !important; border: none !important; padding: 4mm 2mm !important; margin: 0 !important; }
-      body.doc-mode .slide { box-shadow: none !important; border: none !important; border-bottom: 1px solid #d4dce6 !important; border-radius: 0 !important; margin: 0 0 8mm 0 !important; padding: 2mm 0 4mm 0 !important; }
+      .deck { max-width: none !important; margin: 0 !important; padding: 0 !important; }
+
+      /* Prevent CSS fadeIn animation from freezing opacity: 0 on print */
+      .slide, .slide * { animation: none !important; transition: none !important; }
+      .slide {
+        display: block !important;
+        opacity: 1 !important;
+        transform: none !important;
+        background: #ffffff !important;
+        border: none !important;
+        border-bottom: 1.5px solid #cbd5e1 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        margin: 0 0 5.5mm 0 !important;
+        padding: 0 0 4.5mm 0 !important;
+        page-break-after: auto !important;
+        break-after: auto !important;
+        break-inside: auto !important;
+        page-break-inside: auto !important;
+      }
+      .slide:last-of-type { border-bottom: none !important; margin-bottom: 0 !important; }
+      .slide-num-inline { display: inline-block !important; }
+      .slide-inner { display: block !important; }
+      .slide-inner > * + * { margin-top: 3mm !important; }
+
+      /* Keep headers attached to following content & never slice header internally */
+      .slide-header {
+        background: #f8fafc !important;
+        border: 1px solid #d4dce6 !important;
+        border-left: 4px solid #c98600 !important;
+        border-radius: 6px !important;
+        padding: 7px 11px !important;
+        box-shadow: none !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+        break-after: avoid !important;
+        page-break-after: avoid !important;
+      }
+      .slide-meta { margin-bottom: 3px !important; gap: 6px !important; }
+      .slide-section { font-size: 9.5px !important; }
+      .slide-title { font-size: 15px !important; line-height: 1.24 !important; margin: 0 0 3px !important; color: #141923 !important; }
+      .slide-subtitle { font-size: 11px !important; line-height: 1.38 !important; color: #4b586e !important; }
+
+      /* Cards flow across pages so large tables/checklists don't create huge voids */
+      .card {
+        background: #ffffff !important;
+        border: 1px solid #d4dce6 !important;
+        border-radius: 6px !important;
+        padding: 9px 11px !important;
+        box-shadow: none !important;
+        break-inside: auto !important;
+        page-break-inside: auto !important;
+      }
+      .card-label {
+        font-size: 11px !important;
+        margin-bottom: 6px !important;
+        break-after: avoid !important;
+        page-break-after: avoid !important;
+      }
+      .lead-text { font-size: 11.5px !important; line-height: 1.46 !important; margin-bottom: 6px !important; }
+      .small-note { font-size: 10.5px !important; margin-bottom: 6px !important; }
+      .clean-list, .clean-ol, .role-card .clean-list { font-size: 10.5px !important; gap: 3.5px !important; padding-left: 16px !important; line-height: 1.4 !important; }
+      .badge, .status, .prio { font-size: 8.5px !important; padding: 1.5px 6px !important; }
+      code { font-size: 9.5px !important; padding: 0.5px 4px !important; }
+
+      /* Atomic blocks that must never split mid-box */
+      .stat-strip { gap: 7px !important; break-inside: avoid !important; page-break-inside: avoid !important; }
+      .stat-box { padding: 7px 9px !important; border-radius: 6px !important; box-shadow: none !important; break-inside: avoid !important; page-break-inside: avoid !important; }
+      .stat-val { font-size: 14px !important; margin-bottom: 2px !important; }
+      .stat-lbl { font-size: 9.5px !important; line-height: 1.32 !important; }
+      .pillar-list, .mini-cards, .check-list { gap: 5px !important; }
+      .pillar-item { padding: 6px 9px !important; font-size: 10.5px !important; gap: 8px !important; break-inside: avoid !important; page-break-inside: avoid !important; }
+      .pillar-num { font-size: 11.5px !important; min-width: 20px !important; }
+      .mini-card { padding: 7px 9px !important; font-size: 10.5px !important; break-inside: avoid !important; page-break-inside: avoid !important; }
+      .mc-head { font-size: 11px !important; }
+      .mini-card p { margin-top: 3px !important; line-height: 1.4 !important; }
+      .rule-box { padding: 7px 9px !important; margin-bottom: 6px !important; break-inside: avoid !important; page-break-inside: avoid !important; }
+      .rule-box h4 { font-size: 11px !important; margin-bottom: 3px !important; }
+      .rule-box p { font-size: 10.5px !important; line-height: 1.4 !important; }
+      .callout { padding: 7px 10px !important; font-size: 10.5px !important; line-height: 1.42 !important; break-inside: avoid !important; page-break-inside: avoid !important; }
+      .stage-card { padding: 9px 10px !important; gap: 5px !important; box-shadow: none !important; break-inside: avoid !important; page-break-inside: avoid !important; }
+      .stage-card h4 { font-size: 11.5px !important; }
+      .stage-num, .stage-tag { font-size: 9px !important; }
+      .gate-box { padding: 6px 8px !important; font-size: 10px !important; line-height: 1.38 !important; }
+      .check-toolbar { padding: 6px 9px !important; margin-bottom: 6px !important; font-size: 10.5px !important; break-after: avoid !important; page-break-after: avoid !important; }
+      .check-progress-pill { font-size: 9.5px !important; padding: 1.5px 7px !important; }
+      .check-item { padding: 6px 8px !important; font-size: 10.5px !important; line-height: 1.38 !important; gap: 7px !important; break-inside: avoid !important; page-break-inside: avoid !important; }
+      .check-item input[type="checkbox"] { width: 13px !important; height: 13px !important; margin-top: 2px !important; }
+
+      /* Tables & Gantt: never clip horizontally, repeat headers across pages */
+      .table-scroll, .gantt-scroll { overflow: visible !important; overflow-x: visible !important; }
+      .data-table, .data-table.compact { width: 100% !important; min-width: 0 !important; font-size: 10px !important; }
+      .data-table th { font-size: 9.5px !important; padding: 5px 6px !important; color: #9a6700 !important; }
+      .data-table td { padding: 5px 6px !important; line-height: 1.36 !important; overflow-wrap: break-word !important; }
+      thead { display: table-header-group !important; }
+      tr { break-inside: avoid !important; page-break-inside: avoid !important; }
+      .gantt-card { padding: 8px 10px !important; box-shadow: none !important; break-inside: avoid !important; page-break-inside: avoid !important; }
+      .gantt-head { margin-bottom: 6px !important; }
+      .gantt-legend { font-size: 9.5px !important; gap: 8px !important; }
+      .gantt-svg { min-width: 0 !important; width: 100% !important; max-width: 100% !important; height: auto !important; }
+
+      /* Grids in Landscape (non-doc) mode: stay compact multi-column */
+      body:not(.doc-mode) .hero-grid { grid-template-columns: 1.2fr 1fr !important; gap: 8px !important; }
+      body:not(.doc-mode) .two-col { grid-template-columns: 1fr 1fr !important; gap: 8px !important; }
+      body:not(.doc-mode) .three-col { grid-template-columns: repeat(3, 1fr) !important; gap: 8px !important; }
+      body:not(.doc-mode) .four-col { grid-template-columns: repeat(4, 1fr) !important; gap: 7px !important; }
+      body:not(.doc-mode) .six-grid { grid-template-columns: repeat(3, 1fr) !important; gap: 7px !important; }
+      body:not(.doc-mode) .stat-strip { grid-template-columns: repeat(4, 1fr) !important; gap: 7px !important; }
+
+      /* Document Mode (A4 Portrait) specific overrides */
+      body.doc-mode .doc-cover-page {
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        box-shadow: none !important;
+        border: 1px solid #d4dce6 !important;
+        border-radius: 6px !important;
+        margin: 0 !important;
+        min-height: 0 !important;
+        height: 267mm !important;
+        max-height: 267mm !important;
+        overflow: hidden !important;
+        page-break-after: always !important;
+        break-after: page !important;
+      }
+      body.doc-mode .doc-cover-hero { padding: 14mm 12mm 11mm !important; }
+      body.doc-mode .doc-cover-kicker { font-size: 9.5pt !important; padding: 3pt 10pt !important; margin-bottom: 10pt !important; }
+      body.doc-mode .doc-cover-title { font-size: 24pt !important; line-height: 1.15 !important; margin-bottom: 8pt !important; }
+      body.doc-mode .doc-cover-sub { font-size: 11pt !important; line-height: 1.48 !important; }
+      body.doc-mode .doc-cover-body { padding: 9mm 12mm !important; gap: 10pt !important; }
+      body.doc-mode .doc-meta-table { font-size: 10pt !important; }
+      body.doc-mode .doc-meta-table td { padding: 6pt 8pt !important; }
+      body.doc-mode .doc-exec-box { padding: 10pt 12pt !important; }
+      body.doc-mode .doc-exec-box h3 { font-size: 11pt !important; margin-bottom: 6pt !important; }
+      body.doc-mode .doc-exec-box ul { font-size: 9.8pt !important; gap: 4pt !important; }
+      body.doc-mode .doc-cover-foot { padding: 6mm 12mm !important; font-size: 9pt !important; }
+
+      body.doc-mode .doc-toc-page {
+        box-shadow: none !important;
+        border: none !important;
+        padding: 2mm 1mm !important;
+        margin: 0 !important;
+        page-break-after: always !important;
+        break-after: page !important;
+      }
+      body.doc-mode .doc-toc-head { margin-bottom: 10pt !important; padding-bottom: 6pt !important; }
+      body.doc-mode .doc-toc-head h2 { font-size: 16pt !important; }
+      body.doc-mode .doc-toc-row { padding: 5pt 4pt !important; font-size: 10.5pt !important; }
+      body.doc-mode .doc-toc-num { font-size: 10pt !important; }
+      body.doc-mode .doc-toc-tag { font-size: 9pt !important; }
+
+      body.doc-mode .slide-header {
+        background: transparent !important;
+        border: none !important;
+        border-left: 4px solid #c98600 !important;
+        border-bottom: 1.5px solid #141923 !important;
+        border-radius: 0 !important;
+        padding: 2px 0 6px 10px !important;
+      }
+      body.doc-mode .hero-grid,
+      body.doc-mode .two-col,
+      body.doc-mode .three-col { display: block !important; }
+      body.doc-mode .hero-grid > * + *,
+      body.doc-mode .two-col > * + *,
+      body.doc-mode .three-col > * + * { margin-top: 3mm !important; }
+      body.doc-mode .four-col,
+      body.doc-mode .stat-strip,
+      body.doc-mode .six-grid { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 7px !important; }
+      body.doc-mode .doc-end-note { font-size: 9.5px !important; padding: 8px 0 2px !important; margin-top: 6px !important; }
     }
   </style>
   <style id="dynamic-page-style">@media print { @page { size: A4 landscape; margin: 8mm; } }</style>
@@ -1818,12 +2006,20 @@
         });
         if (dynamicPageStyle) {
           dynamicPageStyle.textContent = mode === 'doc'
-            ? '@media print { @page { size: A4 portrait; margin: 12mm; } }'
+            ? '@media print { @page { size: A4 portrait; margin: 11mm 10mm 12mm 10mm; } }'
             : '@media print { @page { size: A4 landscape; margin: 8mm; } }';
+        }
+        if (btnPrint) {
+          btnPrint.textContent = mode === 'doc' ? '🖨 PDF (A4)' : '🖨 PDF';
+          btnPrint.title = mode === 'doc' ? 'Cetak atau Simpan PDF (A4 Portrait)' : 'Cetak atau Simpan PDF (A4 Landscape)';
         }
         updateNavIndicators();
         if (mode === 'all') updateScrollProgressInViewAll();
         if (!skipScroll && mode === 'slide') window.scrollTo({ top: 0, behavior: 'auto' });
+        if (!skipScroll) {
+          const nextHash = mode === 'doc' ? '#doc' : (mode === 'all' ? '#all' : ('#slide-' + (current + 1)));
+          try { history.replaceState(null, '', nextHash); } catch (_) {}
+        }
       }
 
       function showSlide(idx, scrollBehavior) {
@@ -2091,8 +2287,19 @@
       window.addEventListener('scroll', updateScrollProgressInViewAll, { passive: true });
       window.addEventListener('resize', updateScrollProgressInViewAll, { passive: true });
 
-      showSlide(0, false);
-      setViewMode('all', true);
+      const initHash = location.hash || '';
+      if (initHash === '#doc') {
+        showSlide(0, false);
+        setViewMode('doc', true);
+      } else if (/^#slide-(\d+)$/.test(initHash)) {
+        const idx = parseInt(initHash.match(/^#slide-(\d+)$/)[1], 10) - 1;
+        current = Math.max(0, Math.min(total - 1, Number.isFinite(idx) ? idx : 0));
+        showSlide(current, false);
+        setViewMode('slide', true);
+      } else {
+        showSlide(0, false);
+        setViewMode('all', true);
+      }
     })();
   </script>
 </body>
