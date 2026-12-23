@@ -1,0 +1,1969 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TOHO — Langkah Kerja FDE (Forward Deployed Engineer) | PT Satunol MikroSistem</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --bg-elev: #171a21;
+      --bg-card: #1c2029;
+      --bg-subtle: #14171e;
+      --border: #2a303d;
+      --border-strong: #394153;
+      --text: #eef1f6;
+      --text-muted: #a6b0c3;
+      --gold: #fdb913;
+      --gold-soft: rgba(253, 185, 19, 0.14);
+      --gold-border: rgba(253, 185, 19, 0.42);
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.15);
+      --blue: #38bdf8;
+      --blue-soft: rgba(56, 189, 248, 0.14);
+      --purple: #c084fc;
+      --purple-soft: rgba(192, 132, 252, 0.14);
+      --red: #f87171;
+      --red-soft: rgba(248, 113, 113, 0.15);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --radius: 14px;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f4f6f9;
+      --bg-elev: #ffffff;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --border: #dce2ec;
+      --border-strong: #c4cedf;
+      --text: #141923;
+      --text-muted: #526075;
+      --gold: #d99400;
+      --gold-soft: rgba(217, 148, 0, 0.11);
+      --gold-border: rgba(217, 148, 0, 0.4);
+      --green: #15803d;
+      --green-soft: rgba(21, 128, 61, 0.1);
+      --amber: #b45309;
+      --amber-soft: rgba(180, 83, 9, 0.11);
+      --blue: #0369a1;
+      --blue-soft: rgba(3, 105, 161, 0.1);
+      --purple: #7e22ce;
+      --purple-soft: rgba(126, 34, 206, 0.1);
+      --red: #b91c1c;
+      --red-soft: rgba(185, 28, 28, 0.1);
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      font-family: 'Inter', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16.5px;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 10px 20px 13px;
+      background: var(--bg-elev);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+    .topbar .progress-track {
+      position: absolute; left: 0; right: 0; bottom: 0;
+      height: 3px; background: var(--border); z-index: 101; overflow: hidden;
+    }
+    .topbar .progress-fill {
+      height: 100%; background: linear-gradient(90deg, var(--gold), #ffd45c);
+      width: 8.33%; transition: width 0.22s ease;
+    }
+
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 800; letter-spacing: 0.3px; font-size: 16.5px;
+    }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 8px;
+      background: var(--gold); color: #111;
+      display: grid; place-items: center; font-weight: 900; font-size: 15px;
+      flex-shrink: 0;
+    }
+    .brand small { font-weight: 500; color: var(--text-muted); font-size: 13px; display: block; line-height: 1.2; }
+
+    .nav-controls {
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    }
+    .btn {
+      background: var(--bg-card); color: var(--text);
+      border: 1px solid var(--border); border-radius: 8px;
+      padding: 6px 11px; font-size: 13.5px; font-weight: 600;
+      cursor: pointer; transition: all 0.15s ease;
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: inherit;
+    }
+    .btn:hover { border-color: var(--gold); color: var(--gold); }
+    .btn.primary { background: var(--gold); color: #111; border-color: var(--gold); }
+    .btn.primary:hover { filter: brightness(1.06); color: #111; }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .nav-sep { width: 1px; height: 22px; background: var(--border-strong); margin: 0 2px; flex-shrink: 0; }
+
+    .mode-switch {
+      display: inline-flex; align-items: center;
+      background: var(--bg-subtle); border: 1px solid var(--border-strong);
+      border-radius: 9px; padding: 2px; gap: 2px;
+    }
+    .mode-btn {
+      background: transparent; color: var(--text-muted);
+      border: none; border-radius: 7px; padding: 5px 10px;
+      font-size: 13px; font-weight: 700; font-family: inherit;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+      transition: background 0.15s ease, color 0.15s ease; white-space: nowrap;
+    }
+    .mode-btn:hover { color: var(--text); background: var(--bg-card); }
+    .mode-btn.active { background: var(--gold); color: #111; box-shadow: 0 1px 4px rgba(0,0,0,0.22); }
+
+    .slide-counter-btn {
+      background: var(--bg-subtle); color: var(--gold);
+      border: 1px solid var(--gold-border); border-radius: 8px;
+      padding: 6px 11px; font-size: 13.5px; font-weight: 800;
+      font-variant-numeric: tabular-nums; cursor: pointer;
+    }
+    .slide-counter-btn:hover { background: var(--gold-soft); }
+    body.view-all .nav-step-only { display: none !important; }
+
+    .count-chip {
+      background: var(--gold-soft); color: var(--gold);
+      border: 1px solid var(--gold-border);
+      font-size: 12px; font-weight: 800; padding: 0 7px;
+      border-radius: 999px; line-height: 1.5;
+    }
+
+    /* Searchable Glossary Drawer */
+    .glossary-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.62);
+      z-index: 220; display: none; justify-content: flex-end;
+      backdrop-filter: blur(2px);
+    }
+    .glossary-overlay.open { display: flex; }
+    .glossary-drawer {
+      width: min(580px, 95vw); height: 100%;
+      background: var(--bg-elev); border-left: 1px solid var(--border-strong);
+      display: flex; flex-direction: column;
+      box-shadow: -12px 0 36px rgba(0,0,0,0.45);
+    }
+    .glossary-head {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      gap: 12px; padding: 16px 20px 12px; border-bottom: 1px solid var(--border);
+    }
+    .glossary-head h3 { margin: 0 0 2px; font-size: 18px; font-weight: 800; }
+    .glossary-toolbar {
+      padding: 12px 20px; border-bottom: 1px solid var(--border);
+      background: var(--bg-subtle); display: flex; flex-direction: column; gap: 10px;
+    }
+    .search-box { position: relative; display: flex; align-items: center; }
+    .search-icon { position: absolute; left: 12px; font-size: 15px; pointer-events: none; opacity: 0.75; }
+    #glossary-search {
+      width: 100%; background: var(--bg-card); color: var(--text);
+      border: 1px solid var(--border-strong); border-radius: 10px;
+      padding: 10px 36px 10px 38px; font-size: 15px; font-family: inherit;
+      outline: none; transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    #glossary-search:focus { border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-soft); }
+    .search-clear {
+      position: absolute; right: 8px; background: transparent; border: none;
+      color: var(--text-muted); font-size: 15px; cursor: pointer; padding: 4px 6px; border-radius: 6px;
+    }
+    .search-clear:hover { color: var(--text); background: var(--bg-subtle); }
+    .glossary-filters {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .filter-group { display: flex; gap: 6px; flex-wrap: wrap; }
+    .glossary-status { font-size: 13px; color: var(--text-muted); font-weight: 600; }
+    .glossary-results {
+      flex: 1; overflow-y: auto; padding: 14px 20px 24px;
+      display: flex; flex-direction: column; gap: 11px;
+    }
+    .gloss-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-left: 3px solid var(--purple); border-radius: 10px;
+      padding: 13px 15px; transition: border-color 0.15s ease;
+    }
+    .gloss-card:hover { border-color: var(--gold-border); }
+    .gloss-card-head {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      gap: 10px; margin-bottom: 6px;
+    }
+    .gloss-card-term { font-weight: 800; font-size: 16.5px; color: var(--gold); line-height: 1.3; }
+    .gloss-jump-btn {
+      background: var(--bg-subtle); color: var(--blue); border: 1px solid var(--border);
+      border-radius: 6px; padding: 3px 9px; font-size: 13px; font-weight: 700;
+      cursor: pointer; white-space: nowrap; flex-shrink: 0; font-family: inherit;
+    }
+    .gloss-jump-btn:hover { border-color: var(--gold); color: var(--gold); background: var(--gold-soft); }
+    .gloss-card-def { font-size: 15.5px; color: var(--text); line-height: 1.58; }
+    .gloss-card-ctx { margin-top: 6px; font-size: 13px; color: var(--text-muted); }
+    .gloss-empty { text-align: center; padding: 36px 16px; color: var(--text-muted); font-size: 15px; }
+    mark.hl { background: var(--gold); color: #111; padding: 0 3px; border-radius: 3px; font-weight: 700; }
+
+    /* Print-only Consolidated Glossary Appendix */
+    .print-glossary-appendix { display: none; }
+    @media print {
+      .glossary-overlay { display: none !important; }
+      .print-glossary-appendix { display: block !important; page-break-before: always; break-before: page; }
+      .print-glossary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+      .print-gloss-item { border: 1px solid #d1d5db; border-radius: 8px; padding: 8px 10px; break-inside: avoid; }
+      .print-gloss-term { font-weight: 800; font-size: 12.5px; color: #111; margin-bottom: 3px; }
+      .print-gloss-slide { font-weight: 600; font-size: 11px; color: #555; }
+      .print-gloss-def { font-size: 11.5px; color: #333; line-height: 1.42; }
+    }
+
+    /* Help Popover */
+    .help-wrap { position: relative; display: inline-flex; align-items: center; }
+    .btn-icon { min-width: 32px; height: 31px; padding: 0 9px; justify-content: center; font-weight: 800; }
+    .btn-icon.open { border-color: var(--gold); background: var(--gold-soft); color: var(--gold); }
+    .help-popover {
+      position: absolute; top: calc(100% + 10px); right: 0; width: 285px;
+      background: var(--bg-elev); border: 1px solid var(--border-strong);
+      border-radius: 12px; box-shadow: 0 16px 40px rgba(0,0,0,0.45);
+      padding: 12px 14px; z-index: 250; animation: fadeIn 0.14s ease;
+    }
+    .help-popover[hidden] { display: none !important; }
+    .help-pop-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px solid var(--border);
+      font-size: 13.5px; color: var(--gold);
+    }
+    .help-pop-close {
+      background: transparent; border: none; color: var(--text-muted);
+      cursor: pointer; font-size: 13px; padding: 2px 6px; border-radius: 6px;
+    }
+    .help-pop-close:hover { background: var(--bg-subtle); color: var(--text); }
+    .help-pop-list { display: flex; flex-direction: column; gap: 7px; }
+    .help-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12.5px; color: var(--text-muted); }
+    .help-keys { display: inline-flex; gap: 4px; flex-shrink: 0; }
+    .help-popover kbd {
+      background: var(--bg-card); border: 1px solid var(--border-strong);
+      border-radius: 5px; padding: 1px 6px; font-size: 11.5px; font-weight: 700;
+      color: var(--gold); font-family: inherit;
+    }
+
+    /* TOC Drawer */
+    .toc-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.55);
+      z-index: 200; display: none; justify-content: flex-end;
+    }
+    .toc-overlay.open { display: flex; }
+    .toc-drawer {
+      width: min(440px, 92vw); height: 100%;
+      background: var(--bg-elev); border-left: 1px solid var(--border);
+      display: flex; flex-direction: column; padding: 18px;
+    }
+    .toc-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 10px;
+    }
+    .toc-head h3 { margin: 0; font-size: 18px; }
+    .toc-list { overflow-y: auto; display: flex; flex-direction: column; gap: 7px; padding-right: 4px; }
+    .toc-item {
+      text-align: left; background: var(--bg-card); color: var(--text);
+      border: 1px solid var(--border); border-radius: 10px;
+      padding: 11px 13px; cursor: pointer; display: flex; gap: 10px; align-items: flex-start;
+      font-family: inherit;
+    }
+    .toc-item:hover, .toc-item.current { border-color: var(--gold); background: var(--gold-soft); }
+    .toc-num {
+      font-weight: 800; color: var(--gold); font-size: 13px;
+      background: var(--bg-subtle); border: 1px solid var(--border);
+      border-radius: 6px; padding: 2px 7px; margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+    .toc-text strong { display: block; font-size: 15px; line-height: 1.35; }
+    .toc-text small { color: var(--text-muted); font-size: 13px; }
+
+    /* Deck Container */
+    .deck { max-width: 1340px; margin: 0 auto; padding: 24px 20px 44px; }
+    .slide { display: none; animation: fadeIn 0.22s ease; }
+    .slide.active { display: block; }
+    body.view-all .slide {
+      display: block; margin-bottom: 44px; padding-bottom: 36px;
+      border-bottom: 2px dashed var(--border-strong);
+    }
+    body.view-all .slide:last-of-type { border-bottom: none; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide-inner { display: flex; flex-direction: column; gap: 18px; }
+
+    /* Slide Header */
+    .slide-header {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      box-shadow: var(--shadow);
+    }
+    .slide-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+    .slide-num-inline {
+      display: none; background: var(--gold); color: #111;
+      font-weight: 900; font-size: 12px; padding: 2px 8px; border-radius: 6px;
+      letter-spacing: 0.4px; font-variant-numeric: tabular-nums;
+    }
+    body.view-all .slide-num-inline { display: inline-block; }
+    .slide-section {
+      font-size: 14px; font-weight: 700; color: var(--text-muted);
+      text-transform: uppercase; letter-spacing: 0.7px;
+    }
+    .slide-badges { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; }
+    .slide-title { margin: 0 0 8px; font-size: clamp(25px, 2.8vw, 35px); line-height: 1.24; font-weight: 800; }
+    .slide-subtitle { margin: 0; color: var(--text-muted); font-size: 17px; line-height: 1.52; }
+
+    /* Badges & Status Pills */
+    .badge, .status, .prio {
+      display: inline-block; font-size: 12.5px; font-weight: 800;
+      padding: 3px 10px; border-radius: 999px; letter-spacing: 0.35px;
+      text-transform: uppercase; vertical-align: middle; white-space: nowrap;
+    }
+    .badge.fact, .status.go { background: var(--green-soft); color: var(--green); border: 1px solid rgba(34,197,94,0.38); }
+    .badge.rec, .status.pilot { background: var(--gold-soft); color: var(--gold); border: 1px solid var(--gold-border); }
+    .badge.est, .status.info { background: var(--blue-soft); color: var(--blue); border: 1px solid rgba(56,189,248,0.38); }
+    .badge.hyp, .status.hold { background: var(--amber-soft); color: var(--amber); border: 1px solid rgba(245,158,11,0.38); }
+    .badge.risk, .status.exclude, .prio.high { background: var(--red-soft); color: var(--red); border: 1px solid rgba(248,113,113,0.38); }
+    .badge.ai { background: var(--purple-soft); color: var(--purple); border: 1px solid rgba(192,132,252,0.38); }
+    .status, .prio { border-radius: 7px; }
+
+    /* Grids & Cards */
+    .hero-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 18px; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .four-col { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .six-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+    }
+    .card.accent-top { border-top: 4px solid var(--gold); }
+    .card.accent-top-green { border-top: 4px solid var(--green); }
+    .card.accent-top-blue { border-top: 4px solid var(--blue); }
+    .card.accent-top-purple { border-top: 4px solid var(--purple); }
+    .card.accent-top-red { border-top: 4px solid var(--red); }
+    .card.accent-left { border-left: 4px solid var(--gold); }
+
+    .card-label {
+      font-size: 15.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.45px;
+      color: var(--gold); margin-bottom: 14px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .card-label.green { color: var(--green); }
+    .card-label.blue { color: var(--blue); }
+    .card-label.purple { color: var(--purple); }
+    .card-label.red { color: var(--red); }
+
+    .lead-text { font-size: 17.5px; margin-top: 0; line-height: 1.65; }
+    .small-note { font-size: 15.5px; color: var(--text-muted); margin-top: 0; margin-bottom: 13px; }
+    .muted { color: var(--text-muted); }
+
+    /* Stat Strip */
+    .stat-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .stat-box {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-top: 4px solid var(--gold); border-radius: var(--radius);
+      padding: 16px 18px; box-shadow: var(--shadow);
+    }
+    .stat-box.blue { border-top-color: var(--blue); }
+    .stat-box.green { border-top-color: var(--green); }
+    .stat-box.purple { border-top-color: var(--purple); }
+    .stat-val { font-size: 24px; font-weight: 900; color: var(--text); line-height: 1.2; margin-bottom: 5px; }
+    .stat-lbl { font-size: 14.5px; color: var(--text-muted); line-height: 1.4; }
+
+    /* Pillar / Mini Cards / Rules */
+    .pillar-list { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
+    .pillar-item {
+      display: flex; gap: 13px; align-items: flex-start;
+      padding: 13px 15px; background: var(--bg-subtle);
+      border: 1px solid var(--border); border-radius: 10px; font-size: 16px;
+    }
+    .pillar-num { font-weight: 900; color: var(--gold); font-size: 17px; min-width: 28px; }
+
+    .mini-cards { display: flex; flex-direction: column; gap: 12px; }
+    .mini-card {
+      background: var(--bg-subtle); border: 1px solid var(--border);
+      border-radius: 10px; padding: 14px 16px; font-size: 15.5px;
+    }
+    .mini-card p { margin: 6px 0 0; color: var(--text-muted); line-height: 1.58; }
+    .mc-head {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 8px; font-weight: 800; color: var(--text); font-size: 16px; flex-wrap: wrap;
+    }
+
+    .rule-box {
+      padding: 14px 16px; background: var(--bg-subtle);
+      border: 1px solid var(--border); border-radius: 10px; margin-bottom: 12px;
+    }
+    .rule-box:last-child { margin-bottom: 0; }
+    .rule-box h4 { margin: 0 0 6px; font-size: 16.5px; color: var(--gold); }
+    .rule-box p { margin: 0; font-size: 15.5px; color: var(--text-muted); line-height: 1.56; }
+
+    /* Lists */
+    .clean-list { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 9px; font-size: 16px; }
+    .clean-ol { margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 10px; font-size: 16px; }
+    .role-card .clean-list { font-size: 15.5px; gap: 8px; }
+
+    /* Interactive Checklist */
+    .check-toolbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap; margin-bottom: 14px;
+      padding: 10px 14px; background: var(--bg-subtle);
+      border: 1px solid var(--border); border-radius: 10px;
+      font-size: 14.5px;
+    }
+    .check-progress-pill {
+      font-weight: 800; color: var(--gold);
+      background: var(--gold-soft); border: 1px solid var(--gold-border);
+      padding: 3px 11px; border-radius: 999px; font-size: 13.5px;
+      font-variant-numeric: tabular-nums;
+    }
+    .check-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+    .check-item {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 12px 14px; background: var(--bg-subtle);
+      border: 1px solid var(--border); border-radius: 10px;
+      cursor: pointer; transition: border-color 0.15s ease, opacity 0.15s ease;
+      font-size: 16px; line-height: 1.55;
+    }
+    .check-item:hover { border-color: var(--gold-border); }
+    .check-item input[type="checkbox"] {
+      width: 20px; height: 20px; margin-top: 3px; accent-color: var(--gold);
+      cursor: pointer; flex-shrink: 0;
+    }
+    .check-item.is-checked {
+      opacity: 0.68; border-color: rgba(34,197,94,0.38); background: var(--green-soft);
+    }
+    .check-item.is-checked .check-text { text-decoration: line-through; }
+
+    /* Filter Chips */
+    .filter-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .chip-btn {
+      background: var(--bg-subtle); color: var(--text-muted);
+      border: 1px solid var(--border); border-radius: 999px;
+      padding: 6px 14px; font-size: 14px; font-weight: 700;
+      cursor: pointer; transition: all 0.15s ease; font-family: inherit;
+    }
+    .chip-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .chip-btn.active { background: var(--gold); color: #111; border-color: var(--gold); }
+    .row-hidden { display: none !important; }
+
+    /* Callouts */
+    .callout {
+      padding: 15px 18px; border-radius: 10px; font-size: 15.5px; line-height: 1.6;
+    }
+    .callout.gold { background: var(--gold-soft); border: 1px solid var(--gold-border); }
+    .callout.warn { background: var(--amber-soft); border: 1px solid rgba(245,158,11,0.38); }
+    .callout.info { background: var(--blue-soft); border: 1px solid rgba(56,189,248,0.38); }
+    .callout.green { background: var(--green-soft); border: 1px solid rgba(34,197,94,0.38); }
+
+    /* Tables */
+    .table-scroll { overflow-x: auto; }
+    .data-table { width: 100%; border-collapse: collapse; font-size: 15.5px; }
+    .data-table.compact { font-size: 15px; }
+    .data-table th {
+      text-align: left; padding: 11px 13px;
+      background: var(--bg-subtle); color: var(--gold);
+      border-bottom: 2px solid var(--border-strong);
+      font-weight: 800; font-size: 14.5px;
+    }
+    .data-table td {
+      padding: 11px 13px; border-bottom: 1px solid var(--border);
+      vertical-align: top; line-height: 1.55;
+    }
+    .data-table tr:last-child td { border-bottom: none; }
+    .data-table tr.highlight-row td { background: var(--gold-soft); }
+
+    /* Stage Cards */
+    .stage-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-top: 4px solid var(--gold); border-radius: var(--radius);
+      padding: 18px; display: flex; flex-direction: column; gap: 11px;
+      box-shadow: var(--shadow);
+    }
+    .stage-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .stage-num { font-weight: 900; font-size: 13.5px; color: #111; background: var(--gold); padding: 3px 10px; border-radius: 6px; }
+    .stage-tag { font-size: 13px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
+    .stage-card h4 { margin: 0; font-size: 18px; line-height: 1.3; }
+    .stage-card .clean-list { font-size: 15px; flex: 1; gap: 7px; }
+    .gate-box {
+      margin-top: auto; padding: 11px 13px; border-radius: 8px;
+      background: var(--gold-soft); border: 1px solid var(--gold-border);
+      font-size: 14.5px; line-height: 1.52;
+    }
+
+    code {
+      background: var(--bg-subtle); border: 1px solid var(--border);
+      padding: 1px 6px; border-radius: 5px; font-size: 14.5px;
+    }
+
+    @media (max-width: 1080px) {
+      .hero-grid, .two-col, .three-col, .four-col, .six-grid, .stat-strip { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      .nav-sep { display: none; }
+      .mode-btn .btn-lbl-hide { display: none; }
+    }
+
+    /* ================= DOCUMENT MODE (A4 PORTRAIT REPORT) ================= */
+    .doc-banner, .doc-cover-page, .doc-toc-page, .doc-end-note { display: none; }
+
+    body.doc-mode {
+      --bg: #e7ebf0;
+      --bg-elev: #ffffff;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --border: #d4dce6;
+      --border-strong: #bac6d6;
+      --text: #141923;
+      --text-muted: #4b586e;
+      --gold: #c98600;
+      --gold-soft: rgba(201, 134, 0, 0.11);
+      --gold-border: rgba(201, 134, 0, 0.42);
+      --green: #15803d;
+      --green-soft: rgba(21, 128, 61, 0.1);
+      --amber: #b45309;
+      --amber-soft: rgba(180, 83, 9, 0.11);
+      --blue: #0369a1;
+      --blue-soft: rgba(3, 105, 161, 0.1);
+      --purple: #7e22ce;
+      --purple-soft: rgba(126, 34, 206, 0.1);
+      --red: #b91c1c;
+      --red-soft: rgba(185, 28, 28, 0.1);
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+      background: var(--bg); color: var(--text);
+    }
+    body.doc-mode .topbar { background: #141820; color: #eef1f6; border-bottom: 1px solid #2a303d; }
+    body.doc-mode .topbar .brand small { color: #a6b0c3; }
+    body.doc-mode .topbar .btn { background: #1f2430; color: #eef1f6; border-color: #343c4d; }
+    body.doc-mode .topbar .mode-switch { background: #1a1f29; border-color: #343c4d; }
+    body.doc-mode .topbar .mode-btn { color: #a6b0c3; }
+    body.doc-mode .topbar .mode-btn.active { background: #fdb913; color: #111; }
+    body.doc-mode .nav-step-only,
+    body.doc-mode #btn-theme,
+    body.doc-mode #counter,
+    body.doc-mode .topbar .progress-track { display: none !important; }
+    body.doc-mode .deck { max-width: 880px; margin: 22px auto 48px; padding: 0 12px; }
+
+    body.doc-mode .doc-banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      background: #141820; color: #eef1f6; border-radius: 10px;
+      padding: 12px 18px; margin-bottom: 18px; font-size: 14.5px;
+    }
+    body.doc-mode .doc-banner strong { color: #fdb913; }
+    body.doc-mode .doc-banner-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    body.doc-mode .doc-banner .btn { background: #232936; color: #eef1f6; border-color: #3a4254; }
+    body.doc-mode .doc-banner .btn.primary { background: #fdb913; color: #111; border-color: #fdb913; }
+
+    body.doc-mode .doc-cover-page {
+      display: flex; flex-direction: column; justify-content: space-between;
+      background: #ffffff; border: 1px solid var(--border); border-radius: 8px;
+      box-shadow: var(--shadow); margin-bottom: 22px; min-height: 1040px;
+      overflow: hidden; page-break-after: always; break-after: page;
+    }
+    .doc-cover-hero {
+      background: linear-gradient(135deg, #0f1115 0%, #1b2230 62%, #2a3142 100%);
+      color: #ffffff; padding: 56px 48px 46px; border-bottom: 5px solid #fdb913;
+    }
+    .doc-cover-kicker {
+      display: inline-block; font-size: 13.5px; font-weight: 700; color: #fdb913;
+      background: rgba(253,185,19,0.12); border: 1px solid rgba(253,185,19,0.42);
+      border-radius: 999px; padding: 6px 15px; margin-bottom: 22px;
+    }
+    .doc-cover-title { margin: 0 0 16px; font-size: 36px; line-height: 1.16; font-weight: 800; color: #ffffff; }
+    .doc-cover-sub { margin: 0; font-size: 17px; line-height: 1.56; color: rgba(255,255,255,0.88); max-width: 680px; }
+    .doc-cover-body { padding: 34px 48px; flex: 1; display: flex; flex-direction: column; gap: 24px; }
+    .doc-meta-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+    .doc-meta-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    .doc-meta-table td:first-child { width: 32%; font-weight: 700; color: #141923; background: #f8fafc; }
+    .doc-exec-box {
+      background: #fffbeb; border: 1px solid #f5d67b; border-left: 4px solid #d99400;
+      border-radius: 8px; padding: 18px 22px;
+    }
+    .doc-exec-box h3 { margin: 0 0 10px; font-size: 16px; color: #141923; }
+    .doc-exec-box ul { margin: 0; padding-left: 20px; font-size: 15px; color: #334155; display: flex; flex-direction: column; gap: 7px; }
+    .doc-cover-foot {
+      padding: 16px 48px; background: #f8fafc; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; font-size: 13.5px; color: var(--text-muted); gap: 12px; flex-wrap: wrap;
+    }
+
+    body.doc-mode .doc-toc-page {
+      display: block; background: #ffffff; border: 1px solid var(--border);
+      border-radius: 8px; box-shadow: var(--shadow); padding: 38px 46px;
+      margin-bottom: 22px; page-break-after: always; break-after: page;
+    }
+    .doc-toc-head {
+      border-bottom: 2px solid #141923; padding-bottom: 10px; margin-bottom: 18px;
+      display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+    }
+    .doc-toc-head h2 { margin: 0; font-size: 22px; color: #141923; }
+    .doc-toc-grid { display: flex; flex-direction: column; gap: 6px; }
+    .doc-toc-row {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+      padding: 7px 6px; font-size: 15px; color: #141923;
+      border-bottom: 1px dotted #d4dce6; text-decoration: none;
+    }
+    .doc-toc-row:hover { background: #fffbeb; border-bottom-style: solid; }
+    .doc-toc-row-left { display: flex; gap: 10px; align-items: baseline; }
+    .doc-toc-num { font-weight: 800; color: #c98600; min-width: 28px; font-size: 14px; font-variant-numeric: tabular-nums; }
+    .doc-toc-tag { font-size: 12.5px; color: var(--text-muted); white-space: nowrap; }
+
+    body.doc-mode .slide {
+      display: block !important; background: #ffffff; border: 1px solid var(--border);
+      border-radius: 8px; box-shadow: var(--shadow); margin: 0 0 20px 0; padding: 24px 30px;
+    }
+    body.doc-mode .slide-num-inline { display: inline-block; }
+    body.doc-mode .slide-header {
+      background: transparent; border: none; border-left: 4px solid #d99400;
+      border-bottom: 1.5px solid #141923; border-radius: 0; padding: 4px 0 12px 14px; box-shadow: none;
+    }
+    body.doc-mode .slide-title { font-size: 22px; }
+    body.doc-mode .slide-subtitle { font-size: 15px; }
+    body.doc-mode .card { box-shadow: none; padding: 16px 18px; break-inside: avoid; }
+    body.doc-mode .hero-grid, body.doc-mode .two-col, body.doc-mode .three-col, body.doc-mode .six-grid { grid-template-columns: 1fr; gap: 14px; }
+    body.doc-mode .four-col, body.doc-mode .stat-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    body.doc-mode .filter-bar, body.doc-mode .check-toolbar .btn { display: none !important; }
+    body.doc-mode .row-hidden { display: table-row !important; }
+    body.doc-mode .doc-end-note {
+      display: block; text-align: center; font-size: 13.5px; color: var(--text-muted);
+      padding: 18px 0 6px; border-top: 1px solid var(--border-strong); margin-top: 12px;
+    }
+
+    @media print {
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      .topbar, .toc-overlay, .doc-banner, .filter-bar { display: none !important; }
+      .row-hidden { display: table-row !important; }
+      body { background: #fff !important; color: #111 !important; }
+      body:not(.doc-mode) .slide { display: block !important; page-break-after: always; margin-bottom: 24px; border: none; }
+      .card, .slide-header, .stage-card, .callout, .mini-card, .pillar-item { box-shadow: none !important; break-inside: avoid; }
+      body.doc-mode .deck { max-width: none !important; margin: 0 !important; padding: 0 !important; }
+      body.doc-mode .doc-cover-page { box-shadow: none !important; border: none !important; margin: 0 !important; min-height: 266mm !important; }
+      body.doc-mode .doc-toc-page { box-shadow: none !important; border: none !important; padding: 4mm 2mm !important; margin: 0 !important; }
+      body.doc-mode .slide { box-shadow: none !important; border: none !important; border-bottom: 1px solid #d4dce6 !important; border-radius: 0 !important; margin: 0 0 8mm 0 !important; padding: 2mm 0 4mm 0 !important; }
+    }
+  </style>
+  <style id="dynamic-page-style">@media print { @page { size: A4 landscape; margin: 8mm; } }</style>
+</head>
+<body class="view-all">
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">TH</div>
+      <div>
+        TOHO — Langkah Kerja FDE
+        <small>Forward Deployed Engineer Playbook • BE &amp; FE Dikerjakan oleh AI</small>
+      </div>
+    </div>
+    <div class="nav-controls">
+      <button type="button" class="btn" id="btn-toc" title="Buka Daftar Isi (M)">☰ Daftar Isi</button>
+      <button type="button" class="btn" id="btn-glossary" title="Buka Glosarium Terpadu &amp; Pencarian (G)">💡 Glosarium <span class="count-chip" id="glossary-count-chip">74</span></button>
+      <span class="nav-sep" aria-hidden="true"></span>
+      <div class="mode-switch" role="group" aria-label="Mode Tampilan">
+        <button type="button" class="mode-btn" id="mode-slide" data-mode="slide" aria-pressed="false" title="Mode Presentasi 1 Halaman (S)">▣ <span class="btn-lbl-hide">Slide</span></button>
+        <button type="button" class="mode-btn active" id="mode-all" data-mode="all" aria-pressed="true" title="Mode Scroll Semua Halaman (V)">⊞ <span class="btn-lbl-hide">Semua</span></button>
+        <button type="button" class="mode-btn" id="mode-doc" data-mode="doc" aria-pressed="false" title="Mode Dokumen A4 Portrait (D)">▤ <span class="btn-lbl-hide">Dokumen</span></button>
+      </div>
+      <span class="nav-sep" aria-hidden="true"></span>
+      <button type="button" class="btn" id="btn-theme" title="Ganti Tema Gelap / Terang">☀ Terang</button>
+      <button type="button" class="btn" id="btn-print" title="Cetak atau Simpan PDF">🖨 PDF</button>
+      <div class="help-wrap" id="help-wrap">
+        <button type="button" class="btn btn-icon" id="btn-help" aria-haspopup="true" aria-expanded="false" aria-controls="help-popover" title="Panduan Shortcut (?)">?</button>
+        <div class="help-popover" id="help-popover" role="dialog" aria-label="Panduan Shortcut Keyboard" hidden>
+          <div class="help-pop-head">
+            <strong>⌨️ Panduan Cepat</strong>
+            <button type="button" class="help-pop-close" id="btn-help-close" title="Tutup">✕</button>
+          </div>
+          <div class="help-pop-list">
+            <div class="help-row"><span>Pindah halaman</span><span class="help-keys"><kbd>←</kbd> <kbd>→</kbd></span></div>
+            <div class="help-row"><span>Buka / cari Glosarium</span><span class="help-keys"><kbd>G</kbd></span></div>
+            <div class="help-row"><span>Mode Slide / Semua / Dokumen</span><span class="help-keys"><kbd>S</kbd> <kbd>V</kbd> <kbd>D</kbd></span></div>
+            <div class="help-row"><span>Buka Daftar Isi</span><span class="help-keys"><kbd>M</kbd></span></div>
+            <div class="help-row"><span>Halaman pertama / terakhir</span><span class="help-keys"><kbd>Home</kbd> <kbd>End</kbd></span></div>
+            <div class="help-row"><span>Tutup panel terbuka</span><span class="help-keys"><kbd>Esc</kbd></span></div>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="slide-counter-btn" id="counter" title="Halaman saat ini — klik untuk Daftar Isi">01 / 12</button>
+      <button type="button" class="btn nav-step-only" id="btn-prev" title="Halaman Sebelumnya (←)">← Prev</button>
+      <button type="button" class="btn primary nav-step-only" id="btn-next" title="Halaman Berikutnya (→)">Next →</button>
+    </div>
+    <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progress"></div></div>
+  </header>
+
+  <div class="toc-overlay" id="toc-overlay">
+    <div class="toc-drawer">
+      <div class="toc-head">
+        <h3>Daftar Isi Playbook FDE (12 Bagian)</h3>
+        <button type="button" class="btn" id="btn-toc-close">✕</button>
+      </div>
+      <div class="toc-list" id="toc-list"></div>
+    </div>
+  </div>
+
+  <div class="glossary-overlay" id="glossary-overlay" aria-hidden="true">
+    <div class="glossary-drawer" role="dialog" aria-modal="true" aria-labelledby="glossary-modal-title">
+      <div class="glossary-head">
+        <div>
+          <h3 id="glossary-modal-title">💡 Glosarium Istilah FDE &amp; TOHO</h3>
+          <small class="muted">Penjelasan kontekstual praktis • Total <span id="glossary-total-head">74</span> istilah</small>
+        </div>
+        <button type="button" class="btn" id="btn-glossary-close" title="Tutup (Esc)">✕</button>
+      </div>
+      <div class="glossary-toolbar">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="glossary-search" placeholder="Cari istilah, arti, atau nomor bagian (misal: ECU, Payload, 10)..." autocomplete="off" />
+          <button type="button" class="search-clear" id="glossary-clear" title="Hapus pencarian" hidden>✕</button>
+        </div>
+        <div class="glossary-filters">
+          <div class="filter-group">
+            <button type="button" class="chip-btn active" id="filter-all">Semua Istilah (<span id="glossary-total-all">74</span>)</button>
+            <button type="button" class="chip-btn" id="filter-current">Bagian Ini (<span id="filter-current-label">01</span>)</button>
+          </div>
+          <button type="button" class="chip-btn" id="btn-glossary-sort" title="Ubah urutan istilah">⇅ Urut: Bagian</button>
+        </div>
+        <div class="glossary-status" id="glossary-status">Menampilkan 74 dari 74 istilah</div>
+      </div>
+      <div class="glossary-results" id="glossary-results"></div>
+    </div>
+  </div>
+
+  <main class="deck" id="deck">
+
+    <!-- DOCUMENT MODE ONLY: Preview Toolbar -->
+    <div class="doc-banner" role="region" aria-label="Kontrol Mode Dokumen">
+      <div><strong>Mode Dokumen Aktif (A4 Portrait)</strong> — Siap dibaca maupun dicetak/disimpan sebagai PDF.</div>
+      <div class="doc-banner-actions">
+        <button type="button" class="btn primary" id="btn-doc-print">🖨 Cetak / Simpan PDF (A4)</button>
+        <button type="button" class="btn" id="btn-doc-back">← Kembali ke Slide</button>
+      </div>
+    </div>
+
+    <!-- DOCUMENT MODE ONLY: Cover Page -->
+    <article class="doc-cover-page" aria-label="Sampul Dokumen">
+      <div class="doc-cover-hero">
+        <div class="doc-cover-kicker">PT Satunol MikroSistem · Playbook Operasional FDE</div>
+        <h1 class="doc-cover-title">TOHO — Langkah Kerja<br>Forward Deployed Engineer<br>(FDE)</h1>
+        <p class="doc-cover-sub">Panduan kerja terstruktur bagi FDE ketika pengembangan Backend (BE) dan Frontend (FE) sudah dikerjakan oleh AI — merangkum strategi produk baseline TOHO dan hasil riset kompetitif SawitPRO ke dalam eksekusi lapangan 14 hingga 180 hari.</p>
+      </div>
+      <div class="doc-cover-body">
+        <table class="doc-meta-table">
+          <tbody>
+            <tr><td>Perusahaan / Merek</td><td>PT Satunol MikroSistem — <strong>TOHO</strong> (Proprietary Industrial IoT)</td></tr>
+            <tr><td>Dokumen Sumber</td><td><code>TOHO_Product_Strategy_Workplan.html</code> (21 Slide) &amp; <code>TOHO_SawitPRO_Product_Research.html</code> (24 Slide)</td></tr>
+            <tr><td>Pembagian Eksekusi</td><td><strong>AI:</strong> Coding BE &amp; FE (Cloud, Dashboard, Alert, OpenAPI) · <strong>FDE:</strong> Lapangan, Hardware/ECU/BBM, Spec &amp; QA untuk AI, Pilot, &amp; After-Sales</td></tr>
+            <tr><td>Fokus Produk Utama</td><td><strong>P1:</strong> Engine/ECU (Hitachi &amp; Komatsu) + Fuel Monitoring + TOHO EGS · <strong>P2:</strong> Road Quality (IMU), Enterprise API, Validasi Kebun Lae</td></tr>
+          </tbody>
+        </table>
+        <div class="doc-exec-box">
+          <h3>Misi Utama FDE dalam Model Kerja Berbasis AI</h3>
+          <ul>
+            <li><strong>Menguasai Dunia Fisik:</strong> Validasi masalah nyata di Kebun Lae, instalasi aman non-intrusif di alat berat, kalibrasi BBM, dan mitigasi sabotase lapangan.</li>
+            <li><strong>Menjadi Jembatan Ground Truth bagi AI:</strong> Memasok kontrak <em>payload</em>, kurva data lapangan, dan umpan balik QA nyata agar kode BE &amp; FE yang dibangun AI akurat dan siap pakai.</li>
+            <li><strong>Menjaga Disiplin Stage-Gated &amp; ROI:</strong> Memastikan Pilot A lulus kriteria sukses (0 gangguan listrik, uptime ≥ 95%, HM ≥ 98%) sebelum ekspansi komersial.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="doc-cover-foot">
+        <span>Dokumen Internal PT Satunol MikroSistem · Format A4 Portrait</span>
+        <span>12 Bagian Terstruktur + Checklist Interaktif + Glosarium 74 Istilah</span>
+      </div>
+    </article>
+
+    <!-- DOCUMENT MODE ONLY: TOC Page -->
+    <nav class="doc-toc-page" aria-label="Daftar Isi Dokumen">
+      <div class="doc-toc-head">
+        <h2>Daftar Isi Langkah Kerja FDE</h2>
+        <span>12 Bagian Utama</span>
+      </div>
+      <div class="doc-toc-grid" id="doc-toc-list"></div>
+    </nav>
+
+    <!-- SLIDE 01 -->
+    <section class="slide active" id="slide-1" data-index="0" data-section="Ringkasan Strategi" data-title="Misi FDE &amp; Posisi Produk TOHO">
+      <div class="slide-inner">
+        <header class="slide-header">
+          <div class="slide-meta">
+            <span class="slide-num-inline">#01</span>
+            <span class="slide-section">Ringkasan Strategi &amp; Konteks AI</span>
+            <div class="slide-badges"><span class="badge rec">PLAYBOOK FDE</span><span class="badge ai">BE &amp; FE OLEH AI</span></div>
+          </div>
+          <h1 class="slide-title">Misi FDE &amp; Arah Positioning Produk TOHO</h1>
+          <p class="slide-subtitle">Sintesis Baseline Strategi TOHO &amp; Riset SawitPRO: Fokus FDE pada Dunia Fisik, Validasi Lapangan, Integrasi, dan Pengarahan AI</p>
+        </header>
+
+        <div class="stat-strip">
+          <div class="stat-box"><div class="stat-val">Modular IoT</div><div class="stat-lbl">Posisi TOHO: <em>Field &amp; Asset Intelligence Platform</em> (bukan replika ERP kebun)</div></div>
+          <div class="stat-box green"><div class="stat-val">P1 · ECU + Fuel</div><div class="stat-lbl">Produk jangkar utama + <strong>TOHO EGS</strong> yang sudah siap komersial</div></div>
+          <div class="stat-box blue"><div class="stat-val">0 Insiden</div><div class="stat-lbl"><em>Zero tolerance</em> gangguan kelistrikan/ECU alat berat saat instalasi</div></div>
+          <div class="stat-box purple"><div class="stat-val">14 → 180 Hari</div><div class="stat-lbl">Eksekusi bertahap berbasis 4 Gerbang Keputusan (<em>Stage-Gated</em>)</div></div>
+        </div>
+
+        <div class="hero-grid">
+          <div class="card accent-top">
+            <div class="card-label">Mengapa Peran FDE Menjadi Kritis Saat BE &amp; FE Dikerjakan AI?</div>
+            <p class="lead-text">AI mampu membangun kode Backend, Frontend, dashboard, alert WA/Excel, dan OpenAPI dengan sangat cepat. Namun AI <strong>tidak bisa turun ke kebun, membaca kabel CAN ekskavator, mengkalibrasi tangki solar, atau mewawancarai mandor</strong>. Di sinilah FDE menjadi penentu keberhasilan produk.</p>
+            <div class="pillar-list">
+              <div class="pillar-item"><span class="pillar-num">01</span><div><strong>Validasi Ground Truth di Lapangan</strong><br><span class="muted">Memastikan fitur yang dibangun benar-benar memecahkan kebocoran uang nyata (Kebun Lae &amp; kontraktor).</span></div></div>
+              <div class="pillar-item"><span class="pillar-num">02</span><div><strong>Integrasi Fisik Hardware, ECU &amp; Sensor</strong><br><span class="muted">Audit model Hitachi/Komatsu, instalasi <em>read-only</em>, Power Protector, kalibrasi BBM, &amp; anti-sabotase.</span></div></div>
+              <div class="pillar-item"><span class="pillar-num">03</span><div><strong>Jembatan Spesifikasi &amp; QA untuk AI</strong><br><span class="muted">Memberi kontrak <em>payload</em> &amp; <em>edge case</em> lapangan ke AI, lalu menguji hasil BE/FE AI di kondisi operasi nyata.</span></div></div>
+              <div class="pillar-item"><span class="pillar-num">04</span><div><strong>Eksekusi Pilot, Integrasi Enterprise &amp; After-Sales</strong><br><span class="muted">Membuktikan ROI di Pilot A, koeksistensi API di korporasi (SMF), dan menjaga SLA purnajual.</span></div></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-label">Kesimpulan Inti dari Kedua File Sumber</div>
+            <div class="rule-box">
+              <h4>1. Baseline Strategi TOHO (21 Slide)</h4>
+              <p>Kekuatan inti Satunol ada pada <strong>hardware tahan ekstrem (IP67), Power Protector, Offline-First, &amp; Connected Operations Cloud</strong>. Produk jangkar tercepat adalah paket <strong>Engine/ECU + Fuel Monitoring</strong> untuk kontraktor &amp; rental, sementara Enterprise (SMF) dimasuki lewat <strong>API-first</strong>.</p>
+            </div>
+            <div class="rule-box">
+              <h4>2. Riset Kompetitif SawitPRO (24 Slide)</h4>
+              <p>SawitPRO sudah sangat kuat di aplikasi alur kerja manusia (KebunPRO/TimPRO/SupirPRO), layanan agronomi (Dokter Sawit), toko pupuk, dan Smart IoT tanah/cuaca. <strong>Celah paling defensif bagi TOHO</strong> adalah data otomatis aset fisik: <strong>alat berat/ECU, rekonsiliasi BBM anti-sabotase, kualitas jalan IMU, &amp; API terbuka</strong>.</p>
+            </div>
+            <div class="callout gold" style="margin-top:14px;">
+              <strong>Pegangan Utama FDE:</strong> Biarkan kompetitor mengurus formulir RKH dan pasar pupuk — TOHO memenangkan pasar dengan <strong>data perangkat keras yang akurat, tahan banting, tidak bisa diakali, dan langsung menghemat biaya operasional</strong>.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 02 -->
+    <section class="slide" id="slide-2" data-index="1" data-section="Pembagian Peran" data-title="Pembagian Tugas: AI (BE &amp; FE) vs FDE">
+      <div class="slide-inner">
+        <header class="slide-header">
+          <div class="slide-meta">
+            <span class="slide-num-inline">#02</span>
+            <span class="slide-section">Pembagian Tanggung Jawab</span>
+            <div class="slide-badges"><span class="badge ai">AI: BE &amp; FE</span><span class="badge rec">FDE: FIELD &amp; HARDWARE</span></div>
+          </div>
+          <h1 class="slide-title">Matriks Pembagian Peran: AI (BE &amp; FE) vs FDE</h1>
+          <p class="slide-subtitle">Memastikan Tidak Ada Celah Antara Kode yang Dihasilkan AI dan Realitas Eksekusi di Lapangan</p>
+        </header>
+
+        <div class="card">
+          <div class="card-label">6 Domain Kerja Lintas Sistem TOHO</div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="width:18%">Domain Kerja</th>
+                  <th style="width:38%">Dikerjakan oleh AI (Backend &amp; Frontend)</th>
+                  <th style="width:44%">Tanggung Jawab Utama FDE (Wajib Dikerjakan Manusia)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1. Data Ingestion &amp; Cloud</strong></td>
+                  <td>Membangun endpoint MQTT/HTTPS, validasi payload, deduplikasi <em>store-and-forward</em>, multi-tenant DB, <em>time-series</em>, &amp; PostGIS.</td>
+                  <td>Menentukan <strong>kontrak payload nyata</strong> dari gateway/firmware, menguji <em>offline buffer</em> (7–30 hari) di area <em>blankspot</em>, dan memastikan <strong>0% data hilang</strong> saat sinkronisasi.</td>
+                </tr>
+                <tr>
+                  <td><strong>2. Analitik, Alert &amp; Laporan</strong></td>
+                  <td>Membangun logika rekonsiliasi BBM, deteksi <em>draining/idle</em>, notifikasi WA/Telegram/Email, dashboard web, &amp; ekspor Excel/PDF otomatis.</td>
+                  <td>Memvalidasi <strong>akurasi data fisik</strong> (HM, liter tangki, kode error), menyetel ambang batas (<em>threshold</em>) agar tidak muncul <em>false alarm</em>, dan menguji kegunaan laporan ke mekanik/pemilik.</td>
+                </tr>
+                <tr>
+                  <td><strong>3. Hardware, ECU &amp; Sensor</strong></td>
+                  <td><span class="muted"><em>Tidak dapat dikerjakan AI.</em></span></td>
+                  <td>Audit kompatibilitas ECU (Hitachi/Komatsu), <em>CAN sniffing</em>, pemasangan <em>Y-harness read-only</em>, <em>Power Protector</em>, kalibrasi tangki BBM, proteksi anti-sabotase, &amp; uji <em>fallback</em> mesin tua.</td>
+                </tr>
+                <tr>
+                  <td><strong>4. Riset Lapangan &amp; Pilot</strong></td>
+                  <td><span class="muted"><em>Tidak dapat dikerjakan AI.</em></span></td>
+                  <td>Eksekusi survei 12 area &amp; wawancara 6 peran di <strong>Kebun Lae</strong>, catat <em>baseline</em> pra-pasang, instalasi &amp; pendampingan <strong>Pilot A</strong> (3–5 unit) hingga menghasilkan studi kasus ROI nyata.</td>
+                </tr>
+                <tr>
+                  <td><strong>5. Integrasi Enterprise (API)</strong></td>
+                  <td>Menyusun dokumentasi OpenAPI/REST, Webhook, MQTT, &amp; skrip batch SFTP/GeoJSON sesuai standar keamanan.</td>
+                  <td>Presentasi teknis &amp; sinkronisasi kebutuhan langsung ke tim <strong>Operasi + IT klien</strong> (misal SMF) agar TOHO masuk sebagai <strong>pelengkap ERP</strong> (<em>coexistence</em>), bukan pengganti.</td>
+                </tr>
+                <tr>
+                  <td><strong>6. Deployment &amp; After-Sales</strong></td>
+                  <td>Membangun fitur <em>device heartbeat</em>, status tegangan/baterai, dan dashboard pemantauan kesehatan perangkat.</td>
+                  <td>Menyusun SOP pasang <em>plug-and-play</em> (≤ 1 hari/unit), Berita Acara Pra-Pasang &amp; BAST, pelatihan operator/mekanik, dan respons gangguan lapangan secara proaktif (&lt; 4 jam).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="callout info">
+          <strong>Alur Kerja Efektif FDE ↔ AI:</strong> FDE membawa <strong>data mentah + skenario lapangan nyata</strong> → memberi spesifikasi tajam ke AI → AI mempercepat implementasi BE/FE → FDE langsung melakukan <strong>uji end-to-end di alat berat &amp; lokasi nyata</strong> sebelum dirilis ke pelanggan.
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 03 -->
+    <section class="slide" id="slide-3" data-index="2" data-section="Guardrail Scope" data-title="Batasan Ruang Lingkup: Go / Pilot / Hold / Exclude">
+      <div class="slide-inner">
+        <header class="slide-header">
+          <div class="slide-meta">
+            <span class="slide-num-inline">#03</span>
+            <span class="slide-section">Disiplin Prioritas Portofolio</span>
+            <div class="slide-badges"><span class="badge rec">ANTI OVER-ENGINEERING</span><span class="badge fact">SINTESIS 2 FILE</span></div>
+          </div>
+          <h1 class="slide-title">Guardrail Scope: Apa yang Dikerjakan vs Dihindari</h1>
+          <p class="slide-subtitle">Menjaga Fokus FDE dan Prompt AI Agar Tidak Terkuras Membangun Fitur Komoditas atau Duplikasi SawitPRO</p>
+        </header>
+
+        <div class="two-col">
+          <div class="card accent-top-green">
+            <div class="card-label green"><span class="status go">P1 · GAS SEKARANG</span> Prioritas Utama Komersial</div>
+            <ul class="clean-list">
+              <li><strong>TOHO EGS (Eksisting):</strong> Pertahankan operasional &amp; pengiriman 2D/3D GNSS Guidance + RTK + Power Protector yang sudah menghasilkan pendapatan.</li>
+              <li><strong>Bundle Engine/ECU + Fuel Monitoring:</strong> Fokus Hitachi &amp; Komatsu (J1939 + uji proprietary) ditambah mode <em>fallback</em> mekanikal untuk mesin tua.</li>
+              <li><strong>Output Praktis Tanpa ERP:</strong> Dashboard web sederhana, alert anomali WA/Telegram, dan ekspor Excel otomatis untuk kontraktor &amp; rental.</li>
+            </ul>
+          </div>
+
+          <div class="card accent-top">
+            <div class="card-label"><span class="status pilot">P2 · PILOT / VALIDASI</span> Peluang Terarah (Gate-Based)</div>
+            <ul class="clean-list">
+              <li><strong>Road Quality &amp; Compactor Vibration (Fase 1):</strong> Langsung manfaatkan sensor <strong>IMU 6-axis + GNSS TOHO</strong> untuk audit jalan angkut &amp; pemadat jalan (pintu masuk Enterprise).</li>
+              <li><strong>Enterprise API Edge Gateway:</strong> Kirim data lapangan bersih via REST/MQTT/SFTP/GeoJSON ke ERP klien (seperti SMF).</li>
+              <li><strong>Validasi Kebun Lae:</strong> Uji celah fisik yang tidak terjawab KebunPRO (BBM gudang/truk TBS, jalan rusak, alat berat parit) — <em>mini-pilot hanya jika Gate 1 = Go</em>.</li>
+            </ul>
+          </div>
+
+          <div class="card accent-top-blue">
+            <div class="card-label blue"><span class="status hold">P3 · TUNDA (HOLD)</span> Jangan Kerjakan Sebelum Bukti WTP</div>
+            <ul class="clean-list">
+              <li><strong>Sensor Tanah NPK/pH Permanen:</strong> Investasi tinggi, rawan rusak/hilang di kebun, kalibrasi berat, dan SawitPRO sudah masuk di sini (cukup lab tahunan / alat <em>handheld</em> bila perlu).</li>
+              <li><strong>Vibration Bearing Mesin (Frekuensi Tinggi kHz/FFT):</strong> Butuh akselerometer khusus &amp; data kerusakan ribuan jam — jangan dipaksakan memakai IMU standar.</li>
+              <li><strong>Aplikasi Mandor / RKH Penuh:</strong> Persaingan sangat ketat (KebunPRO menawarkan <em>trial gratis 30 hari</em>).</li>
+            </ul>
+          </div>
+
+          <div class="card accent-top-red">
+            <div class="card-label red"><span class="status exclude">EXCLUDE · HAPUS</span> Di Luar Fokus Bisnis TOHO</div>
+            <ul class="clean-list">
+              <li><strong>GPS Tracker Polos Tanpa ECU/BBM:</strong> Langsung kalah margin jika perang harga melawan perangkat massal China.</li>
+              <li><strong>Marketplace Pupuk / Bibit / Input Kebun:</strong> Padat modal logistik fisik dan sudah menjadi benteng utama SawitPRO (Toko Sawit / MitraPRO).</li>
+              <li><strong>Layanan Konsultasi Agronomi (ala Dokter Sawit):</strong> Padat tenaga ahli manusia dan di luar kompetensi inti rekayasa elektronik PT Satunol MikroSistem.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 04 -->
+    <section class="slide" id="slide-4" data-index="3" data-section="Quick-Start 14 Hari" data-title="Checklist Aksi 14 Hari Pertama FDE">
+      <div class="slide-inner">
+        <header class="slide-header">
+          <div class="slide-meta">
+            <span class="slide-num-inline">#04</span>
+            <span class="slide-section">Eksekusi Terdekat</span>
+            <div class="slide-badges"><span class="badge rec">CHECKLIST INTERAKTIF</span><span class="badge est">HARI 1–14</span></div>
+          </div>
+          <h1 class="slide-title">Quick-Start FDE: Checklist 14 Hari Pertama</h1>
+          <p class="slide-subtitle">Langkah Konkret untuk Mengunci Data Internal, Kontrak Payload ke AI, dan Kesiapan Lapangan (Centang Tersimpan Otomatis)</p>
+        </header>
+
+        <div class="check-toolbar">
+          <div>Progres Checklist 14 Hari: <span class="check-progress-pill" id="prog-14d">0 / 9 Selesai</span></div>
+          <button type="button" class="btn" id="btn-reset-14d">↺ Reset Checklist Ini</button>
+        </div>
+
+        <div class="two-col">
+          <div class="card accent-top">
+            <div class="card-label">Minggu 1 (Hari 1–7) · Penguncian Data &amp; Persiapan</div>
+            <ul class="check-list" data-group="14d">
+              <li class="check-item"><input type="checkbox" id="c14-1" /><label for="c14-1" class="check-text"><strong>Kunci 7 Klarifikasi Internal Satunol</strong> bersama manajemen &amp; tim R&amp;D/Hardware (daftar lengkap di Halaman 12).</label></li>
+              <li class="check-item"><input type="checkbox" id="c14-2" /><label for="c14-2" class="check-text"><strong>Audit Status ECU Internal:</strong> Catat model &amp; tahun produksi Hitachi/Komatsu yang sudah berhasil dibaca CAN/J1939 vs yang masih perlu <em>CAN sniffing</em>.</label></li>
+              <li class="check-item"><input type="checkbox" id="c14-3" /><label for="c14-3" class="check-text"><strong>Verifikasi Kesiapan Hardware:</strong> Cek ketersediaan gateway ECU+Fuel, <em>Power Protector</em>, <em>Y-harness</em> non-intrusif, sensor tangki/flow, &amp; memori <em>offline buffer</em>.</label></li>
+              <li class="check-item"><input type="checkbox" id="c14-4" /><label for="c14-4" class="check-text"><strong>Siapkan Paket Survei Kebun Lae:</strong> Finalisasi lembar observasi cetak/offline 12 area, panduan wawancara 6 peran, dan alat tes sinyal seluler blok.</label></li>
+              <li class="check-item"><input type="checkbox" id="c14-5" /><label for="c14-5" class="check-text"><strong>Sinkronisasi dengan Tim BD:</strong> Konfirmasi 1–2 kandidat kontraktor/rental alat berat untuk lokasi <strong>Pilot A</strong> (3–5 unit aktif).</label></li>
+            </ul>
+          </div>
+
+          <div class="card accent-top-blue">
+            <div class="card-label blue">Minggu 2 (Hari 8–14) · Kontrak AI &amp; Dokumen Site</div>
+            <ul class="check-list" data-group="14d">
+              <li class="check-item"><input type="checkbox" id="c14-6" /><label for="c14-6" class="check-text"><strong>Kunci Kontrak Payload untuk AI (BE/FE):</strong> Definisikan format JSON/MQTT gateway (HM, RPM, suhu, <em>DM1 fault code</em>, level tangki, GPS, status mesin, <em>tamper alert</em>, <em>heartbeat</em>, &amp; timestamp <em>offline</em>).</label></li>
+              <li class="check-item"><input type="checkbox" id="c14-7" /><label for="c14-7" class="check-text"><strong>Siapkan Dokumen Proteksi Lapangan:</strong> Susun <em>Berita Acara Cek Kondisi Mesin Pra-Pasang</em> dan <em>Acceptance Criteria</em> untuk MoU Pilot A.</label></li>
+              <li class="check-item"><input type="checkbox" id="c14-8" /><label for="c14-8" class="check-text"><strong>Konfirmasi Profil Kebun Lae:</strong> Kumpulkan data luas hektar, umur tanam, jumlah truk TBS/alat berat, jadwal panen, &amp; kunci jadwal survei 3–5 hari.</label></li>
+              <li class="check-item"><input type="checkbox" id="c14-9" /><label for="c14-9" class="check-text"><strong>Benchmarking Etis (Opsional):</strong> Jika menemui prospek pengguna KebunPRO atau Smart IoT SawitPRO, catat kendala nyata &amp; spesifikasi aktualnya di lapangan.</label></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 05 -->
+    <section class="slide" id="slide-5" data-index="4" data-section="Roadmap 180 Hari" data-title="Peta Jalan FDE Stage-Gated (30 / 60 / 90 / 180 Hari)">
+      <div class="slide-inner">
+        <header class="slide-header">
+          <div class="slide-meta">
+            <span class="slide-num-inline">#05</span>
+            <span class="slide-section">Peta Jalan Bertahap</span>
+            <div class="slide-badges"><span class="badge rec">STAGE-GATED</span><span class="badge est">4 GERBANG KEPUTUSAN</span></div>
+          </div>
+          <h1 class="slide-title">Peta Jalan FDE: 30 / 60 / 90 / 180 Hari</h1>
+          <p class="slide-subtitle">Setiap Fase Hanya Boleh Berlanjut Jika Bukti Validasi pada Gerbang Keputusan Sebelumnya Terpenuhi</p>
+        </header>
+
+        <div class="four-col">
+          <div class="stage-card">
+            <div class="stage-head"><span class="stage-num">FASE 1</span><span class="stage-tag">Hari 1–30</span></div>
+            <h4>Fondasi, Audit ECU &amp; Kebun Lae</h4>
+            <ul class="clean-list">
+              <li>Susun <strong>Matriks Kompatibilitas ECU v1</strong> (3–5 model populer Hitachi/Komatsu + mode mekanikal).</li>
+              <li>Eksekusi survei <strong>Kebun Lae</strong> (3–5 hari: 12 area, 6 peran, tes sinyal).</li>
+              <li>Kirim kontrak <em>payload</em> &amp; kebutuhan alert/Excel ke AI (BE/FE).</li>
+              <li>Dukung BD kunci MoU <strong>Pilot A</strong>.</li>
+            </ul>
+            <div class="gate-box"><strong>Gate 1 (Hari 30):</strong> Matriks ECU v1 jadi + MoU Pilot A diteken + Keputusan <strong>Go / Simplify / Hold</strong> Kebun Lae keluar.</div>
+          </div>
+
+          <div class="stage-card">
+            <div class="stage-head"><span class="stage-num">FASE 2</span><span class="stage-tag">Hari 31–60</span></div>
+            <h4>Kesiapan Hardware &amp; Integrasi AI</h4>
+            <ul class="clean-list">
+              <li>Rakit &amp; <em>bench-test</em> <strong>5 set unit Pilot A</strong> (Gateway, Power Protector, Y-harness, probe BBM, buffer).</li>
+              <li>Uji end-to-end perangkat → BE/FE AI (alert &lt; 5 mnt, dashboard &lt; 3 dtk, Excel rapi).</li>
+              <li>Susun SOP instalasi, tabel kalibrasi tangki, &amp; Berita Acara Pra-Pasang.</li>
+              <li>Serahkan data BOM aktual ke BD/Finance.</li>
+            </ul>
+            <div class="gate-box"><strong>Gate 2 (Hari 60):</strong> 5 set unit lulus <em>bench-test</em> &amp; integrasi AI bebas bug kritis; SOP &amp; draf harga v1 siap.</div>
+          </div>
+
+          <div class="stage-card">
+            <div class="stage-head"><span class="stage-num">FASE 3</span><span class="stage-tag">Hari 61–90</span></div>
+            <h4>Eksekusi Pilot A &amp; Uji Enterprise</h4>
+            <ul class="clean-list">
+              <li>Catat <strong>baseline klien</strong> pra-pasang (solar/jam, breakdown, HM).</li>
+              <li>Pasang &amp; kalibrasi <strong>3–5 unit Pilot A</strong> (ECU + 1 unit tua) &amp; pantau 4–6 minggu.</li>
+              <li>Uji kelayakan <strong>IMU 6-axis</strong> untuk jalan/compactor → Technical Memo.</li>
+              <li>Verifikasi OpenAPI/MQTT/SFTP buatan AI untuk tim IT Enterprise (SMF).</li>
+            </ul>
+            <div class="gate-box"><strong>Gate 3 (Hari 90):</strong> Pilot A lolos <em>Acceptance Criteria</em> (uptime ≥ 95%, HM ≥ 98%, 0 error listrik) → <strong>1 Studi Kasus ROI</strong>.</div>
+          </div>
+
+          <div class="stage-card">
+            <div class="stage-head"><span class="stage-num">FASE 4</span><span class="stage-tag">Hari 91–180</span></div>
+            <h4>Komersialisasi, PoC &amp; After-Sales</h4>
+            <ul class="clean-list">
+              <li>Konversi Pilot A → kontrak berbayar &amp; pasang ke kontraktor/rental perdana (≤ 1 hari/unit).</li>
+              <li>Jalankan <strong>PoC Enterprise</strong> 30–60 hari (API ke ERP + Road Quality).</li>
+              <li>Mini-pilot Kebun Lae 30 hari (<strong>hanya jika lolos Gate 1</strong>, maks. 2 masalah).</li>
+              <li>Aktifkan monitoring <em>heartbeat</em> proaktif &amp; modul <em>plug-and-play</em>.</li>
+            </ul>
+            <div class="gate-box"><strong>Gate 4 (Hari 180):</strong> Penjualan berulang jalan (Pilot → Paid ≥ 50%), SLA &lt; 4 jam &amp; retensi sehat (≥ 90%/thn).</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 06 -->
+    <section class="slide" id="slide-6" data-index="5" data-section="Detail Fase 1 &amp; 2" data-title="Langkah Kerja Detail Fase 1 &amp; Fase 2 (Hari 1–60)">
+      <div class="slide-inner">
+        <header class="slide-header">
+          <div class="slide-meta">
+            <span class="slide-num-inline">#06</span>
+            <span class="slide-section">Eksekusi Teknis &amp; Validasi (Bagian 1)</span>
+            <div class="slide-badges"><span class="badge fact">HARI 1–60</span><span class="badge rec">P0 KRITIS</span></div>
+          </div>
+          <h1 class="slide-title">Detail Langkah Kerja: Fase 1 &amp; Fase 2 (Hari 1–60)</h1>
+          <p class="slide-subtitle">Dari Audit Kompatibilitas ECU &amp; Survei Kebun Lae Hingga 5 Set Perangkat Lulus Uji Integrasi dengan BE/FE AI</p>
+        </header>
+
+        <div class="two-col">
+          <div class="card accent-top">
+            <div class="card-label">Fase 1 (Hari 1–30) · Fondasi Teknis &amp; Riset Kebun Lae</div>
+            <ol class="clean-ol">
+              <li><strong>Susun Matriks Kompatibilitas ECU v1:</strong> Fokuskan pengujian pada 3–5 model paling populer di pasar target (misal ekskavator kelas 20 ton: Komatsu PC200-8/10, Hitachi ZX200-5G/6G). Pisahkan parameter standar <code>SAE J1939</code>, jalur <em>proprietary CAN</em>, dan skema <em>fallback</em> mesin mekanikal.</li>
+              <li><strong>Eksekusi Survei Kebun Lae (3–5 Hari):</strong> Observasi 12 area fisik + wawancara terpisah 6 peran + uji cakupan sinyal seluler di blok terdalam. Gunakan <strong>triangulasi</strong> (wawancara vs fisik vs dokumen/tiket PKS) dan soroti celah fisik (BBM gudang/truk, jalan rusak, alat berat).</li>
+              <li><strong>Terbitkan Laporan Validasi Kebun Lae (Maks. H+5):</strong> Wajib memuat peta cakupan sinyal, daftar masalah terverifikasi beserta estimasi kerugian riil, serta rekomendasi tegas <strong>Go / Simplify / Hold</strong>.</li>
+              <li><strong>Handoff Spesifikasi ke AI (BE &amp; FE):</strong> Serahkan kontrak <em>payload</em>, aturan rekonsiliasi BBM 3 lapis, format alert WA/Telegram, dan template ekspor Excel agar AI mulai membangun modul v1.</li>
+            </ol>
+          </div>
+
+          <div class="card accent-top-blue">
+            <div class="card-label blue">Fase 2 (Hari 31–60) · Hardware, Bench-Test &amp; Integrasi AI</div>
+            <ol class="clean-ol">
+              <li><strong>Rakit &amp; Bench-Test 5 Set Perangkat Pilot A:</strong> Setiap set wajib mencakup TOHO Gateway, <strong>Power Protector</strong>, kabel <strong>Y-harness read-only</strong> terisolasi, sensor tangki/flow BBM berfilter guncangan, serta selongsong baja &amp; segel anti-sabotase.</li>
+              <li><strong>Validasi Offline Buffer (Store-and-Forward):</strong> Uji simulasi putus sinyal minimal 7 hari (cek kapasitas memori aktual 7–30 hari) dan pastikan seluruh log terunggah lengkap dengan <em>timestamp</em> asli tanpa duplikasi.</li>
+              <li><strong>End-to-End Integration Testing bersama Output AI:</strong> Verifikasi alur data Perangkat → Ingestion BE AI → Dashboard FE AI (muat &lt; 3 detik), alert anomali WA/Telegram (&lt; 5 menit saat online), dan format ekspor Excel/PDF otomatis.</li>
+              <li><strong>Susun SOP Instalasi, Kalibrasi &amp; Data BOM:</strong> Buat prosedur kalibrasi tangki BBM (tabel liter vs sinyal), checklist QA pra-berangkat, Berita Acara Pra-Pasang, dan rincian BOM aktual untuk penetapan harga.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 07 -->
+    <section class="slide" id="slide-7" data-index="6" data-section="Detail Fase 3 &amp; 4" data-title="Langkah Kerja Detail Fase 3 &amp; Fase 4 (Hari 61–180)">
+      <div class="slide-inner">
+        <header class="slide-header">
+          <div class="slide-meta">
+            <span class="slide-num-inline">#07</span>
+            <span class="slide-section">Eksekusi Pilot &amp; Komersialisasi (Bagian 2)</span>
+            <div class="slide-badges"><span class="badge fact">HARI 61–180</span><span class="badge rec">PEMBUKTIAN ROI</span></div>
+          </div>
+          <h1 class="slide-title">Detail Langkah Kerja: Fase 3 &amp; Fase 4 (Hari 61–180)</h1>
+          <p class="slide-subtitle">Menjalankan Pilot A Terukur, Membuka Pintu Integrasi Enterprise, dan Membangun After-Sales Proaktif</p>
+        </header>
+
+        <div class="two-col">
+          <div class="card accent-top">
+            <div class="card-label">Fase 3 (Hari 61–90) · Eksekusi Pilot A &amp; Kesiapan Enterprise</div>
+            <ol class="clean-ol">
+              <li><strong>Catat Baseline Sebelum Pasang (Wajib untuk ROI):</strong> Dokumentasikan kondisi 1–3 bulan terakhir klien: rasio solar/jam, frekuensi <em>breakdown</em>, cara rekap HM, dan waktu administrasi manual.</li>
+              <li><strong>Instalasi &amp; Kalibrasi 3–5 Unit Pilot A (1–2 Minggu):</strong> Pasang pada armada campuran (Hitachi/Komatsu ber-ECU + minimal 1 unit mekanikal tua). Kalibrasi tangki di site &amp; teken Berita Acara Pra-Pasang.</li>
+              <li><strong>Pemantauan Aktif &amp; Field QA (4–6 Minggu):</strong> Cek akurasi <strong>HM ≥ 98%</strong>, akurasi anomali BBM, <em>uptime</em> <strong>≥ 95%</strong>, 0% data hilang saat <em>blankspot</em>, dan <strong>0 gangguan listrik/ECU</strong>. Laporkan setiap <em>edge case</em> langsung ke AI untuk perbaikan cepat BE/FE.</li>
+              <li><strong>Uji Teknis Tier 2 (Paralel Selektif):</strong> Uji sensor <strong>IMU 6-axis</strong> pada <em>compactor</em>/truk jalan (terbitkan <em>Technical Memo Vibration Fase 1</em>) dan verifikasi dokumentasi OpenAPI/MQTT/SFTP buatan AI untuk presentasi ke tim IT Enterprise (SMF).</li>
+            </ol>
+          </div>
+
+          <div class="card accent-top-green">
+            <div class="card-label green">Fase 4 (Hari 91–180) · Komersialisasi, PoC &amp; After-Sales</div>
+            <ol class="clean-ol">
+              <li><strong>Deployment Komersial Kontraktor &amp; Rental:</strong> Konversi Pilot A ke kontrak berbayar menggunakan Studi Kasus ROI. Terapkan SOP pasang <strong>≤ 1 hari/unit</strong>. Untuk distributor/rental multi-merek, tawarkan <em>multi-brand ECU + geofence + alert servis 250/500 HM</em> (unit bekas/non-OEM).</li>
+              <li><strong>PoC Enterprise (30–60 Hari, API-First):</strong> Integrasikan data edge TOHO (Road Quality / Fuel / ECU) langsung ke ERP/<em>data lake</em> korporasi (seperti SMF) dengan keandalan kirim ≥ 99% &amp; enkripsi TLS/OAuth2.</li>
+              <li><strong>Mini-Pilot Kebun Lae (Kondisional — Hanya Jika Gate 1 = Go):</strong> Uji 30 hari pada <strong>maks. 2 masalah tervalidasi</strong> (misal BBM gudang/truk TBS + kondisi jalan). Pastikan mandor/staf gudang mandiri setelah 3 hari pelatihan.</li>
+              <li><strong>After-Sales Proaktif &amp; Plug-and-Play:</strong> Pantau dashboard <em>device heartbeat</em> harian untuk deteksi kabel putus lebih awal, penuhi SLA respons <strong>&lt; 4 jam</strong> (MTTR &lt; 3 hari kerja), dan siapkan video panduan ganti modul mandiri oleh mekanik site.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 08 -->
+    <section class="slide" id="slide-8" data-index="7" data-section="Playbook Kebun Lae (1/2)" data-title="Survei Kebun Lae: 12 Area Observasi Fisik">
+      <div class="slide-inner">
+        <header class="slide-header">
+          <div class="slide-meta">
+            <span class="slide-num-inline">#08</span>
+            <span class="slide-section">Playbook Lapangan Kebun Lae (1/2)</span>
+            <div class="slide-badges"><span class="badge hyp">VALIDASI OBJEKTIF</span><span class="badge rec">12 AREA</span></div>
+          </div>
+          <h1 class="slide-title">Playbook Kebun Lae: 12 Area Observasi Fisik</h1>
+          <p class="slide-subtitle">Diperdalam Pasca Riset SawitPRO untuk Menemukan Celah Fisik yang Tidak Terjawab Aplikasi Kerja Manusia</p>
+        </header>
+
+        <div class="callout gold">
+          <strong>Aturan Emas Survei:</strong> Jangan pernah membawa brosur atau bertanya <em>"Apakah Bapak mau pakai sensor IoT?"</em>. Amati langsung proses kerja hari ini, periksa dokumen fisik (nota, buku gudang, tiket timbang PKS), uji sinyal di blok terdalam, dan terapkan <strong>Triangulasi</strong>.
+        </div>
+
+        <div class="card">
+          <div class="filter-bar" role="group" aria-label="Filter 12 Area Kebun Lae">
+            <button type="button" class="chip-btn active" data-target="lae-tbl" data-filter="all">Semua Area (12)</button>
+            <button type="button" class="chip-btn" data-target="lae-tbl" data-filter="strong">⭐ Peluang Kuat TOHO (4)</button>
+            <button type="button" class="chip-btn" data-target="lae-tbl" data-filter="general">Validasi Umum / Tahan (8)</button>
+          </div>
+
+          <div class="table-scroll">
+            <table class="data-table compact" id="lae-tbl">
+              <thead>
+                <tr>
+                  <th style="width:5%">#</th>
+                  <th style="width:20%">Area Observasi</th>
+                  <th style="width:35%">Bukti Fisik Wajib Dicek di Site</th>
+                  <th style="width:40%">Fokus Validasi &amp; Pembeda vs SawitPRO</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-cat="general"><td><strong>01</strong></td><td><strong>Plantation Mapping</strong></td><td>Peta kertas/PDF/Google Earth vs batas blok aktual</td><td>Cek selisih luas; cukup impor GeoJSON/RTK jika butuh presisi (jangan jual jasa drone massal).</td></tr>
+                <tr data-cat="general"><td><strong>02</strong></td><td><strong>Blok &amp; Sensus Pohon</strong></td><td>Tanggal sensus terakhir &amp; sampling 2–3 blok (pokok mati/sisipan)</td><td>Cek jika &gt; 2 tahun tidak diperbarui; cukup overlay titik masalah di peta ringan.</td></tr>
+                <tr data-cat="general"><td><strong>03</strong></td><td><strong>Distribusi Pupuk</strong></td><td>Kartu stok gudang vs nota keluar vs tebaran di piringan blok</td><td>Audit rekonsiliasi 3 bulan untuk menemukan titik selisih stok paling besar.</td></tr>
+                <tr data-cat="general"><td><strong>04</strong></td><td><strong>Penggunaan Pestisida</strong></td><td>Log bahan kimia keluar, takaran tangki, &amp; area selesai semprot</td><td>Cek apakah biaya bahan kimia naik tanpa perbaikan gulma/hama.</td></tr>
+                <tr data-cat="strong" class="highlight-row"><td><strong>05</strong></td><td><strong>Mandor, Pekerja &amp; Sinyal</strong></td><td>Ikuti apel pagi, cek buku absen/WA, &amp; <strong>tes kekuatan sinyal per blok</strong></td><td><strong>Wajib petakan blankspot!</strong> Catat jeda info sampai ke pemilik (&gt; 2 hari?) — cek apakah cukup SOP/KebunPRO.</td></tr>
+                <tr data-cat="strong" class="highlight-row"><td><strong>06</strong></td><td><strong>Perawatan &amp; Jalan Angkut</strong></td><td>Foto jalan blok rusak, jembatan, parit, &amp; log kerja/sewa ekskavator</td><td><span class="status go">Peluang Kuat TOHO</span> <strong>IMU road roughness</strong> + ECU/Fuel alat berat perawatan parit/jalan.</td></tr>
+                <tr data-cat="general"><td><strong>07</strong></td><td><strong>Biaya Operasional</strong></td><td>Struktur rekap biaya bulanan &amp; jeda waktu pelaporan</td><td>Cari komponen biaya paling bocor &amp; apakah rekap nota terlambat &gt; 1 minggu.</td></tr>
+                <tr data-cat="general"><td><strong>08</strong></td><td><strong>Soil pH &amp; Moisture</strong></td><td>Riwayat uji lab tanah &amp; cara penentuan dosis pupuk</td><td><span class="status hold">Tahan Sensor Permanen</span> Jika uji lab 1×/tahun saja belum rutin dipakai, sensor tanah belum dibutuhkan.</td></tr>
+                <tr data-cat="general"><td><strong>09</strong></td><td><strong>Plant Health (Hama)</strong></td><td>Sampel gejala Ganoderma/ulat api &amp; alur pelaporan pekerja</td><td>Cek keterlambatan penanganan; cukup pin foto lokasi (hindari duplikasi Dokter Sawit).</td></tr>
+                <tr data-cat="general"><td><strong>10</strong></td><td><strong>Harvest &amp; TPH</strong></td><td>Observasi langsung TPH sore hari (16.00–18.00) &amp; hitung janjang</td><td>Cek frekuensi buah menginap (<em>restan</em> &gt; 24 jam) &amp; selisih hitung janjang.</td></tr>
+                <tr data-cat="strong" class="highlight-row"><td><strong>11</strong></td><td><strong>Pengiriman TBS ke PKS</strong></td><td>Cocokkan <strong>20 trip surat jalan kebun vs tiket timbang PKS</strong></td><td><span class="status go">Peluang Kuat TOHO</span> <strong>GPS + BBM truk TBS</strong> + alert deviasi rute/stop lama mencurigakan.</td></tr>
+                <tr data-cat="strong" class="highlight-row"><td><strong>12</strong></td><td><strong>Security &amp; Aset Gudang</strong></td><td>Akses keluar-masuk kebun, kunci gudang BBM/pupuk, &amp; catatan hilang 12 bln</td><td><span class="status go">Peluang Kuat TOHO</span> <strong>Fuel monitoring gudang/genset</strong> + geofence aset bernilai tinggi.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 09 -->
+    <section class="slide" id="slide-9" data-index="8" data-section="Playbook Kebun Lae (2/2)" data-title="Survei Kebun Lae: Panduan Wawancara 6 Peran Kunci">
+      <div class="slide-inner">
+        <header class="slide-header">
+          <div class="slide-meta">
+            <span class="slide-num-inline">#09</span>
+            <span class="slide-section">Playbook Lapangan Kebun Lae (2/2)</span>
+            <div class="slide-badges"><span class="badge rec">6 PERAN TERPISAH</span><span class="badge est">OUTPUT H+5</span></div>
+          </div>
+          <h1 class="slide-title">Panduan Wawancara Kebun Lae (6 Peran Kunci)</h1>
+          <p class="slide-subtitle">Lakukan Wawancara Secara Terpisah dengan Suasana Santai (Belajar Operasional, Bukan Audit Mencari Kesalahan)</p>
+        </header>
+
+        <div class="six-grid">
+          <div class="card role-card accent-top">
+            <div class="card-label">1. Pemilik Kebun (Owner)</div>
+            <ul class="clean-list">
+              <li>Pos biaya bulanan mana yang paling sering diragukan atau rawan bocor?</li>
+              <li>Bagaimana cara memantau kebun saat di luar lokasi, dan info apa yang paling sering telat?</li>
+              <li>Kerugian nyata apa (pupuk, panen, solar, alat) yang pernah terjadi dalam 1 tahun terakhir?</li>
+              <li>Jika hanya <strong>2 hal</strong> yang bisa dibuat transparan otomatis hari ini, hal apa yang paling berharga?</li>
+            </ul>
+          </div>
+
+          <div class="card role-card accent-top">
+            <div class="card-label">2. Manajer Kebun</div>
+            <ul class="clean-list">
+              <li>Bagaimana alur menyusun rencana kerja mingguan &amp; mengecek apakah blok benar-benar tuntas?</li>
+              <li>Administrasi atau pelaporan mana yang paling menyita waktu setiap hari/minggu?</li>
+              <li>Bagaimana memverifikasi laporan mandor jika tidak sempat keliling seluruh blok?</li>
+              <li>Apa kendala terbesar saat musim hujan, perawatan jalan, atau puncak panen (<em>peak crop</em>)?</li>
+            </ul>
+          </div>
+
+          <div class="card role-card accent-top">
+            <div class="card-label">3. Mandor Lapangan</div>
+            <ul class="clean-list">
+              <li>Bagaimana rutinitas dari apel pagi sampai setor laporan sore (dicatat di mana &amp; dikirim via apa)?</li>
+              <li>Kesulitan apa saat membagi pupuk/pestisida atau mengawasi pekerja di banyak titik sekaligus?</li>
+              <li>Di blok mana saja sinyal HP hilang total, dan bagaimana cara kerja saat offline?</li>
+              <li>Kapan sering terjadi salah hitung antara catatan mandor, gudang, dan kantor?</li>
+            </ul>
+          </div>
+
+          <div class="card role-card accent-top-blue">
+            <div class="card-label blue">4. Pekerja Lapangan</div>
+            <ul class="clean-list">
+              <li>Bagaimana menentukan blok kerja, dosis pupuk per pohon, atau target panen harian?</li>
+              <li>Hambatan lapangan apa yang paling sering terjadi (tunggu bahan, jalan licin, alat rusak)?</li>
+              <li>Bagaimana hasil kerja (janjang/hektar/harian) dicatat agar perhitungan upah akurat?</li>
+              <li>Jika menemukan pohon sakit, hama, atau buah hilang, melapor ke siapa &amp; berapa lama ditangani?</li>
+            </ul>
+          </div>
+
+          <div class="card role-card accent-top-blue">
+            <div class="card-label blue">5. Staf Gudang (Warehouse)</div>
+            <ul class="clean-list">
+              <li>Bagaimana alur keluar-masuk pupuk, pestisida, &amp; BBM, serta dokumen apa yang wajib diteken?</li>
+              <li>Seberapa sering stok fisik gudang berbeda dengan catatan buku/komputer &amp; apa penyebabnya?</li>
+              <li>Bagaimana memastikan pupuk yang keluar gudang benar-benar sampai utuh ke blok tujuan?</li>
+              <li>Apakah pernah terjadi kehabisan stok mendadak atau bahan rusak/kadaluarsa?</li>
+            </ul>
+          </div>
+
+          <div class="card role-card accent-top-blue">
+            <div class="card-label blue">6. Sopir / Transportasi</div>
+            <ul class="clean-list">
+              <li>Bagaimana alur angkut TBS dari TPH sampai antre timbang di PKS &amp; berapa lama per trip?</li>
+              <li>Titik jalan mana yang paling sering rusak hingga truk amblas atau boros solar?</li>
+              <li>Bagaimana proses pengisian solar truk &amp; pencatatan tiket timbang PKS saat kembali?</li>
+              <li>Pernahkah terjadi selisih berat/janjang antara kebun dan pabrik, atau buah menginap?</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout info">
+          <strong>Output Wajib FDE Pasca Survei Kebun Lae (Maksimal 5 Hari Kerja):</strong> (1) Peta cakupan sinyal seluler &amp; <em>blankspot</em> kebun, (2) Daftar masalah terverifikasi beserta bukti fisik &amp; estimasi kerugian, dan (3) Rekomendasi keputusan tegas <strong>Go / Simplify / Hold</strong> untuk modul perkebunan.
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 10 -->
+    <section class="slide" id="slide-10" data-index="9" data-section="Playbook Teknis" data-title="Standar Teknis: ECU, BBM 3 Lapis &amp; Anti-Sabotase">
+      <div class="slide-inner">
+        <header class="slide-header">
+          <div class="slide-meta">
+            <span class="slide-num-inline">#10</span>
+            <span class="slide-section">Playbook Instalasi &amp; Hardware</span>
+            <div class="slide-badges"><span class="badge fact">ZERO TOLERANCE LISTRIK</span><span class="badge rec">PILOT A &amp; DEPLOY</span></div>
+          </div>
+          <h1 class="slide-title">Playbook Teknis: ECU, BBM 3 Lapis &amp; Anti-Sabotase</h1>
+          <p class="slide-subtitle">Standar Wajib FDE Saat Menghadapi Keragaman Alat Berat (Hitachi/Komatsu) dan Kondisi Ekstrem di Lapangan</p>
+        </header>
+
+        <div class="two-col">
+          <div class="card accent-top">
+            <div class="card-label">1. Kompatibilitas 3 Kategori Alat Berat</div>
+            <div class="mini-cards">
+              <div class="mini-card">
+                <div class="mc-head"><span>A. Unit Modern (&gt; 2012, Elektronik)</span><span class="badge fact">SAE J1939</span></div>
+                <p>Baca pasif (<strong>read-only / listen-only</strong>) lewat CAN Bus (250/500 kbps) untuk RPM, suhu air, HM, laju konsumsi BBM, dan <em>DM1 fault codes</em>.</p>
+              </div>
+              <div class="mini-card">
+                <div class="mc-head"><span>B. Data Khusus Hitachi / Komatsu</span><span class="badge hyp">UJI PER MODEL</span></div>
+                <p>Tekanan hidrolik &amp; kode lanjut sering berada di jalur <strong>proprietary CAN</strong>. Wajib lakukan <em>CAN sniffing/logging</em> pada model populer dulu — <strong>dilarang janji semua model sebelum diuji</strong>.</p>
+              </div>
+              <div class="mini-card">
+                <div class="mc-head"><span>C. Unit Lama / Mekanikal (Tanpa ECU)</span><span class="badge est">FALLBACK</span></div>
+                <p>Pasang skema cadangan: sinyal kontak/alternator untuk HM, sensor suhu/tekanan tambahan, dan sensor tangki / <em>differential flow meter</em> agar seluruh armada tetap terpantau di satu layar.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card accent-top-green">
+            <div class="card-label green">2. Arsitektur BBM 3 Lapis &amp; Keamanan Fisik</div>
+            <div class="mini-cards">
+              <div class="mini-card">
+                <div class="mc-head"><span>Lapis 1 (Wajib): Tangki + GPS + Status Mesin</span><span class="badge rec">ANTI-DRAINING</span></div>
+                <p>Sensor level tangki (kapasitif/ultrasonik berfilter guncangan) + GPS + status mesin menyala/mati → deteksi pengisian &amp; penyedotan mendadak.</p>
+              </div>
+              <div class="mini-card">
+                <div class="mc-head"><span>Lapis 2 (Wajib): Konsumsi Aktual Mesin</span><span class="badge rec">CROSS-CHECK</span></div>
+                <p>Laju konsumsi BBM dari ECU J1939 (atau <em>differential flow meter</em>) dibandingkan terhadap jam kerja &amp; beban mesin.</p>
+              </div>
+              <div class="mini-card">
+                <div class="mc-head"><span>Lapis 3 (Tahap 2): Dispenser &amp; Fuel Truck</span><span class="badge est">REKONSILIASI</span></div>
+                <p><em>Flow meter</em> + kartu RFID pada mobil tangki/dispenser untuk mencocokkan: <em>Solar keluar gudang = Solar masuk tangki alat</em>.</p>
+              </div>
+            </div>
+            <div class="callout warn" style="margin-top:12px;">
+              <strong>Checklist Keamanan Wajib Sebelum Pasang:</strong> Isolasi listrik jalur CAN + <strong>TOHO Power Protector</strong> + <strong>Y-harness tanpa potong kabel asli</strong> + selongsong baja &amp; segel kabel sensor + <strong>tamper alert</strong> + tanda tangan <em>Berita Acara Cek Kondisi Mesin Pra-Pasang</em>.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 11 -->
+    <section class="slide" id="slide-11" data-index="10" data-section="Handoff FDE ke AI" data-title="Checklist Handoff &amp; QA: FDE → AI (BE &amp; FE)">
+      <div class="slide-inner">
+        <header class="slide-header">
+          <div class="slide-meta">
+            <span class="slide-num-inline">#11</span>
+            <span class="slide-section">Kolaborasi FDE &amp; AI</span>
+            <div class="slide-badges"><span class="badge ai">SPEC TO AI</span><span class="badge rec">FIELD QA</span></div>
+          </div>
+          <h1 class="slide-title">Checklist Handoff &amp; QA: FDE → AI (BE &amp; FE)</h1>
+          <p class="slide-subtitle">Kualitas Kode BE &amp; FE yang Dihasilkan AI Sangat Bergantung pada Akurasi Data &amp; Skenario Lapangan yang Diberikan FDE</p>
+        </header>
+
+        <div class="check-toolbar">
+          <div>Progres Verifikasi E2E bersama AI: <span class="check-progress-pill" id="prog-ai">0 / 5 Selesai</span></div>
+          <button type="button" class="btn" id="btn-reset-ai">↺ Reset Checklist Ini</button>
+        </div>
+
+        <div class="card accent-top-purple">
+          <div class="card-label purple">5 Standar Input &amp; Verifikasi Wajib dari FDE ke AI</div>
+          <ul class="check-list" data-group="ai">
+            <li class="check-item">
+              <input type="checkbox" id="cai-1" />
+              <label for="cai-1" class="check-text"><strong>1. Kontrak Payload &amp; Skenario Blankspot (Store-and-Forward):</strong> Serahkan contoh <em>raw log</em> nyata dari gateway (termasuk lonjakan pengiriman data setelah alat offline 7 hari) agar AI memastikan deduplikasi &amp; urutan <em>timestamp</em> asli 100% bersih.</label>
+            </li>
+            <li class="check-item">
+              <input type="checkbox" id="cai-2" />
+              <label for="cai-2" class="check-text"><strong>2. Kurva Kalibrasi &amp; Smoothing BBM Lapangan:</strong> Kirim sampel data guncangan tangki saat alat beroperasi di medan miring agar algoritma filter AI tidak memicu alarm palsu (<em>false draining alert</em>).</label>
+            </li>
+            <li class="check-item">
+              <input type="checkbox" id="cai-3" />
+              <label for="cai-3" class="check-text"><strong>3. UX Praktis Tanpa ERP (Alert WA/Telegram &amp; Ekspor Excel):</strong> Verifikasi bahwa notifikasi langsung actionable (<em>misal: "Excavator PC200-8 #04 turun BBM 45L saat mesin mati pukul 22.15"</em>) dan format Excel cocok dengan rekap harian admin kontraktor.</label>
+            </li>
+            <li class="check-item">
+              <input type="checkbox" id="cai-4" />
+              <label for="cai-4" class="check-text"><strong>4. Spesifikasi API Enterprise (Koeksistensi ERP):</strong> Bawa kebutuhan format data dari tim IT klien (seperti SMF) ke AI untuk menghasilkan dokumentasi OpenAPI/REST (JSON), Webhook, MQTT, atau SFTP/GeoJSON dengan keamanan TLS &amp; API Key/OAuth2.</label>
+            </li>
+            <li class="check-item">
+              <input type="checkbox" id="cai-5" />
+              <label for="cai-5" class="check-text"><strong>5. Fitur Device Heartbeat &amp; Tamper Alert:</strong> Pastikan BE &amp; FE AI menampilkan status hidup/mati perangkat, tegangan aki, dan notifikasi kabel sensor terputus secara real-time untuk mendukung layanan after-sales proaktif.</label>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 12 -->
+    <section class="slide" id="slide-12" data-index="11" data-section="KPI, Risiko &amp; Klarifikasi" data-title="KPI FDE, Mitigasi Risiko &amp; 7 Klarifikasi Internal">
+      <div class="slide-inner">
+        <header class="slide-header">
+          <div class="slide-meta">
+            <span class="slide-num-inline">#12</span>
+            <span class="slide-section">Evaluasi &amp; Tindak Lanjut</span>
+            <div class="slide-badges"><span class="badge fact">KPI &amp; SLA</span><span class="badge risk">MITIGASI RISIKO</span><span class="badge hyp">7 KLARIFIKASI</span></div>
+          </div>
+          <h1 class="slide-title">KPI FDE, Mitigasi Risiko &amp; 7 Klarifikasi Internal</h1>
+          <p class="slide-subtitle">Ukuran Keberhasilan Lapangan, Pengamanan Risiko Nyata, dan 7 Jawaban Internal yang Wajib Ditutup di Minggu 1</p>
+        </header>
+
+        <div class="two-col">
+          <div class="card">
+            <div class="card-label">A. KPI Teknis FDE &amp; Nilai Bisnis Pelanggan</div>
+            <table class="data-table compact">
+              <thead><tr><th>Dimensi</th><th>Target Acuan Wajib</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Keamanan Instalasi</strong></td><td><strong>0 insiden</strong> gangguan listrik/ECU (<em>Zero Tolerance</em>).</td></tr>
+                <tr><td><strong>Keandalan Data</strong></td><td>Uptime <strong>≥ 95%</strong>; kehilangan data <em>blankspot</em> <strong>0%</strong>.</td></tr>
+                <tr><td><strong>Akurasi Pengukuran</strong></td><td>Akurasi HM <strong>≥ 98%</strong> vs panel alat; selisih laporan <strong>&lt; 2%</strong>.</td></tr>
+                <tr><td><strong>Kecepatan Pasang</strong></td><td><strong>≤ 1 hari kerja / unit</strong> setelah SOP standar final.</td></tr>
+                <tr><td><strong>SLA Purnajual</strong></td><td>Respons kritis <strong>&lt; 4 jam</strong>; MTTR <strong>&lt; 3 hari kerja</strong>.</td></tr>
+                <tr><td><strong>Konversi &amp; Retensi</strong></td><td>Pilot → Paid <strong>≥ 50%</strong>; Retensi tahunan <strong>≥ 90%</strong>.</td></tr>
+                <tr><td><strong>Bukti ROI Klien</strong></td><td>Turun liter/jam, <em>unplanned downtime</em>, <em>idle time</em>, &amp; waktu rekap vs <strong>baseline</strong>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card">
+            <div class="card-label red">B. 4 Risiko Lapangan &amp; Mitigasi Wajib</div>
+            <table class="data-table compact">
+              <thead><tr><th>Risiko Nyata</th><th>Mitigasi Wajib FDE</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Sabotase Operator</strong></td><td>Selongsong baja + segel fisik + <em>tamper alert</em> + aturan sanksi manajemen klien.</td></tr>
+                <tr><td><strong>Klaim Rusak Garansi/ECU</strong></td><td>100% <em>read-only</em> via <em>Y-harness</em> tanpa potong kabel + Power Protector + Berita Acara Pra-Pasang.</td></tr>
+                <tr><td><strong>Scope Creep</strong></td><td>Pisahkan tegas fitur inti TOHO vs jasa kustom berbayar sebelum memberi tugas ke AI.</td></tr>
+                <tr><td><strong>Biaya Kunjungan Bengkak</strong></td><td>Desain <em>plug-and-play</em> + video panduan ganti modul oleh mekanik site + diagnostik <em>heartbeat</em>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card accent-left">
+          <div class="check-toolbar" style="margin-bottom:12px;">
+            <div><strong>C. 7 Pertanyaan Klarifikasi Internal Satunol (Wajib Ditutup Minggu 1):</strong> <span class="check-progress-pill" id="prog-q7">0 / 7 Terjawab</span></div>
+            <button type="button" class="btn" id="btn-reset-q7">↺ Reset</button>
+          </div>
+          <ul class="check-list" data-group="q7">
+            <li class="check-item"><input type="checkbox" id="cq-1" /><label for="cq-1" class="check-text"><strong>1. Status Uji ECU Saat Ini:</strong> Model &amp; tahun produksi Hitachi/Komatsu apa saja yang <em>sudah berhasil</em> dibaca hardware Satunol?</label></li>
+            <li class="check-item"><input type="checkbox" id="cq-2" /><label for="cq-2" class="check-text"><strong>2. Kesiapan Hardware Fuel &amp; Gateway:</strong> Apakah gateway terpadu ECU+Fuel sudah siap pakai, atau masih berupa komponen terpisah?</label></li>
+            <li class="check-item"><input type="checkbox" id="cq-3" /><label for="cq-3" class="check-text"><strong>3. Kapasitas Tim &amp; Fokus:</strong> Berapa personil aktif (Hardware, Firmware, Teknisi Lapangan) yang dialokasikan tanpa mengganggu proyek TOHO EGS?</label></li>
+            <li class="check-item"><input type="checkbox" id="cq-4" /><label for="cq-4" class="check-text"><strong>4. Biaya Produksi (BOM):</strong> Berapa kisaran BOM per unit saat ini untuk validasi margin vs kesediaan bayar (<em>WTP</em>) klien?</label></li>
+            <li class="check-item"><input type="checkbox" id="cq-5" /><label for="cq-5" class="check-text"><strong>5. Profil Singkat Kebun Lae:</strong> Berapa luas hektar, usia tanam, jumlah alat berat/truk TBS, &amp; kondisi sinyal awal sebelum keberangkatan?</label></li>
+            <li class="check-item"><input type="checkbox" id="cq-6" /><label for="cq-6" class="check-text"><strong>6. Kandidat Mitra Pilot A:</strong> Siapa 1–2 kontraktor atau perusahaan rental yang siap dikunci jadwal uji cobanya?</label></li>
+            <li class="check-item"><input type="checkbox" id="cq-7" /><label for="cq-7" class="check-text"><strong>7. Kebutuhan Integrasi Enterprise:</strong> Apakah sudah ada permintaan spesifikasi API atau modul <em>Vibration/Fuel</em> spesifik dari klien besar seperti SMF?</label></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="print-glossary-appendix" id="print-glossary-appendix" aria-hidden="true">
+      <div class="slide-header">
+        <div class="slide-meta"><span class="slide-section">Lampiran Terpadu</span></div>
+        <h1 class="slide-title">Glosarium Istilah Teknis &amp; Lapangan (A–Z)</h1>
+        <p class="slide-subtitle">Seluruh 74 istilah yang digunakan dalam Langkah Kerja FDE TOHO</p>
+      </div>
+      <div class="print-glossary-grid" id="print-glossary-grid"></div>
+    </section>
+
+    <div class="doc-end-note">
+      <strong>PT Satunol MikroSistem</strong> · TOHO FDE Operational Playbook · 12 Bagian + Lampiran Glosarium Terpadu (74 Istilah)
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const GLOSSARY_DATA = [
+        { slide: 1, slideTitle: "Misi FDE & Posisi Produk TOHO", term: "FDE (Forward Deployed Engineer)", def: "Insinyur yang diterjunkan langsung ke lokasi pelanggan untuk memvalidasi masalah nyata, memasang & mengkalibrasi hardware, menerjemahkan kebutuhan lapangan ke tim pengembang/AI, serta memastikan produk benar-benar menghasilkan ROI." },
+        { slide: 1, slideTitle: "Misi FDE & Posisi Produk TOHO", term: "BE & FE (Backend & Frontend)", def: "Backend (BE) adalah sistem server, database, dan API yang mengolah data di balik layar; Frontend (FE) adalah tampilan antarmuka dashboard/aplikasi yang dilihat pengguna. Saat ini keduanya dikerjakan oleh AI." },
+        { slide: 1, slideTitle: "Misi FDE & Posisi Produk TOHO", term: "Modular Field & Asset Intelligence", def: "Posisi produk TOHO yang berfokus pada kecerdasan data otomatis dari aset fisik lapangan (alat berat, BBM, truk, jalan) dengan arsitektur blok susun (modular) — bukan meniru aplikasi ERP kebun penuh." },
+        { slide: 1, slideTitle: "Misi FDE & Posisi Produk TOHO", term: "Ground Truth", def: "Fakta objektif langsung dari lapangan (hasil observasi fisik, pengukuran alat, dan bukti dokumen nyata) yang menjadi dasar kebenaran sebelum membuat keputusan produk atau melatih/mengarahkan AI." },
+        { slide: 1, slideTitle: "Misi FDE & Posisi Produk TOHO", term: "IP67", def: "Standar ketahanan casing perangkat industri yang berarti kedap debu sepenuhnya dan tetap aman walau terendam air sementara — wajib untuk medan tambang, hutan, dan kebun." },
+        { slide: 1, slideTitle: "Misi FDE & Posisi Produk TOHO", term: "Power Protector", def: "Modul pelindung lonjakan tegangan listrik buatan Satunol yang menjaga gateway dan komputer mesin alat berat agar tidak hangus akibat listrik aki/alternator yang tidak stabil." },
+        { slide: 1, slideTitle: "Misi FDE & Posisi Produk TOHO", term: "Offline-First", def: "Prinsip desain sistem di mana perangkat dan aplikasi tetap berjalan normal serta menyimpan data dengan aman tanpa sinyal internet, lalu menyinkronkannya otomatis begitu koneksi tersedia." },
+        { slide: 1, slideTitle: "Misi FDE & Posisi Produk TOHO", term: "Zero Tolerance", def: "Standar keselamatan keras tanpa kompromi: pemasangan perangkat TOHO tidak boleh menimbulkan satu pun insiden gangguan listrik atau kerusakan ECU pada alat berat milik klien." },
+
+        { slide: 2, slideTitle: "Pembagian Tugas: AI (BE & FE) vs FDE", term: "Data Ingestion", def: "Proses penerimaan, validasi, dan pemasukan aliran data dari ribuan perangkat IoT lapangan ke dalam server cloud pusat secara teratur dan aman." },
+        { slide: 2, slideTitle: "Pembagian Tugas: AI (BE & FE) vs FDE", term: "MQTT & HTTPS", def: "Dua protokol pengiriman data: MQTT sangat ringan dan hemat kuota untuk jaringan lapangan yang lemah, sedangkan HTTPS adalah jalur terenkripsi standar untuk API web." },
+        { slide: 2, slideTitle: "Pembagian Tugas: AI (BE & FE) vs FDE", term: "Store-and-Forward", def: "Mekanisme perangkat menyimpan data sementara di memori lokal saat sinyal hilang, lalu mengirimkannya berurutan ke server saat koneksi pulih agar data tidak bolong." },
+        { slide: 2, slideTitle: "Pembagian Tugas: AI (BE & FE) vs FDE", term: "Deduplikasi Data", def: "Proses penyaringan di sisi server agar paket data yang terkirim ulang akibat jaringan tidak stabil tidak tercatat ganda di database atau laporan BBM." },
+        { slide: 2, slideTitle: "Pembagian Tugas: AI (BE & FE) vs FDE", term: "Multi-Tenant & PostGIS", def: "Multi-Tenant berarti satu sistem cloud dipakai banyak perusahaan dengan isolasi data ketat; PostGIS adalah ekstensi database khusus untuk menyimpan dan mengolah peta koordinat/blok kebun." },
+        { slide: 2, slideTitle: "Pembagian Tugas: AI (BE & FE) vs FDE", term: "Time-Series Database", def: "Jenis database yang dioptimalkan untuk menyimpan dan menganalisis data berurutan berdasarkan waktu (seperti grafik liter BBM, RPM, dan suhu mesin per detik/menit)." },
+        { slide: 2, slideTitle: "Pembagian Tugas: AI (BE & FE) vs FDE", term: "Threshold & False Alarm", def: "Threshold adalah angka ambang batas pemicu peringatan (misal turun BBM > 15 liter); jika tidak dikalibrasi oleh FDE terhadap guncangan medan, sistem bisa mengirim peringatan palsu (False Alarm)." },
+        { slide: 2, slideTitle: "Pembagian Tugas: AI (BE & FE) vs FDE", term: "Coexistence (API-First)", def: "Strategi hidup berdampingan dengan sistem eksisting klien (ERP/KebunPRO): TOHO menyuplai data perangkat keras lewat API tanpa memaksa perusahaan mengganti software utama mereka." },
+
+        { slide: 3, slideTitle: "Batasan Ruang Lingkup: Go / Pilot / Hold / Exclude", term: "Over-Engineering", def: "Merancang solusi teknologi yang terlalu rumit dan mahal melampaui kebutuhan nyata pengguna di lapangan, sehingga boros waktu R&D dan sulit diadopsi." },
+        { slide: 3, slideTitle: "Batasan Ruang Lingkup: Go / Pilot / Hold / Exclude", term: "Anchor Product (Produk Jangkar)", def: "Produk utama yang paling mendesak bagi pasar dan paling cepat menghasilkan uang (paket ECU + Fuel TOHO) untuk menopang pertumbuhan produk lainnya." },
+        { slide: 3, slideTitle: "Batasan Ruang Lingkup: Go / Pilot / Hold / Exclude", term: "TOHO EGS (Excavator Guidance System)", def: "Produk siap jual (Commercial-Ready) milik Satunol berupa sistem panduan kerja presisi 2D/3D GNSS + IMU + tablet offline untuk ekskavator dan grader." },
+        { slide: 3, slideTitle: "Batasan Ruang Lingkup: Go / Pilot / Hold / Exclude", term: "RTK (Real-Time Kinematic)", def: "Teknologi koreksi sinyal satelit menggunakan stasiun acuan darat sehingga ketepatan posisi alat berat mencapai level sentimeter (10–20 mm)." },
+        { slide: 3, slideTitle: "Batasan Ruang Lingkup: Go / Pilot / Hold / Exclude", term: "IMU (Inertial Measurement Unit)", def: "Sensor gerak 6-axis di perangkat TOHO yang membaca sudut kemiringan, getaran pemadat jalan (compactor), dan guncangan permukaan jalan (road roughness)." },
+        { slide: 3, slideTitle: "Batasan Ruang Lingkup: Go / Pilot / Hold / Exclude", term: "RKH (Rencana Kerja Harian)", def: "Daftar penugasan harian mandor dan pekerja kebun (panen, rawat, pupuk) — area yang sudah sangat dikuasai oleh aplikasi seperti KebunPRO." },
+        { slide: 3, slideTitle: "Batasan Ruang Lingkup: Go / Pilot / Hold / Exclude", term: "FFT (Fast Fourier Transform)", def: "Metode matematika pengurai sinyal getaran frekuensi tinggi (kHz) untuk memprediksi keausan bantalan/bearing mesin; ditunda (Tier 3) karena butuh sensor khusus & data historis panjang." },
+        { slide: 3, slideTitle: "Batasan Ruang Lingkup: Go / Pilot / Hold / Exclude", term: "WTP (Willingness to Pay)", def: "Kesediaan nyata pelanggan untuk mengeluarkan uang membayar sebuah produk atau fitur, bukan sekadar memuji fiturnya secara lisan." },
+
+        { slide: 4, slideTitle: "Checklist Aksi 14 Hari Pertama FDE", term: "Payload", def: "Struktur format isi paket data (misal JSON/biner) yang dikirim gateway di lapangan ke server BE AI — wajib disepakati sejak awal agar tidak terjadi bongkar-pasang kode." },
+        { slide: 4, slideTitle: "Checklist Aksi 14 Hari Pertama FDE", term: "DM1 Fault Code", def: "Pesan standar pada protokol SAE J1939 yang menyiarkan kode kerusakan aktif dari komputer mesin (ECU) agar mekanik mendapat peringatan dini sebelum mesin jebol." },
+        { slide: 4, slideTitle: "Checklist Aksi 14 Hari Pertama FDE", term: "Offline Buffer", def: "Kapasitas memori internal pada TOHO Edge Gateway untuk menampung rekaman data selama alat bekerja di lokasi tanpa sinyal (target 7–30 hari)." },
+        { slide: 4, slideTitle: "Checklist Aksi 14 Hari Pertama FDE", term: "Berita Acara Pra-Pasang", def: "Dokumen pemeriksaan kondisi kelistrikan, panel error, dan fisik alat berat yang ditandatangani bersama klien sebelum instalasi TOHO untuk mencegah sengketa klaim garansi." },
+        { slide: 4, slideTitle: "Checklist Aksi 14 Hari Pertama FDE", term: "MoU (Memorandum of Understanding)", def: "Nota kesepahaman tertulis untuk Pilot Project yang mengunci batas waktu, jumlah unit, kriteria keberhasilan (Acceptance Criteria), dan komitmen tindak lanjut komersial." },
+
+        { slide: 5, slideTitle: "Peta Jalan FDE Stage-Gated (30 / 60 / 90 / 180 Hari)", term: "Stage-Gated Roadmap (Go / No-Go Gate)", def: "Peta jalan bertahap di mana tim baru boleh lanjut ke tahap berikutnya setelah bukti validasi di gerbang keputusan (Gate) sebelumnya terpenuhi." },
+        { slide: 5, slideTitle: "Peta Jalan FDE Stage-Gated (30 / 60 / 90 / 180 Hari)", term: "Bench-Test", def: "Pengujian penuh perangkat keras, kabel, sensor, dan pengiriman data di meja laboratorium/workshop sebelum alat dibawa keluar kota untuk dipasang di alat berat pelanggan." },
+        { slide: 5, slideTitle: "Peta Jalan FDE Stage-Gated (30 / 60 / 90 / 180 Hari)", term: "BOM (Bill of Materials)", def: "Daftar rincian seluruh komponen perangkat keras, kabel, casing, sensor, dan biaya rakit per unit sebagai dasar perhitungan harga jual dan margin bisnis." },
+        { slide: 5, slideTitle: "Peta Jalan FDE Stage-Gated (30 / 60 / 90 / 180 Hari)", term: "Studi Kasus ROI (Case Study)", def: "Dokumen bukti nyata hasil Pilot A yang menampilkan kondisi sebelum pasang, temuan kebocoran/anomali, dan angka penghematan aktual untuk mempercepat penjualan berikutnya." },
+        { slide: 5, slideTitle: "Peta Jalan FDE Stage-Gated (30 / 60 / 90 / 180 Hari)", term: "PoC (Proof of Concept)", def: "Uji pembuktian teknis terbatas (30–60 hari) di perusahaan besar untuk memvalidasi bahwa data perangkat TOHO mengalir mulus ke ERP/data lake internal mereka." },
+
+        { slide: 6, slideTitle: "Langkah Kerja Detail Fase 1 & Fase 2 (Hari 1–60)", term: "Matriks Kompatibilitas ECU", def: "Tabel acuan resmi per merek, model/seri, tahun produksi, dan tipe mesin (misal PC200-8 vs ZX200-5G) yang mencatat parameter apa saja yang sudah lolos uji baca stabil." },
+        { slide: 6, slideTitle: "Langkah Kerja Detail Fase 1 & Fase 2 (Hari 1–60)", term: "End-to-End (E2E) Testing", def: "Pengujian alur lengkap dari ujung fisik sensor di perangkat keras hingga data tampil di dashboard FE, terkirim ke notifikasi WA, dan terekspor rapi ke file Excel." },
+        { slide: 6, slideTitle: "Langkah Kerja Detail Fase 1 & Fase 2 (Hari 1–60)", term: "Kalibrasi Tangki BBM", def: "Proses pengisian bertahap solar terukur ke tangki untuk memetakan nilai sinyal sensor terhadap volume liter riil (terutama pada tangki berbentuk tidak simetris)." },
+        { slide: 6, slideTitle: "Langkah Kerja Detail Fase 1 & Fase 2 (Hari 1–60)", term: "SOP (Standard Operating Procedure)", def: "Panduan langkah baku pemasangan, kalibrasi, dan serah terima agar setiap teknisi bisa memasang perangkat rapi dalam ≤ 1 hari/unit dengan standar kualitas seragam." },
+
+        { slide: 7, slideTitle: "Langkah Kerja Detail Fase 3 & Fase 4 (Hari 61–180)", term: "Baseline (Data Acuan Awal)", def: "Rekaman kondisi operasional klien 1–3 bulan sebelum alat TOHO dipasang (rata-rata boros solar, jumlah breakdown, waktu rekap manual) sebagai pembanding bukti ROI." },
+        { slide: 7, slideTitle: "Langkah Kerja Detail Fase 3 & Fase 4 (Hari 61–180)", term: "Acceptance Criteria", def: "Daftar syarat terukur yang disepakati bersama klien sejak awal pilot (uptime ≥ 95%, akurasi HM ≥ 98%, 0 error listrik) untuk memutuskan keberhasilan pilot secara objektif." },
+        { slide: 7, slideTitle: "Langkah Kerja Detail Fase 3 & Fase 4 (Hari 61–180)", term: "Field QA (Quality Assurance)", def: "Pengujian kualitas sistem secara langsung di lingkungan kerja nyata (panas, debu, getaran berat, dan sinyal putus-nyambung) untuk menemukan bug yang tak terlihat di kantor." },
+        { slide: 7, slideTitle: "Langkah Kerja Detail Fase 3 & Fase 4 (Hari 61–180)", term: "Geofencing", def: "Batas wilayah virtual di peta digital yang otomatis memberi peringatan jika alat berat sewaan atau truk TBS keluar dari area kerja/rute yang diizinkan." },
+        { slide: 7, slideTitle: "Langkah Kerja Detail Fase 3 & Fase 4 (Hari 61–180)", term: "Data Lake & ERP", def: "Repositori penyimpanan data besar (Data Lake) dan sistem manajemen terpadu (ERP) milik korporasi besar seperti SMF tempat data TOHO diintegrasikan." },
+        { slide: 7, slideTitle: "Langkah Kerja Detail Fase 3 & Fase 4 (Hari 61–180)", term: "TLS & OAuth2 / API Key", def: "Standar keamanan pengiriman data terenkripsi (TLS/HTTPS) dan kunci otentikasi akses (OAuth2/API Key) yang wajib dipenuhi saat integrasi ke tim IT korporasi." },
+
+        { slide: 8, slideTitle: "Survei Kebun Lae: 12 Area Observasi Fisik", term: "Triangulasi Data", def: "Metode verifikasi lapangan dengan mencocokkan 3 sumber sekaligus: keterangan wawancara, pengamatan fisik langsung di lokasi, dan bukti dokumen tertulis (nota/tiket timbang)." },
+        { slide: 8, slideTitle: "Survei Kebun Lae: 12 Area Observasi Fisik", term: "Blankspot", def: "Zona di pelosok kebun, hutan, atau tambang yang sama sekali tidak memiliki cakupan sinyal seluler (4G/3G) sehingga membutuhkan penyimpanan lokal offline." },
+        { slide: 8, slideTitle: "Survei Kebun Lae: 12 Area Observasi Fisik", term: "GeoJSON", def: "Format file teks ringan standar internasional untuk menyimpan bentuk batas blok kebun, jalur jalan angkut, dan titik koordinat kerja agar mudah diimpor ke peta." },
+        { slide: 8, slideTitle: "Survei Kebun Lae: 12 Area Observasi Fisik", term: "Sensus Pokok", def: "Penghitungan jumlah pohon sawit produktif, mati, dan sisipan per blok sebagai dasar penghitungan kebutuhan pupuk dan target panen." },
+        { slide: 8, slideTitle: "Survei Kebun Lae: 12 Area Observasi Fisik", term: "Road Roughness", def: "Tingkat kerusakan/ketidakrataan permukaan jalan angkut (hauling road) yang dideteksi otomatis lewat guncangan sensor IMU 6-axis dan dipetakan berdasarkan koordinat GPS." },
+        { slide: 8, slideTitle: "Survei Kebun Lae: 12 Area Observasi Fisik", term: "TPH (Tempat Pengumpulan Hasil)", def: "Titik pengumpulan di pinggir jalan blok tempat pemanen menumpuk tandan buah segar sebelum diangkut oleh truk menuju pabrik." },
+        { slide: 8, slideTitle: "Survei Kebun Lae: 12 Area Observasi Fisik", term: "Restan", def: "Buah sawit yang sudah dipanen tetapi tertinggal/menginap lebih dari 24 jam tidak terangkut ke pabrik sehingga mutu minyak turun dan merugikan kebun." },
+        { slide: 8, slideTitle: "Survei Kebun Lae: 12 Area Observasi Fisik", term: "TBS & PKS", def: "TBS (Tandan Buah Segar) adalah hasil panen sawit mentah; PKS (Pabrik Kelapa Sawit) adalah pabrik pengolahan tempat penimbangan resmi yang struknya dicocokkan dengan surat jalan kebun." },
+
+        { slide: 9, slideTitle: "Survei Kebun Lae: Panduan Wawancara 6 Peran Kunci", term: "Non-Leading Question", def: "Pertanyaan wawancara yang netral dan terbuka untuk menggali fakta masalah nyata tanpa mengarahkan narasumber menyetujui asumsi kita." },
+        { slide: 9, slideTitle: "Survei Kebun Lae: Panduan Wawancara 6 Peran Kunci", term: "Peak Crop", def: "Musim puncak panen buah sawit saat volume produksi melonjak tajam sehingga kelemahan kapasitas angkut, kondisi jalan, dan pencatatan paling terlihat nyata." },
+
+        { slide: 10, slideTitle: "Standar Teknis: ECU, BBM 3 Lapis & Anti-Sabotase", term: "ECU (Electronic Control Unit)", def: "Komputer pengendali utama pada mesin alat berat modern yang menyimpan data jam kerja (HM), putaran mesin, suhu, konsumsi bahan bakar, dan kode gangguan." },
+        { slide: 10, slideTitle: "Standar Teknis: ECU, BBM 3 Lapis & Anti-Sabotase", term: "CAN Bus / SAE J1939", def: "Jaringan komunikasi digital dan standar protokol internasional (250/500 kbps) yang dipakai komputer mesin alat berat dan truk modern untuk bertukar data operasional." },
+        { slide: 10, slideTitle: "Standar Teknis: ECU, BBM 3 Lapis & Anti-Sabotase", term: "Read-Only / Listen-Only Mode", def: "Mode koneksi pasif di mana perangkat TOHO hanya membaca aliran data CAN tanpa pernah mengirim perintah ke mesin, sehingga 100% aman bagi ECU asli." },
+        { slide: 10, slideTitle: "Standar Teknis: ECU, BBM 3 Lapis & Anti-Sabotase", term: "Proprietary CAN & CAN Sniffing", def: "Proprietary CAN adalah format pesan khusus rahasia milik merek (misal tekanan hidrolik Hitachi/Komatsu); CAN Sniffing adalah teknik perekaman sinyal saat uji alat untuk memetakan artinya." },
+        { slide: 10, slideTitle: "Standar Teknis: ECU, BBM 3 Lapis & Anti-Sabotase", term: "Fallback Mekanikal", def: "Skema sensor cadangan (sinyal kontak/alternator untuk HM, sensor suhu/tekanan tambahan, & sensor tangki) bagi alat berat tua yang tidak memiliki komputer ECU." },
+        { slide: 10, slideTitle: "Standar Teknis: ECU, BBM 3 Lapis & Anti-Sabotase", term: "Differential Flow Meter", def: "Sensor pengukur selisih aliran BBM antara saluran masuk dan saluran balik mesin untuk menghitung pemakaian solar aktual secara akurat pada mesin tanpa ECU." },
+        { slide: 10, slideTitle: "Standar Teknis: ECU, BBM 3 Lapis & Anti-Sabotase", term: "Draining & Rekonsiliasi BBM", def: "Draining adalah penurunan isi tangki mendadak yang mengindikasikan penyedotan/pencurian solar; Rekonsiliasi BBM mencocokkan data dispenser, tangki, dan konsumsi mesin." },
+        { slide: 10, slideTitle: "Standar Teknis: ECU, BBM 3 Lapis & Anti-Sabotase", term: "Y-Harness", def: "Kabel cabang adaptor khusus yang dicolokkan ke konektor asli alat berat tanpa mengupas atau memotong kabel pabrik, menjaga kerapian dan garansi unit." },
+        { slide: 10, slideTitle: "Standar Teknis: ECU, BBM 3 Lapis & Anti-Sabotase", term: "RFID (Radio Frequency Identification)", def: "Kartu/tag identifikasi nirkabel yang ditempel pada unit atau operator saat pengisian solar di dispenser/fuel truck agar tercatat otomatis siapa penerima BBM-nya." },
+
+        { slide: 11, slideTitle: "Checklist Handoff & QA: FDE → AI (BE & FE)", term: "Raw Log & Edge Case", def: "Raw Log adalah data mentah asli dari perangkat; Edge Case adalah kondisi ekstrem lapangan (misal sinyal putus 7 hari lalu mengirim ribuan paket sekaligus) yang harus diantisipasi kode AI." },
+        { slide: 11, slideTitle: "Checklist Handoff & QA: FDE → AI (BE & FE)", term: "Smoothing / Filter Guncangan BBM", def: "Algoritma perata sinyal di perangkat/backend untuk menyaring fluktuasi permukaan solar akibat alat berat berguncang atau bekerja di tanjakan curam." },
+        { slide: 11, slideTitle: "Checklist Handoff & QA: FDE → AI (BE & FE)", term: "OpenAPI / REST / Webhook / SFTP", def: "Empat mekanisme integrasi sistem standar: OpenAPI/REST untuk permintaan data terstruktur, Webhook untuk kirim peringatan seketika, dan SFTP untuk transfer file berkala (batch)." },
+        { slide: 11, slideTitle: "Checklist Handoff & QA: FDE → AI (BE & FE)", term: "Device Heartbeat", def: "Sinyal berkala dari perangkat ke server yang melaporkan status hidup, tegangan aki, dan kekuatan sinyal agar tim support tahu lebih dulu jika alat bermasalah." },
+        { slide: 11, slideTitle: "Checklist Handoff & QA: FDE → AI (BE & FE)", term: "Tamper Alert", def: "Notifikasi bahaya otomatis ketika sistem mendeteksi kabel sensor BBM diputus, daya dicabut paksa, atau casing perangkat dibuka secara tidak sah." },
+
+        { slide: 12, slideTitle: "KPI FDE, Mitigasi Risiko & 7 Klarifikasi Internal", term: "Uptime", def: "Persentase waktu perangkat keras dan sistem berhasil beroperasi normal mencatat serta mengirimkan data tanpa mati atau macet (target TOHO ≥ 95%)." },
+        { slide: 12, slideTitle: "KPI FDE, Mitigasi Risiko & 7 Klarifikasi Internal", term: "HM (Hour Meter)", def: "Penghitung total jam operasi mesin alat berat yang menjadi dasar utama penagihan sewa, gaji lembur operator, dan penjadwalan servis rutin (250/500 HM)." },
+        { slide: 12, slideTitle: "KPI FDE, Mitigasi Risiko & 7 Klarifikasi Internal", term: "SLA & MTTR", def: "SLA (Service Level Agreement) adalah komitmen waktu respons layanan (< 4 jam); MTTR (Mean Time to Repair) adalah rata-rata waktu penyelesaian perbaikan perangkat (< 3 hari kerja)." },
+        { slide: 12, slideTitle: "KPI FDE, Mitigasi Risiko & 7 Klarifikasi Internal", term: "Unplanned Downtime & Idle Time", def: "Unplanned Downtime adalah jam henti akibat rusak mendadak; Idle Time adalah waktu mesin menyala namun tidak bekerja produktif — keduanya menggerus margin proyek." },
+        { slide: 12, slideTitle: "KPI FDE, Mitigasi Risiko & 7 Klarifikasi Internal", term: "Scope Creep", def: "Melebarnya permintaan kustomisasi fitur unik di luar kesepakatan awal tanpa tambahan biaya/waktu yang berisiko memecah fokus produk standar TOHO." },
+        { slide: 12, slideTitle: "KPI FDE, Mitigasi Risiko & 7 Klarifikasi Internal", term: "Plug-and-Play", def: "Desain perangkat bersoket praktis agar mekanik di lokasi klien dapat mencabut dan mengganti modul rusak sendiri lewat panduan video tanpa menunggu teknisi terbang dari pusat." }
+      ];
+
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const total = slides.length;
+      let current = 0;
+      let viewMode = 'all';
+      let glossaryFilterMode = 'all';
+      let glossarySortMode = 'slide';
+
+      const counterEl = document.getElementById('counter');
+      const progressEl = document.getElementById('progress');
+      const btnPrev = document.getElementById('btn-prev');
+      const btnNext = document.getElementById('btn-next');
+      const btnTheme = document.getElementById('btn-theme');
+      const btnPrint = document.getElementById('btn-print');
+      const btnDocPrint = document.getElementById('btn-doc-print');
+      const btnDocBack = document.getElementById('btn-doc-back');
+      const modeBtns = Array.from(document.querySelectorAll('.mode-btn'));
+      const dynamicPageStyle = document.getElementById('dynamic-page-style');
+
+      const tocOverlay = document.getElementById('toc-overlay');
+      const tocList = document.getElementById('toc-list');
+      const docTocList = document.getElementById('doc-toc-list');
+
+      const glossaryOverlay = document.getElementById('glossary-overlay');
+      const btnGlossary = document.getElementById('btn-glossary');
+      const btnGlossaryClose = document.getElementById('btn-glossary-close');
+      const glossarySearch = document.getElementById('glossary-search');
+      const glossaryClear = document.getElementById('glossary-clear');
+      const glossaryResults = document.getElementById('glossary-results');
+      const glossaryStatus = document.getElementById('glossary-status');
+      const filterAllBtn = document.getElementById('filter-all');
+      const filterCurrentBtn = document.getElementById('filter-current');
+      const filterCurrentLabel = document.getElementById('filter-current-label');
+      const btnGlossarySort = document.getElementById('btn-glossary-sort');
+      const printGlossaryGrid = document.getElementById('print-glossary-grid');
+
+      const helpWrap = document.getElementById('help-wrap');
+      const btnHelp = document.getElementById('btn-help');
+      const btnHelpClose = document.getElementById('btn-help-close');
+      const helpPopover = document.getElementById('help-popover');
+
+      function pad(n) { return String(n).padStart(2, '0'); }
+      function escapeHtml(str) {
+        return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+      function escapeRegExp(str) {
+        return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      }
+      function highlightMatch(text, query) {
+        const safe = escapeHtml(text);
+        if (!query) return safe;
+        const rx = new RegExp('(' + escapeRegExp(escapeHtml(query)) + ')', 'gi');
+        return safe.replace(rx, '<mark class="hl">$1</mark>');
+      }
+
+      // Sync total counts & populate Print-Only Glossary Appendix (A–Z)
+      const gTotal = GLOSSARY_DATA.length;
+      document.getElementById('glossary-count-chip').textContent = gTotal;
+      document.getElementById('glossary-total-head').textContent = gTotal;
+      document.getElementById('glossary-total-all').textContent = gTotal;
+      if (printGlossaryGrid) {
+        const sortedPrint = GLOSSARY_DATA.slice().sort((a, b) => a.term.localeCompare(b.term, 'id'));
+        printGlossaryGrid.innerHTML = sortedPrint.map((item) => (
+          `<div class="print-gloss-item"><div class="print-gloss-term">${escapeHtml(item.term)} <span class="print-gloss-slide">(Bagian ${pad(item.slide)})</span></div><div class="print-gloss-def">${escapeHtml(item.def)}</div></div>`
+        )).join('');
+      }
+
+      // Build TOC & Doc TOC dynamically from slides
+      slides.forEach((s, idx) => {
+        const num = pad(idx + 1);
+        const title = s.dataset.title || s.querySelector('.slide-title').textContent;
+        const section = s.dataset.section || '';
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'toc-item';
+        btn.dataset.jump = idx;
+        btn.innerHTML = `<span class="toc-num">${num}</span><span class="toc-text"><strong>${title}</strong><small>${section}</small></span>`;
+        btn.addEventListener('click', () => {
+          tocOverlay.classList.remove('open');
+          showSlide(idx, 'smooth');
+        });
+        tocList.appendChild(btn);
+
+        const docRow = document.createElement('a');
+        docRow.href = `#slide-${idx + 1}`;
+        docRow.className = 'doc-toc-row';
+        docRow.innerHTML = `<span class="doc-toc-row-left"><span class="doc-toc-num">${num}</span><span>${title}</span></span><span class="doc-toc-tag">${section}</span>`;
+        docTocList.appendChild(docRow);
+      });
+
+      const tocItems = Array.from(tocList.querySelectorAll('.toc-item'));
+
+      function updateNavIndicators() {
+        counterEl.textContent = `${pad(current + 1)} / ${pad(total)}`;
+        if (filterCurrentLabel) filterCurrentLabel.textContent = pad(current + 1);
+        btnPrev.disabled = current === 0;
+        btnNext.disabled = current === total - 1;
+        tocItems.forEach((el, i) => el.classList.toggle('current', i === current));
+        if (viewMode === 'slide') {
+          progressEl.style.width = `${((current + 1) / total) * 100}%`;
+        }
+        if (glossaryOverlay.classList.contains('open') && glossaryFilterMode === 'current') {
+          renderGlossary();
+        }
+      }
+
+      function updateScrollProgressInViewAll() {
+        if (viewMode !== 'all') return;
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 100;
+        progressEl.style.width = `${pct}%`;
+
+        const mid = scrollTop + 160;
+        let activeIdx = 0;
+        slides.forEach((s, i) => {
+          if (s.offsetTop <= mid) activeIdx = i;
+        });
+        if (activeIdx !== current) {
+          current = activeIdx;
+          counterEl.textContent = `${pad(current + 1)} / ${pad(total)}`;
+          if (filterCurrentLabel) filterCurrentLabel.textContent = pad(current + 1);
+          tocItems.forEach((el, i) => el.classList.toggle('current', i === current));
+        }
+      }
+
+      function setViewMode(mode, skipScroll) {
+        viewMode = mode;
+        document.body.classList.toggle('view-all', mode === 'all');
+        document.body.classList.toggle('doc-mode', mode === 'doc');
+        modeBtns.forEach((b) => {
+          const isActive = b.dataset.mode === mode;
+          b.classList.toggle('active', isActive);
+          b.setAttribute('aria-pressed', String(isActive));
+        });
+        if (dynamicPageStyle) {
+          dynamicPageStyle.textContent = mode === 'doc'
+            ? '@media print { @page { size: A4 portrait; margin: 12mm; } }'
+            : '@media print { @page { size: A4 landscape; margin: 8mm; } }';
+        }
+        updateNavIndicators();
+        if (mode === 'all') updateScrollProgressInViewAll();
+        if (!skipScroll && mode === 'slide') window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+
+      function showSlide(idx, scrollBehavior) {
+        current = Math.max(0, Math.min(total - 1, idx));
+        slides.forEach((s, i) => s.classList.toggle('active', i === current));
+        updateNavIndicators();
+
+        if (viewMode === 'all' || viewMode === 'doc') {
+          if (scrollBehavior !== false) {
+            const topbar = document.querySelector('.topbar');
+            const offset = (topbar ? topbar.offsetHeight : 60) + 14;
+            const y = slides[current].getBoundingClientRect().top + window.scrollY - offset;
+            window.scrollTo({ top: Math.max(0, y), behavior: scrollBehavior === 'instant' ? 'auto' : 'smooth' });
+          }
+          if (viewMode === 'all') updateScrollProgressInViewAll();
+        } else if (scrollBehavior !== false) {
+          window.scrollTo({ top: 0, behavior: scrollBehavior === 'instant' ? 'auto' : 'smooth' });
+        }
+      }
+
+      // Navigation bindings
+      btnPrev.addEventListener('click', () => showSlide(current - 1));
+      btnNext.addEventListener('click', () => showSlide(current + 1));
+      modeBtns.forEach((b) => b.addEventListener('click', () => setViewMode(b.dataset.mode)));
+      if (btnDocBack) btnDocBack.addEventListener('click', () => setViewMode('slide'));
+
+      function openToc() { closeHelp(); closeGlossary(); tocOverlay.classList.add('open'); }
+      document.getElementById('btn-toc').addEventListener('click', openToc);
+      counterEl.addEventListener('click', openToc);
+      document.getElementById('btn-toc-close').addEventListener('click', () => tocOverlay.classList.remove('open'));
+      tocOverlay.addEventListener('click', (e) => { if (e.target === tocOverlay) tocOverlay.classList.remove('open'); });
+
+      // Searchable Glossary Drawer
+      function renderGlossary() {
+        const rawQuery = glossarySearch.value.trim();
+        const q = rawQuery.toLowerCase();
+        glossaryClear.hidden = rawQuery.length === 0;
+
+        let list = GLOSSARY_DATA.slice();
+        if (glossaryFilterMode === 'current') {
+          list = list.filter((item) => item.slide === current + 1);
+        }
+        if (q) {
+          list = list.filter((item) => {
+            const slideStr = 'bagian ' + pad(item.slide) + ' slide ' + pad(item.slide) + ' ' + item.slide;
+            return (
+              item.term.toLowerCase().includes(q) ||
+              item.def.toLowerCase().includes(q) ||
+              item.slideTitle.toLowerCase().includes(q) ||
+              slideStr.includes(q)
+            );
+          });
+        }
+        if (glossarySortMode === 'alpha') {
+          list.sort((a, b) => a.term.localeCompare(b.term, 'id'));
+        } else {
+          list.sort((a, b) => a.slide - b.slide);
+        }
+
+        const scopeLabel = glossaryFilterMode === 'current'
+          ? 'pada Bagian ' + pad(current + 1)
+          : 'dari seluruh ' + GLOSSARY_DATA.length + ' istilah';
+        glossaryStatus.textContent = 'Menampilkan ' + list.length + ' istilah ' + scopeLabel;
+
+        if (list.length === 0) {
+          glossaryResults.innerHTML =
+            '<div class="gloss-empty">Tidak ada istilah yang cocok dengan "<strong>' +
+            escapeHtml(rawQuery) +
+            '</strong>". Coba kata kunci lain atau pilih <em>Semua Istilah</em>.</div>';
+          return;
+        }
+
+        glossaryResults.innerHTML = list.map((item) => {
+          const sNum = pad(item.slide);
+          return (
+            '<article class="gloss-card">' +
+              '<div class="gloss-card-head">' +
+                '<div class="gloss-card-term">' + highlightMatch(item.term, rawQuery) + '</div>' +
+                '<button type="button" class="gloss-jump-btn" data-jump-slide="' + (item.slide - 1) + '" title="Lompat ke Bagian ' + sNum + '">Bagian ' + sNum + ' ↗</button>' +
+              '</div>' +
+              '<div class="gloss-card-def">' + highlightMatch(item.def, rawQuery) + '</div>' +
+              '<div class="gloss-card-ctx">Konteks: ' + highlightMatch(item.slideTitle, rawQuery) + '</div>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      function openGlossary() {
+        closeHelp();
+        tocOverlay.classList.remove('open');
+        glossaryOverlay.classList.add('open');
+        glossaryOverlay.setAttribute('aria-hidden', 'false');
+        renderGlossary();
+        setTimeout(() => glossarySearch.focus(), 60);
+      }
+      function closeGlossary() {
+        glossaryOverlay.classList.remove('open');
+        glossaryOverlay.setAttribute('aria-hidden', 'true');
+      }
+
+      btnGlossary.addEventListener('click', () => {
+        if (glossaryOverlay.classList.contains('open')) closeGlossary();
+        else openGlossary();
+      });
+      btnGlossaryClose.addEventListener('click', closeGlossary);
+      glossaryOverlay.addEventListener('click', (e) => { if (e.target === glossaryOverlay) closeGlossary(); });
+      glossarySearch.addEventListener('input', renderGlossary);
+      glossaryClear.addEventListener('click', () => {
+        glossarySearch.value = '';
+        renderGlossary();
+        glossarySearch.focus();
+      });
+      filterAllBtn.addEventListener('click', () => {
+        glossaryFilterMode = 'all';
+        filterAllBtn.classList.add('active');
+        filterCurrentBtn.classList.remove('active');
+        renderGlossary();
+      });
+      filterCurrentBtn.addEventListener('click', () => {
+        glossaryFilterMode = 'current';
+        filterCurrentBtn.classList.add('active');
+        filterAllBtn.classList.remove('active');
+        renderGlossary();
+      });
+      btnGlossarySort.addEventListener('click', () => {
+        glossarySortMode = glossarySortMode === 'slide' ? 'alpha' : 'slide';
+        btnGlossarySort.textContent = glossarySortMode === 'alpha' ? '⇅ Urut: A–Z' : '⇅ Urut: Bagian';
+        renderGlossary();
+      });
+      glossaryResults.addEventListener('click', (e) => {
+        const jumpBtn = e.target.closest('.gloss-jump-btn');
+        if (!jumpBtn) return;
+        const idx = parseInt(jumpBtn.dataset.jumpSlide, 10);
+        closeGlossary();
+        showSlide(idx, 'smooth');
+      });
+
+      // Help Popover
+      function closeHelp() {
+        helpPopover.hidden = true;
+        btnHelp.classList.remove('open');
+        btnHelp.setAttribute('aria-expanded', 'false');
+      }
+      function toggleHelp() {
+        const opening = helpPopover.hidden;
+        if (opening) { tocOverlay.classList.remove('open'); closeGlossary(); }
+        helpPopover.hidden = !opening;
+        btnHelp.classList.toggle('open', opening);
+        btnHelp.setAttribute('aria-expanded', String(opening));
+      }
+      btnHelp.addEventListener('click', (e) => { e.stopPropagation(); toggleHelp(); });
+      btnHelpClose.addEventListener('click', closeHelp);
+      document.addEventListener('click', (e) => { if (!helpPopover.hidden && !helpWrap.contains(e.target)) closeHelp(); });
+
+      // Theme toggle
+      btnTheme.addEventListener('click', () => {
+        const htmlEl = document.documentElement;
+        const isDark = htmlEl.getAttribute('data-theme') === 'dark';
+        htmlEl.setAttribute('data-theme', isDark ? 'light' : 'dark');
+        btnTheme.textContent = isDark ? '🌙 Gelap' : '☀ Terang';
+      });
+
+      // Print / PDF
+      function triggerPrint() {
+        const htmlEl = document.documentElement;
+        const prevTheme = htmlEl.getAttribute('data-theme');
+        htmlEl.setAttribute('data-theme', 'light');
+        setTimeout(() => {
+          window.print();
+          htmlEl.setAttribute('data-theme', prevTheme);
+        }, 120);
+      }
+      btnPrint.addEventListener('click', triggerPrint);
+      if (btnDocPrint) btnDocPrint.addEventListener('click', triggerPrint);
+
+      // Filter Chips (12 Area Kebun Lae)
+      document.querySelectorAll('.chip-btn[data-target]').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const targetId = chip.dataset.target;
+          const filter = chip.dataset.filter;
+          const bar = chip.closest('.filter-bar');
+          bar.querySelectorAll('.chip-btn').forEach((c) => c.classList.toggle('active', c === chip));
+          const rows = document.querySelectorAll(`#${targetId} tbody tr`);
+          rows.forEach((r) => {
+            const show = filter === 'all' || r.dataset.cat === filter;
+            r.classList.toggle('row-hidden', !show);
+          });
+        });
+      });
+
+      // Persistent Interactive Checklists (localStorage)
+      const STORAGE_KEY = 'toho_fde_checklist_v1';
+      function loadChecklistState() {
+        try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); }
+        catch (_) { return {}; }
+      }
+      function saveChecklistState(state) {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+        catch (_) {}
+      }
+
+      const checkState = loadChecklistState();
+      const groupConfigs = [
+        { group: '14d', pill: 'prog-14d', suffix: 'Selesai', resetBtn: 'btn-reset-14d' },
+        { group: 'ai',  pill: 'prog-ai',  suffix: 'Selesai', resetBtn: 'btn-reset-ai' },
+        { group: 'q7',  pill: 'prog-q7',  suffix: 'Terjawab', resetBtn: 'btn-reset-q7' }
+      ];
+
+      function updateGroupProgress(cfg) {
+        const boxes = Array.from(document.querySelectorAll(`.check-list[data-group="${cfg.group}"] input[type="checkbox"]`));
+        const done = boxes.filter((b) => b.checked).length;
+        const pill = document.getElementById(cfg.pill);
+        if (pill) pill.textContent = `${done} / ${boxes.length} ${cfg.suffix}`;
+      }
+
+      document.querySelectorAll('.check-item input[type="checkbox"]').forEach((box) => {
+        const item = box.closest('.check-item');
+        if (checkState[box.id]) {
+          box.checked = true;
+          item.classList.add('is-checked');
+        }
+        box.addEventListener('change', () => {
+          checkState[box.id] = box.checked;
+          item.classList.toggle('is-checked', box.checked);
+          saveChecklistState(checkState);
+          groupConfigs.forEach(updateGroupProgress);
+        });
+      });
+
+      groupConfigs.forEach((cfg) => {
+        updateGroupProgress(cfg);
+        const rBtn = document.getElementById(cfg.resetBtn);
+        if (rBtn) {
+          rBtn.addEventListener('click', () => {
+            document.querySelectorAll(`.check-list[data-group="${cfg.group}"] input[type="checkbox"]`).forEach((box) => {
+              box.checked = false;
+              box.closest('.check-item').classList.remove('is-checked');
+              delete checkState[box.id];
+            });
+            saveChecklistState(checkState);
+            updateGroupProgress(cfg);
+          });
+        }
+      });
+
+      // Keyboard navigation
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') { tocOverlay.classList.remove('open'); closeGlossary(); closeHelp(); return; }
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+        if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); if (current < total - 1) showSlide(current + 1, 'smooth'); }
+        else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); if (current > 0) showSlide(current - 1, 'smooth'); }
+        else if (e.key === 'Home') { e.preventDefault(); showSlide(0, 'smooth'); }
+        else if (e.key === 'End') { e.preventDefault(); showSlide(total - 1, 'smooth'); }
+        else if (e.key === 'g' || e.key === 'G') { e.preventDefault(); glossaryOverlay.classList.contains('open') ? closeGlossary() : openGlossary(); }
+        else if (e.key === 'm' || e.key === 'M') { tocOverlay.classList.contains('open') ? tocOverlay.classList.remove('open') : openToc(); }
+        else if (e.key === 's' || e.key === 'S') { setViewMode('slide'); }
+        else if (e.key === 'v' || e.key === 'V') { setViewMode(viewMode === 'all' ? 'slide' : 'all'); }
+        else if (e.key === 'd' || e.key === 'D') { setViewMode(viewMode === 'doc' ? 'slide' : 'doc'); }
+        else if (e.key === '?') { e.preventDefault(); toggleHelp(); }
+      });
+
+      window.addEventListener('scroll', updateScrollProgressInViewAll, { passive: true });
+      window.addEventListener('resize', updateScrollProgressInViewAll, { passive: true });
+
+      showSlide(0, false);
+      setViewMode('all', true);
+    })();
+  </script>
+</body>
+</html>

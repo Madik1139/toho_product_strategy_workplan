@@ -62,7 +62,8 @@
       font-family: 'Inter', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.58;
+      font-size: 16px;
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -77,14 +78,14 @@
     }
     .brand {
       display: flex; align-items: center; gap: 10px;
-      font-weight: 800; letter-spacing: 0.4px; font-size: 15px;
+      font-weight: 800; letter-spacing: 0.4px; font-size: 16px;
     }
     .brand-mark {
-      width: 30px; height: 30px; border-radius: 8px;
+      width: 32px; height: 32px; border-radius: 8px;
       background: var(--gold); color: #111;
-      display: grid; place-items: center; font-weight: 900; font-size: 14px;
+      display: grid; place-items: center; font-weight: 900; font-size: 15px;
     }
-    .brand small { font-weight: 500; color: var(--text-muted); font-size: 12px; display: block; line-height: 1.1; }
+    .brand small { font-weight: 500; color: var(--text-muted); font-size: 13px; display: block; line-height: 1.15; }
 
     .nav-controls {
       display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
@@ -129,22 +130,22 @@
       display: flex; align-items: center; justify-content: space-between;
       padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 10px;
     }
-    .toc-head h3 { margin: 0; font-size: 16px; }
-    .toc-list { overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding-right: 4px; }
+    .toc-head h3 { margin: 0; font-size: 17.5px; }
+    .toc-list { overflow-y: auto; display: flex; flex-direction: column; gap: 7px; padding-right: 4px; }
     .toc-item {
       text-align: left; background: var(--bg-card); color: var(--text);
       border: 1px solid var(--border); border-radius: 10px;
-      padding: 10px 12px; cursor: pointer; display: flex; gap: 10px; align-items: flex-start;
+      padding: 11px 13px; cursor: pointer; display: flex; gap: 10px; align-items: flex-start;
     }
     .toc-item:hover, .toc-item.current { border-color: var(--gold); background: var(--gold-soft); }
     .toc-num {
-      font-weight: 800; color: var(--gold); font-size: 12px;
+      font-weight: 800; color: var(--gold); font-size: 13px;
       background: var(--bg-subtle); border: 1px solid var(--border);
-      border-radius: 6px; padding: 2px 6px; margin-top: 2px;
+      border-radius: 6px; padding: 2px 7px; margin-top: 2px;
       font-variant-numeric: tabular-nums;
     }
-    .toc-text strong { display: block; font-size: 13px; line-height: 1.3; }
-    .toc-text small { color: var(--text-muted); font-size: 11px; }
+    .toc-text strong { display: block; font-size: 14.5px; line-height: 1.35; }
+    .toc-text small { color: var(--text-muted); font-size: 12.5px; }
 
     /* Deck Container */
     .deck {
@@ -175,19 +176,19 @@
     }
     .slide-num-pill {
       background: var(--gold); color: #111; font-weight: 800;
-      font-size: 11px; padding: 3px 9px; border-radius: 999px; letter-spacing: 0.6px;
+      font-size: 12.5px; padding: 3px 10px; border-radius: 999px; letter-spacing: 0.6px;
     }
     .slide-section {
-      font-size: 12px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.7px;
+      font-size: 13.5px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.7px;
     }
     .slide-badges { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; }
-    .slide-title { margin: 0 0 6px; font-size: clamp(21px, 2.5vw, 29px); line-height: 1.22; font-weight: 800; }
-    .slide-subtitle { margin: 0; color: var(--text-muted); font-size: 14.5px; }
+    .slide-title { margin: 0 0 8px; font-size: clamp(24px, 2.8vw, 34px); line-height: 1.24; font-weight: 800; }
+    .slide-subtitle { margin: 0; color: var(--text-muted); font-size: 16.5px; line-height: 1.5; }
 
     /* Badges */
     .badge {
-      display: inline-block; font-size: 10.5px; font-weight: 800;
-      padding: 2px 8px; border-radius: 999px; letter-spacing: 0.4px;
+      display: inline-block; font-size: 12px; font-weight: 800;
+      padding: 3px 9px; border-radius: 999px; letter-spacing: 0.4px;
       text-transform: uppercase; vertical-align: middle;
     }
     .badge.fact { background: var(--green-soft); color: var(--green); border: 1px solid rgba(34,197,94,0.35); }
@@ -214,43 +215,43 @@
     .card.accent-top-blue { border-top: 4px solid var(--blue); }
     .card.accent-left { border-left: 4px solid var(--gold); }
     .card-label {
-      font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px;
-      color: var(--gold); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      font-size: 15px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px;
+      color: var(--gold); margin-bottom: 13px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
     }
-    .lead-text { font-size: 15px; margin-top: 0; }
-    .small-note { font-size: 13px; color: var(--text-muted); margin-top: 0; margin-bottom: 10px; }
+    .lead-text { font-size: 17px; margin-top: 0; line-height: 1.62; }
+    .small-note { font-size: 15px; color: var(--text-muted); margin-top: 0; margin-bottom: 12px; }
     .muted { color: var(--text-muted); }
-    .small { font-size: 12px; }
+    .small { font-size: 14px; }
 
-    .pillar-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
-    .pillar-item { display: flex; gap: 12px; align-items: flex-start; padding: 9px 11px; background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 10px; font-size: 13.5px; }
-    .pillar-num { font-weight: 900; color: var(--gold); font-size: 14px; min-width: 24px; }
+    .pillar-list { display: flex; flex-direction: column; gap: 11px; margin-top: 13px; }
+    .pillar-item { display: flex; gap: 12px; align-items: flex-start; padding: 11px 13px; background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 10px; font-size: 15.5px; }
+    .pillar-num { font-weight: 900; color: var(--gold); font-size: 16px; min-width: 26px; }
 
-    .legend-stack { display: flex; flex-direction: column; gap: 10px; }
-    .legend-row { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; padding: 8px 10px; background: var(--bg-subtle); border-radius: 9px; border: 1px solid var(--border); }
-    .legend-row .badge { min-width: 96px; text-align: center; margin-top: 2px; }
+    .legend-stack { display: flex; flex-direction: column; gap: 11px; }
+    .legend-row { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; padding: 10px 12px; background: var(--bg-subtle); border-radius: 9px; border: 1px solid var(--border); }
+    .legend-row .badge { min-width: 108px; text-align: center; margin-top: 2px; }
 
-    .mini-cards { display: flex; flex-direction: column; gap: 10px; }
+    .mini-cards { display: flex; flex-direction: column; gap: 11px; }
     .mini-card {
       background: var(--bg-subtle); border: 1px solid var(--border);
-      border-radius: 10px; padding: 11px 13px; font-size: 13px;
+      border-radius: 10px; padding: 13px 15px; font-size: 15px;
     }
-    .mini-card p { margin: 5px 0 0; color: var(--text-muted); }
-    .mc-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-weight: 700; color: var(--text); }
+    .mini-card p { margin: 6px 0 0; color: var(--text-muted); }
+    .mc-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-weight: 700; color: var(--text); font-size: 15.5px; }
 
-    .rule-box { padding: 10px 12px; background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 10px; }
+    .rule-box { padding: 12px 14px; background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 11px; }
     .rule-box:last-child { margin-bottom: 0; }
-    .rule-box h4 { margin: 0 0 4px; font-size: 14px; color: var(--gold); }
-    .rule-box p { margin: 0; font-size: 13px; color: var(--text-muted); }
+    .rule-box h4 { margin: 0 0 5px; font-size: 16px; color: var(--gold); }
+    .rule-box p { margin: 0; font-size: 15px; color: var(--text-muted); }
 
     /* Lists */
-    .clean-list { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 7px; font-size: 13.5px; }
-    .clean-ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 13.2px; }
-    .role-card .clean-list { font-size: 12.8px; gap: 6px; }
+    .clean-list { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 15.5px; }
+    .clean-ol { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 9px; font-size: 15.5px; }
+    .role-card .clean-list { font-size: 14.8px; gap: 7px; }
 
     /* Callouts */
     .callout {
-      padding: 12px 15px; border-radius: 10px; font-size: 13.2px; line-height: 1.5;
+      padding: 14px 17px; border-radius: 10px; font-size: 15px; line-height: 1.56;
     }
     .callout.gold { background: var(--gold-soft); border: 1px solid var(--gold-border); }
     .callout.warn { background: var(--amber-soft); border: 1px solid rgba(245,158,11,0.38); }
@@ -259,26 +260,27 @@
     /* Tables */
     .table-scroll { overflow-x: auto; }
     .data-table {
-      width: 100%; border-collapse: collapse; font-size: 13px;
+      width: 100%; border-collapse: collapse; font-size: 15px;
     }
-    .data-table.compact { font-size: 12.5px; }
-    .data-table.tiny { font-size: 11.8px; min-width: 1060px; }
+    .data-table.compact { font-size: 14.5px; }
+    .data-table.tiny { font-size: 13.5px; min-width: 1060px; }
     .data-table th {
-      text-align: left; padding: 9px 10px;
+      text-align: left; padding: 10px 12px;
       background: var(--bg-subtle); color: var(--gold);
       border-bottom: 2px solid var(--border-strong);
-      font-weight: 700; font-size: 12px;
+      font-weight: 700; font-size: 14px;
     }
     .data-table td {
-      padding: 9px 10px; border-bottom: 1px solid var(--border);
+      padding: 10px 12px; border-bottom: 1px solid var(--border);
       vertical-align: top;
+      line-height: 1.5;
     }
     .data-table tr:last-child td { border-bottom: none; }
 
     /* Status & Priority pills */
     .status, .prio, .fit, .decision, .score {
-      display: inline-block; padding: 2px 8px; border-radius: 6px;
-      font-size: 11px; font-weight: 800; letter-spacing: 0.3px;
+      display: inline-block; padding: 3px 9px; border-radius: 6px;
+      font-size: 12.5px; font-weight: 800; letter-spacing: 0.3px;
     }
     .status.ready, .decision.go, .fit.strong, .score.high { background: var(--green-soft); color: var(--green); border: 1px solid rgba(34,197,94,0.35); }
     .status.tested, .decision.pilot, .fit.med, .score.med { background: var(--gold-soft); color: var(--gold); border: 1px solid var(--gold-border); }
@@ -297,14 +299,14 @@
       box-shadow: var(--shadow);
     }
     .stage-head { display: flex; justify-content: space-between; align-items: center; }
-    .stage-num { font-weight: 900; font-size: 12px; color: #111; background: var(--gold); padding: 2px 8px; border-radius: 6px; }
-    .stage-tag { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
-    .stage-card h4 { margin: 0; font-size: 15px; }
-    .stage-card .clean-list { font-size: 12.6px; flex: 1; }
+    .stage-num { font-weight: 900; font-size: 13.5px; color: #111; background: var(--gold); padding: 3px 9px; border-radius: 6px; }
+    .stage-tag { font-size: 12.5px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
+    .stage-card h4 { margin: 0; font-size: 17px; }
+    .stage-card .clean-list { font-size: 14.5px; flex: 1; }
     .gate-box {
-      margin-top: auto; padding: 9px 11px; border-radius: 8px;
+      margin-top: auto; padding: 10px 12px; border-radius: 8px;
       background: var(--gold-soft); border: 1px solid var(--gold-border);
-      font-size: 12px; line-height: 1.45;
+      font-size: 14px; line-height: 1.5;
     }
 
     /* Detail & Glossary Panels (REQUIRED ON EVERY SLIDE) */
@@ -324,10 +326,10 @@
     }
     .panel-heading {
       display: flex; align-items: center; gap: 8px;
-      font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px;
+      font-size: 14.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px;
       margin-bottom: 10px; color: var(--text);
     }
-    .detail-body p { margin: 0 0 10px; font-size: 14px; color: var(--text); }
+    .detail-body p { margin: 0 0 11px; font-size: 16px; line-height: 1.65; color: var(--text); }
     .detail-body p:last-child { margin-bottom: 0; }
 
     .glossary-grid {
@@ -335,14 +337,14 @@
     }
     .gloss-item {
       background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: 10px; padding: 10px 12px;
+      border-radius: 10px; padding: 11px 13px;
     }
-    .gloss-term { font-weight: 800; font-size: 13px; color: var(--gold); margin-bottom: 4px; }
-    .gloss-def { font-size: 12.6px; color: var(--text-muted); line-height: 1.48; }
+    .gloss-term { font-weight: 800; font-size: 15px; color: var(--gold); margin-bottom: 4px; }
+    .gloss-def { font-size: 14.5px; color: var(--text-muted); line-height: 1.52; }
 
     code {
       background: var(--bg-subtle); border: 1px solid var(--border);
-      padding: 1px 5px; border-radius: 5px; font-size: 12px;
+      padding: 1px 6px; border-radius: 5px; font-size: 14px;
     }
 
     @media (max-width: 1024px) {
@@ -398,7 +400,7 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-size: 13px;
+      font-size: 14.5px;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.5px;
@@ -408,12 +410,12 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 11.5px;
+      font-size: 13px;
       font-weight: 700;
       color: var(--text-muted);
       background: var(--bg-card);
       border: 1px solid var(--border);
-      padding: 3px 10px;
+      padding: 4px 11px;
       border-radius: 999px;
       white-space: nowrap;
       flex-shrink: 0;
@@ -476,15 +478,60 @@
     }
 
     .nav-controls { gap: 6px; }
-    .btn { padding: 6px 10px; font-size: 12.5px; }
+    .btn { padding: 6px 11px; font-size: 13.5px; }
+    .nav-sep {
+      width: 1px;
+      height: 22px;
+      background: var(--border-strong);
+      margin: 0 2px;
+      flex-shrink: 0;
+    }
+    .mode-switch {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .mode-btn {
+      background: transparent;
+      color: var(--text-muted);
+      border: none;
+      border-radius: 7px;
+      padding: 5px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+    .mode-btn:hover {
+      color: var(--text);
+      background: var(--bg-card);
+    }
+    .mode-btn.active {
+      background: var(--gold);
+      color: #111;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+    }
+    @media (max-width: 720px) {
+      .nav-sep { display: none; }
+      .mode-btn .btn-lbl-hide { display: none; }
+    }
 
     .count-chip {
       background: var(--gold-soft);
       color: var(--gold);
       border: 1px solid var(--gold-border);
-      font-size: 10.5px;
+      font-size: 11.5px;
       font-weight: 800;
-      padding: 0 6px;
+      padding: 0 7px;
       border-radius: 999px;
       line-height: 1.5;
     }
@@ -494,8 +541,8 @@
       color: var(--gold);
       border: 1px solid var(--gold-border);
       border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 12.5px;
+      padding: 6px 11px;
+      font-size: 13.5px;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
       cursor: pointer;
@@ -673,7 +720,7 @@
     }
     .gloss-card-term {
       font-weight: 800;
-      font-size: 14px;
+      font-size: 16px;
       color: var(--gold);
       line-height: 1.3;
     }
@@ -682,8 +729,8 @@
       color: var(--blue);
       border: 1px solid var(--border);
       border-radius: 6px;
-      padding: 2px 8px;
-      font-size: 11px;
+      padding: 3px 9px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
@@ -696,13 +743,13 @@
       background: var(--gold-soft);
     }
     .gloss-card-def {
-      font-size: 13px;
+      font-size: 15px;
       color: var(--text);
-      line-height: 1.52;
+      line-height: 1.56;
     }
     .gloss-card-ctx {
       margin-top: 6px;
-      font-size: 11.2px;
+      font-size: 12.5px;
       color: var(--text-muted);
     }
     .gloss-empty {
@@ -837,7 +884,388 @@
         width: 260px;
       }
     }
+
+    /* ================= DOCUMENT MODE (A4 PORTRAIT REPORT) ================= */
+    .doc-banner, .doc-cover-page, .doc-toc-page, .doc-end-note { display: none; }
+
+    body.doc-mode {
+      --bg: #e7ebf0;
+      --bg-elev: #ffffff;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --border: #d4dce6;
+      --border-strong: #bac6d6;
+      --text: #141923;
+      --text-muted: #4b586e;
+      --gold: #c98600;
+      --gold-soft: rgba(201, 134, 0, 0.11);
+      --gold-border: rgba(201, 134, 0, 0.42);
+      --green: #15803d;
+      --green-soft: rgba(21, 128, 61, 0.1);
+      --amber: #b45309;
+      --amber-soft: rgba(180, 83, 9, 0.11);
+      --blue: #0369a1;
+      --blue-soft: rgba(3, 105, 161, 0.1);
+      --purple: #7e22ce;
+      --purple-soft: rgba(126, 34, 206, 0.1);
+      --red: #b91c1c;
+      --red-soft: rgba(185, 28, 28, 0.1);
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    body.doc-mode .topbar {
+      background: #141820;
+      color: #eef1f6;
+      border-bottom: 1px solid #2a303d;
+    }
+    body.doc-mode .topbar .brand small { color: #a6b0c3; }
+    body.doc-mode .topbar .btn {
+      background: #1f2430;
+      color: #eef1f6;
+      border-color: #343c4d;
+    }
+    body.doc-mode .topbar .btn:hover {
+      border-color: #fdb913;
+      color: #fdb913;
+    }
+    body.doc-mode .topbar .btn.active-toggle {
+      border-color: rgba(253, 185, 19, 0.48);
+      background: rgba(253, 185, 19, 0.16);
+      color: #fdb913;
+    }
+    body.doc-mode .topbar .mode-switch {
+      background: #1a1f29;
+      border-color: #343c4d;
+    }
+    body.doc-mode .topbar .mode-btn {
+      color: #a6b0c3;
+    }
+    body.doc-mode .topbar .mode-btn:hover {
+      color: #eef1f6;
+      background: #252c3b;
+    }
+    body.doc-mode .topbar .mode-btn.active {
+      background: #fdb913;
+      color: #111;
+    }
+    body.doc-mode .topbar .nav-sep {
+      background: #343c4d;
+    }
+    body.doc-mode .nav-step-only,
+    body.doc-mode #btn-theme,
+    body.doc-mode #counter,
+    body.doc-mode .topbar .progress-track {
+      display: none !important;
+    }
+
+    body.doc-mode .deck {
+      max-width: 860px;
+      margin: 22px auto 48px;
+      padding: 0 12px;
+    }
+
+    body.doc-mode .doc-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: #141820;
+      color: #eef1f6;
+      border-radius: 10px;
+      padding: 12px 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16);
+      font-size: 14px;
+    }
+    body.doc-mode .doc-banner strong { color: #fdb913; }
+    body.doc-mode .doc-banner-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    body.doc-mode .doc-banner .btn {
+      background: #232936;
+      color: #eef1f6;
+      border-color: #3a4254;
+    }
+    body.doc-mode .doc-banner .btn.primary {
+      background: #fdb913;
+      color: #111;
+      border-color: #fdb913;
+    }
+
+    /* Dedicated A4 Document Cover Page */
+    body.doc-mode .doc-cover-page {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+      min-height: 1040px;
+      overflow: hidden;
+      page-break-after: always;
+      break-after: page;
+    }
+    .doc-cover-hero {
+      background: linear-gradient(135deg, #0f1115 0%, #1b2230 62%, #2a3142 100%);
+      color: #ffffff;
+      padding: 56px 48px 46px;
+      border-bottom: 5px solid #fdb913;
+    }
+    .doc-cover-kicker {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #fdb913;
+      background: rgba(253, 185, 19, 0.12);
+      border: 1px solid rgba(253, 185, 19, 0.42);
+      border-radius: 999px;
+      padding: 6px 15px;
+      margin-bottom: 22px;
+    }
+    .doc-cover-title {
+      margin: 0 0 16px;
+      font-size: 36px;
+      line-height: 1.16;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+    .doc-cover-sub {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.56;
+      color: rgba(255, 255, 255, 0.86);
+      max-width: 660px;
+    }
+    .doc-cover-body {
+      padding: 34px 48px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .doc-meta-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+    }
+    .doc-meta-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .doc-meta-table td:first-child {
+      width: 32%;
+      font-weight: 700;
+      color: #141923;
+      background: #f8fafc;
+    }
+    .doc-exec-box {
+      background: #fffbeb;
+      border: 1px solid #f5d67b;
+      border-left: 4px solid #d99400;
+      border-radius: 8px;
+      padding: 18px 22px;
+    }
+    .doc-exec-box h3 {
+      margin: 0 0 10px;
+      font-size: 15.5px;
+      color: #141923;
+    }
+    .doc-exec-box ul {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 14.5px;
+      color: #334155;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      line-height: 1.52;
+    }
+    .doc-cover-foot {
+      padding: 16px 48px;
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--text-muted);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Dedicated A4 Document TOC Page */
+    body.doc-mode .doc-toc-page {
+      display: block;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      padding: 38px 46px;
+      margin-bottom: 22px;
+      page-break-after: always;
+      break-after: page;
+    }
+    .doc-toc-head {
+      border-bottom: 2px solid #141923;
+      padding-bottom: 10px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+    .doc-toc-head h2 { margin: 0; font-size: 22px; color: #141923; }
+    .doc-toc-head span { font-size: 13px; color: var(--text-muted); }
+    .doc-toc-grid { display: flex; flex-direction: column; gap: 5px; }
+    .doc-toc-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 6px 6px;
+      font-size: 14.5px;
+      color: #141923;
+      border-bottom: 1px dotted #d4dce6;
+      text-decoration: none;
+    }
+    .doc-toc-row:hover {
+      background: #fffbeb;
+      border-bottom-style: solid;
+    }
+    .doc-toc-row-left { display: flex; gap: 10px; align-items: baseline; }
+    .doc-toc-num {
+      font-variant-numeric: tabular-nums;
+      font-weight: 800;
+      color: #c98600;
+      min-width: 28px;
+      font-size: 13.5px;
+    }
+    .doc-toc-tag {
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    /* Transform slides into clean flowing A4 document sections */
+    body.doc-mode .slide {
+      display: block !important;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      margin: 0 0 20px 0;
+      padding: 24px 30px;
+      page-break-after: auto;
+      break-after: auto;
+    }
+    body.doc-mode .slide-num-inline { display: inline-block; }
+    body.doc-mode .slide-header {
+      background: transparent;
+      border: none;
+      border-left: 4px solid #d99400;
+      border-bottom: 1.5px solid #141923;
+      border-radius: 0;
+      padding: 4px 0 12px 14px;
+      box-shadow: none;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    body.doc-mode .slide-title { font-size: 22px; line-height: 1.28; }
+    body.doc-mode .slide-subtitle { font-size: 15px; }
+    body.doc-mode .card {
+      box-shadow: none;
+      padding: 16px 18px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    body.doc-mode .slide-detail-panel {
+      background: #f8fafc;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    /* Portrait-friendly grids in doc-mode */
+    body.doc-mode .hero-grid,
+    body.doc-mode .two-col,
+    body.doc-mode .three-col,
+    body.doc-mode .seg-grid,
+    body.doc-mode .six-grid {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    body.doc-mode .roadmap-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    body.doc-mode .table-scroll { overflow-x: visible; }
+    body.doc-mode .data-table { font-size: 13.5px; width: 100%; }
+    body.doc-mode .data-table.compact { font-size: 13px; }
+    body.doc-mode .data-table.tiny {
+      font-size: 12px;
+      min-width: 0;
+      table-layout: auto;
+    }
+    body.doc-mode .data-table th,
+    body.doc-mode .data-table td {
+      padding: 7px 8px;
+      overflow-wrap: break-word;
+    }
+    body.doc-mode thead { display: table-header-group; }
+    body.doc-mode tr,
+    body.doc-mode .stage-card,
+    body.doc-mode .callout,
+    body.doc-mode .mini-card,
+    body.doc-mode .pillar-item {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    body.doc-mode .doc-end-note {
+      display: block;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+      padding: 18px 0 6px;
+      border-top: 1px solid var(--border-strong);
+      margin-top: 12px;
+    }
+
+    @media print {
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      .doc-banner { display: none !important; }
+      body.doc-mode { background: #ffffff !important; }
+      body.doc-mode .deck { max-width: none !important; margin: 0 !important; padding: 0 !important; }
+      body.doc-mode .doc-cover-page {
+        box-shadow: none !important; border: none !important; border-radius: 0 !important;
+        margin: 0 !important; min-height: 266mm !important;
+      }
+      body.doc-mode .doc-toc-page {
+        box-shadow: none !important; border: none !important; border-radius: 0 !important;
+        padding: 4mm 2mm !important; margin: 0 !important;
+      }
+      body.doc-mode .slide {
+        box-shadow: none !important; border: none !important;
+        border-bottom: 1px solid #d4dce6 !important;
+        border-radius: 0 !important;
+        margin: 0 0 8mm 0 !important;
+        padding: 2mm 0 4mm 0 !important;
+        page-break-after: auto !important;
+      }
+      body.doc-mode .slide:last-of-type { border-bottom: none !important; }
+      body.doc-mode .slide-title { font-size: 16pt !important; }
+      body.doc-mode .slide-subtitle { font-size: 10.5pt !important; }
+      body.doc-mode .data-table { font-size: 9.5pt !important; }
+      body.doc-mode .data-table.tiny { font-size: 8.2pt !important; }
+      body.doc-mode .clean-list, body.doc-mode .clean-ol, body.doc-mode .detail-body p, body.doc-mode .callout {
+        font-size: 10pt !important;
+      }
+    }
   </style>
+  <style id="dynamic-page-style">@media print { @page { size: A4 landscape; margin: 8mm; } }</style>
 </head>
 <body class="view-all">
 
@@ -853,7 +1281,13 @@
       <button type="button" class="btn" id="btn-toc" title="Buka Daftar Isi (M)">☰ Daftar Isi</button>
       <button type="button" class="btn" id="btn-glossary" title="Buka Glosarium Terpadu &amp; Pencarian (G)">💡 Glosarium <span class="count-chip">102</span></button>
       <button type="button" class="btn inactive-toggle" id="btn-toggle-detail" aria-pressed="false" title="Tampilkan / Sembunyikan Penjelasan Detail (E)">📖 Penjelasan: Sembunyi</button>
-      <button type="button" class="btn" id="btn-view" title="Ganti Mode Slide / Semua Halaman (V)">🖥 Mode Slide</button>
+      <span class="nav-sep" aria-hidden="true"></span>
+      <div class="mode-switch" role="group" aria-label="Mode Tampilan">
+        <button type="button" class="mode-btn" id="mode-slide" data-mode="slide" aria-pressed="false" title="Mode Presentasi 1 Slide (S)">▣ <span class="btn-lbl-hide">Slide</span></button>
+        <button type="button" class="mode-btn active" id="mode-all" data-mode="all" aria-pressed="true" title="Mode Scroll Semua Halaman (V)">⊞ <span class="btn-lbl-hide">Semua</span></button>
+        <button type="button" class="mode-btn" id="mode-doc" data-mode="doc" aria-pressed="false" title="Mode Dokumen A4 Portrait (D)">▤ <span class="btn-lbl-hide">Dokumen</span></button>
+      </div>
+      <span class="nav-sep" aria-hidden="true"></span>
       <button type="button" class="btn" id="btn-theme" title="Ganti Tema Gelap / Terang">☀ Terang</button>
       <button type="button" class="btn" id="btn-print" title="Cetak atau Simpan PDF">🖨 PDF</button>
       <div class="help-wrap" id="help-wrap">
@@ -867,7 +1301,7 @@
             <div class="help-row"><span>Pindah slide / bab</span><span class="help-keys"><kbd>←</kbd> <kbd>→</kbd></span></div>
             <div class="help-row"><span>Buka / cari Glosarium</span><span class="help-keys"><kbd>G</kbd></span></div>
             <div class="help-row"><span>Tampil / sembunyi Penjelasan</span><span class="help-keys"><kbd>E</kbd></span></div>
-            <div class="help-row"><span>Mode Slide / Semua Halaman</span><span class="help-keys"><kbd>V</kbd></span></div>
+            <div class="help-row"><span>Mode Slide / Semua / Dokumen</span><span class="help-keys"><kbd>S</kbd> <kbd>V</kbd> <kbd>D</kbd></span></div>
             <div class="help-row"><span>Buka Daftar Isi</span><span class="help-keys"><kbd>M</kbd></span></div>
             <div class="help-row"><span>Slide pertama / terakhir</span><span class="help-keys"><kbd>Home</kbd> <kbd>End</kbd></span></div>
             <div class="help-row"><span>Buka / tutup panduan ini</span><span class="help-keys"><kbd>?</kbd></span></div>
@@ -924,6 +1358,56 @@
   </div>
 
   <main class="deck" id="deck">
+
+    <!-- DOCUMENT MODE ONLY: Preview Toolbar -->
+    <div class="doc-banner" role="region" aria-label="Kontrol Mode Dokumen">
+      <div><strong>Mode Dokumen Aktif (A4 Portrait)</strong> — Tata letak dioptimalkan agar rapi saat dibaca maupun dicetak/disimpan sebagai PDF.</div>
+      <div class="doc-banner-actions">
+        <button type="button" class="btn primary" id="btn-doc-print">🖨 Cetak / Simpan PDF (A4)</button>
+        <button type="button" class="btn" id="btn-doc-back">← Kembali ke Slide</button>
+      </div>
+    </div>
+
+    <!-- DOCUMENT MODE ONLY: Executive Report Cover Page -->
+    <article class="doc-cover-page" aria-label="Sampul Laporan">
+      <div class="doc-cover-hero">
+        <div class="doc-cover-kicker">PT Satunol MikroSistem · Strategi Produk &amp; Rencana Kerja Implementasi</div>
+        <h1 class="doc-cover-title">TOHO<br>Product Strategy &amp;<br>Implementation Work Plan</h1>
+        <p class="doc-cover-sub">Transformasi hasil R&amp;D PT Satunol MikroSistem menjadi produk IoT industri siap jual berbasis masalah nyata pelanggan — mencakup pemetaan segmen, prioritas portofolio, panduan riset lapangan Kebun Lae, proposal pilot, hingga rencana kerja lintas divisi.</p>
+      </div>
+      <div class="doc-cover-body">
+        <table class="doc-meta-table">
+          <tbody>
+            <tr><td>Perusahaan</td><td>PT Satunol MikroSistem</td></tr>
+            <tr><td>Merek Produk</td><td><strong>TOHO</strong> (Proprietary Industrial IoT Brand)</td></tr>
+            <tr><td>Cakupan Dokumen</td><td>11 Deliverables Strategis (21 Bagian + Glosarium 102 Istilah)</td></tr>
+            <tr><td>Fokus Portofolio</td><td>TOHO EGS (Eksisting), Engine/ECU (Hitachi &amp; Komatsu), Fuel Monitoring, Vibration Monitoring, &amp; Plantation Monitoring</td></tr>
+            <tr><td>Disiplin Analisis</td><td>Memisahkan secara transparan label <strong>Fakta</strong>, <strong>Hipotesis</strong>, <strong>Estimasi</strong>, dan <strong>Rekomendasi</strong></td></tr>
+          </tbody>
+        </table>
+        <div class="doc-exec-box">
+          <h3>Ringkasan Pilar Utama Dokumen</h3>
+          <ul>
+            <li><strong>Masalah Nyata Pelanggan:</strong> Membedakan keluhan yang benar-benar merugikan operasional vs asumsi internal sebelum mengalokasikan biaya R&amp;D.</li>
+            <li><strong>Prioritas Portofolio Berbasis Aset:</strong> Memanfaatkan fondasi perangkat keras IP67, <em>Power Protector</em>, <em>Offline-First</em>, dan <em>Connected Operations Cloud</em> untuk mempercepat komersialisasi.</li>
+            <li><strong>Validasi Lapangan &amp; Stage-Gated Roadmap:</strong> Mengunci keputusan pengembangan melalui survei 12 area di <strong>Kebun Lae</strong>, 2 jalur Pilot Project terukur, serta KPI internal dan ROI pelanggan.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="doc-cover-foot">
+        <span>Dokumen Internal Manajemen · Format Cetak A4 Portrait</span>
+        <span>Catatan: Penomoran bagian (#01–#21) diselaraskan dengan urutan slide presentasi untuk memudahkan rujukan rapat.</span>
+      </div>
+    </article>
+
+    <!-- DOCUMENT MODE ONLY: Table of Contents Page -->
+    <nav class="doc-toc-page" aria-label="Daftar Isi Dokumen">
+      <div class="doc-toc-head">
+        <h2>Daftar Isi Dokumen</h2>
+        <span>21 Bagian + Lampiran Glosarium · Ref. Slide 01–21</span>
+      </div>
+      <div class="doc-toc-grid" id="doc-toc-list"></div>
+    </nav>
     
     <section class="slide active" id="slide-1" data-index="0">
       <div class="slide-inner">
@@ -2523,6 +3007,10 @@
         <div class="print-gloss-item"><div class="print-gloss-term">Acceptance Criteria <span class="print-gloss-slide">(Slide 16)</span></div><div class="print-gloss-def">Daftar syarat terukur yang disepakati bersama pelanggan sebelum uji coba dimulai untuk menyatakan secara objektif apakah uji coba tersebut berhasil atau gagal.</div></div><div class="print-gloss-item"><div class="print-gloss-term">After-Sales Service <span class="print-gloss-slide">(Slide 04)</span></div><div class="print-gloss-def">Layanan dukungan setelah transaksi penjualan selesai — meliputi garansi, pemeliharaan rutin, perbaikan kerusakan di lokasi, hingga pembaruan perangkat lunak.</div></div><div class="print-gloss-item"><div class="print-gloss-term">AMC (Annual Maintenance Contract) <span class="print-gloss-slide">(Slide 18)</span></div><div class="print-gloss-def">Kontrak pemeliharaan tahunan yang menjamin perangkat lunak selalu diperbarui, sistem dipantau, dan teknisi siap membantu jika terjadi gangguan.</div></div><div class="print-gloss-item"><div class="print-gloss-term">Anchor Product (Produk Jangkar) <span class="print-gloss-slide">(Slide 10)</span></div><div class="print-gloss-def">Produk utama yang paling dibutuhkan pasar dan paling cepat menghasilkan pendapatan, sehingga menjadi tulang punggung bisnis sambil membiayai pengembangan produk berikutnya.</div></div><div class="print-gloss-item"><div class="print-gloss-term">API (Application Programming Interface) <span class="print-gloss-slide">(Slide 09)</span></div><div class="print-gloss-def">Jembatan penghubung antar-program yang memungkinkan perangkat TOHO mengirim data secara otomatis ke sistem milik pelanggan tanpa perlu salin-tempel manual.</div></div><div class="print-gloss-item"><div class="print-gloss-term">Audit Trail <span class="print-gloss-slide">(Slide 15)</span></div><div class="print-gloss-def">Jejak catatan berurutan dari siapa mengambil barang, kapan, berapa jumlahnya, dan diterima oleh siapa — penting untuk melacak di titik mana kebocoran terjadi.</div></div><div class="print-gloss-item"><div class="print-gloss-term">B2B2B (Business-to-Business-to-Business) <span class="print-gloss-slide">(Slide 08)</span></div><div class="print-gloss-def">Model penjualan di mana TOHO menjual ke perusahaan perantara (distributor/rental), lalu produk tersebut ikut terpasang pada alat yang dipakai oleh perusahaan pengguna akhir.</div></div><div class="print-gloss-item"><div class="print-gloss-term">Baseline (Data Acuan Awal) <span class="print-gloss-slide">(Slide 20)</span></div><div class="print-gloss-def">Catatan kondisi operasional pelanggan sebelum menggunakan produk TOHO (misal rata-rata boros BBM sebelumnya), dipakai sebagai pembanding untuk membuktikan perbaikan.</div></div><div class="print-gloss-item"><div class="print-gloss-term">BAST (Berita Acara Serah Terima) <span class="print-gloss-slide">(Slide 18)</span></div><div class="print-gloss-def">Dokumen resmi yang ditandatangani kedua belah pihak saat perangkat selesai dipasang dan diuji berfungsi normal di lokasi pelanggan.</div></div><div class="print-gloss-item"><div class="print-gloss-term">Blankspot <span class="print-gloss-slide">(Slide 04)</span></div><div class="print-gloss-def">Area di pelosok perkebunan, hutan, atau tambang yang sama sekali tidak terjangkau sinyal jaringan seluler (4G/3G) dari operator telekomunikasi.</div></div><div class="print-gloss-item"><div class="print-gloss-term">BOM (Bill of Materials) <span class="print-gloss-slide">(Slide 18)</span></div><div class="print-gloss-def">Daftar rincian lengkap seluruh komponen, kabel, casing, sensor, dan biaya rakit untuk membuat satu unit perangkat TOHO — wajib diketahui sebelum menentukan harga jual.</div></div><div class="print-gloss-item"><div class="print-gloss-term">Breakdown <span class="print-gloss-slide">(Slide 05)</span></div><div class="print-gloss-def">Kondisi ketika alat berat rusak mendadak dan berhenti total di tengah pekerjaan, sehingga operasional terhenti dan menimbulkan biaya perbaikan darurat.</div></div><div class="print-gloss-item"><div class="print-gloss-term">Brondolan <span class="print-gloss-slide">(Slide 14)</span></div><div class="print-gloss-def">Butiran buah sawit matang yang rontok terlepas dari tandannya. Kandungan minyaknya sangat tinggi sehingga wajib dikutip dan sering jadi sasaran pencurian.</div></div><div class="print-gloss-item"><div class="print-gloss-term">Bundle (Paket Gabungan) <span class="print-gloss-slide">(Slide 11)</span></div><div class="print-gloss-def">Menjual dua atau lebih modul yang saling menguatkan dalam satu paket solusi agar nilainya jauh lebih tinggi daripada dijual terpisah.</div></div><div class="print-gloss-item"><div class="print-gloss-term">CAN / SAE J1939 <span class="print-gloss-slide">(Slide 06)</span></div><div class="print-gloss-def">Bahasa komunikasi digital standar internasional yang dipakai komputer mesin alat berat modern untuk saling bertukar informasi seperti putaran mesin, suhu, dan kode kerusakan.</div></div><div class="print-gloss-item"><div class="print-gloss-term">CAN Sniffing <span class="print-gloss-slide">(Slide 12)</span></div><div class="print-gloss-def">Proses merekam aliran sinyal data dari komputer mesin saat alat diuji coba agar insinyur bisa mengenali arti setiap angka (misal angka mana yang menunjukkan suhu oli atau tekanan pompa).</div></div><div class="print-gloss-item"><div class="print-gloss-term">Capex (Capital Expenditure) <span class="print-gloss-slide">(Slide 07)</span></div><div class="print-gloss-def">Belanja modal di awal untuk membeli perangkat keras atau membangun sistem. Pelanggan skala kecil-menengah biasanya menghindari pengeluaran awal yang terlalu besar.</div></div><div class="print-gloss-item"><div class="print-gloss-term">Case Study (Studi Kasus) <span class="print-gloss-slide">(Slide 16)</span></div><div class="print-gloss-def">Dokumentasi bukti nyata keberhasilan penggunaan produk di satu pelanggan (lengkap dengan masalah awal, solusi yang dipasang, dan hasil penghematannya) yang menjadi senjata paling ampuh saat menjual ke calon pelanggan baru.</div></div><div class="print-gloss-item"><div class="print-gloss-term">Co-Branding / White-Label <span class="print-gloss-slide">(Slide 08)</span></div><div class="print-gloss-def">Kerja sama di mana teknologi dan perangkat tetap milik TOHO, namun tampilan dashboard dapat menampilkan logo distributor agar terlihat menyatu dengan layanan mereka.</div></div><div class="print-gloss-item"><div class="print-gloss-term">Commercial-Ready <span class="print-gloss-slide">(Slide 03)</span></div><div class="print-gloss-def">Status produk yang sudah teruji stabil, punya kemasan rapi, buku panduan, prosedur pemasangan standar, dan siap dijual langsung ke pelanggan luas.</div></div><div class="print-gloss-item"><div class="print-gloss-term">Commercialization <span class="print-gloss-slide">(Slide 01)</span></div><div class="print-gloss-def">Proses mengubah hasil eksperimen laboratorium menjadi produk yang rapi, mudah dipasang, bergaransi, punya harga jelas, dan siap dibeli pelanggan.</div></div><div class="print-gloss-item"><div class="print-gloss-term">Customer Retention (Retensi Pelanggan) <span class="print-gloss-slide">(Slide 18)</span></div><div class="print-gloss-def">Tingkat keberhasilan menjaga pelanggan lama agar terus memperpanjang langganan dan menambah jumlah unit, bukan berhenti di tengah jalan.</div></div><div class="print-gloss-item"><div class="print-gloss-term">Dependencies (Ketergantungan) <span class="print-gloss-slide">(Slide 17)</span></div><div class="print-gloss-def">Syarat pekerjaan sebelumnya yang harus selesai terlebih dahulu sebelum pekerjaan berikutnya dapat dimulai dengan lancar.</div></div><div class="print-gloss-item"><div class="print-gloss-term">Device Heartbeat <span class="print-gloss-slide">(Slide 13)</span></div><div class="print-gloss-def">Sinyal singkat berkala yang dikirim perangkat ke server untuk melapor &#x27;saya masih hidup dan sehat&#x27;, sehingga tim teknis langsung tahu jika ada alat yang mati atau kabelnya dicabut.</div></div><div class="print-gloss-item"><div class="print-gloss-term">Differential Flow Meter <span class="print-gloss-slide">(Slide 12)</span></div><div class="print-gloss-def">Alat pengukur aliran bahan bakar di pipa masuk dan pipa balik mesin untuk menghitung berapa liter solar yang benar-benar terbakar (cocok untuk mesin tua tanpa ECU).</div></div><div class="print-gloss-item"><div class="print-gloss-term">ECU (Electronic Control Unit) <span class="print-gloss-slide">(Slide 12)</span></div><div class="print-gloss-def">Komputer pengendali utama pada mesin alat berat modern yang mengatur pembakaran, mencatat jam kerja, membaca sensor suhu/tekanan, dan mendeteksi kerusakan.</div></div><div class="print-gloss-item"><div class="print-gloss-term">Edge Hardware / Edge Gateway <span class="print-gloss-slide">(Slide 09)</span></div><div class="print-gloss-def">Perangkat keras pintar yang dipasang langsung di ujung lokasi kerja (alat berat) untuk mengumpulkan, menyaring, dan menyimpan data sementara sebelum dikirim ke pusat.</div></div><div class="print-gloss-item"><div class="print-gloss-term">End-to-End <span class="print-gloss-slide">(Slide 03)</span></div><div class="print-gloss-def">Alur kerja menyeluruh dari ujung paling awal hingga ujung paling akhir — misalnya dari sensor di tangki BBM, pengiriman data, hingga muncul laporan selisih di layar manajer.</div></div><div class="print-gloss-item"><div class="print-gloss-term">ERP (Enterprise Resource Planning) <span class="print-gloss-slide">(Slide 06)</span></div><div class="print-gloss-def">Sistem perangkat lunak perusahaan berskala besar yang menggabungkan keuangan, akuntansi, pembelian, gudang, dan operasional dalam satu sistem terpadu — biasanya mahal dan rumit untuk perusahaan kecil/menengah.</div></div><div class="print-gloss-item"><div class="print-gloss-term">Fault Code <span class="print-gloss-slide">(Slide 06)</span></div><div class="print-gloss-def">Kode peringatan khusus yang dikeluarkan komputer mesin saat mendeteksi gangguan (misalnya tekanan oli turun atau filter tersumbat) agar mekanik tahu bagian mana yang bermasalah.</div></div><div class="print-gloss-item"><div class="print-gloss-term">FFT (Fast Fourier Transform) <span class="print-gloss-slide">(Slide 13)</span></div><div class="print-gloss-def">Metode perhitungan matematika untuk memecah sinyal getaran yang campur aduk menjadi pola frekuensi terpisah guna mengenali bagian mesin mana yang mulai aus.</div></div><div class="print-gloss-item"><div class="print-gloss-term">Field-Tested <span class="print-gloss-slide">(Slide 03)</span></div><div class="print-gloss-def">Status perangkat yang sudah pernah dicoba bekerja langsung di lokasi lapangan sungguhan (bukan hanya di laboratorium), tetapi masih perlu penyempurnaan sebelum produksi massal.</div></div><div class="print-gloss-item"><div class="print-gloss-term">Firmware <span class="print-gloss-slide">(Slide 01)</span></div><div class="print-gloss-def">Program kecil yang ditanam langsung di dalam chip perangkat keras agar alat bisa bekerja, membaca sensor, dan mengirim data secara mandiri.</div></div><div class="print-gloss-item"><div class="print-gloss-term">Fuel Reconciliation <span class="print-gloss-slide">(Slide 11)</span></div><div class="print-gloss-def">Proses mencocokkan catatan keluar-masuk bahan bakar dari beberapa sumber berbeda (pompa dispenser, isi tangki alat, dan hitungan konsumsi mesin) agar selisih atau kecurangan langsung terlihat.</div></div><div class="print-gloss-item"><div class="print-gloss-term">Geofencing <span class="print-gloss-slide">(Slide 08)</span></div><div class="print-gloss-def">Pagar batas wilayah virtual yang digambar di peta digital. Jika alat berat keluar dari area proyek yang diizinkan, sistem otomatis mengirim peringatan.</div></div><div class="print-gloss-item"><div class="print-gloss-term">GeoJSON <span class="print-gloss-slide">(Slide 13)</span></div><div class="print-gloss-def">Format berkas teks ringan berstandar internasional yang digunakan untuk menyimpan data peta seperti batas blok kebun, garis jalan, dan titik lokasi kerja.</div></div><div class="print-gloss-item"><div class="print-gloss-term">Geotagging <span class="print-gloss-slide">(Slide 07)</span></div><div class="print-gloss-def">Penandaan otomatis titik koordinat lokasi dan waktu pada foto atau catatan di ponsel, sehingga pemilik bisa memastikan laporan memang diambil di blok kebun yang benar.</div></div><div class="print-gloss-item"><div class="print-gloss-term">GNSS (Global Navigation Satellite System) <span class="print-gloss-slide">(Slide 02)</span></div><div class="print-gloss-def">Sistem penentuan posisi berbasis satelit dunia — mencakup GPS (Amerika), GLONASS (Rusia), Galileo (Eropa), dan BeiDou (Tiongkok) — agar akurasi lokasi tetap tinggi di area tertutup.</div></div><div class="print-gloss-item"><div class="print-gloss-term">Go / No-Go Gate <span class="print-gloss-slide">(Slide 11)</span></div><div class="print-gloss-def">Titik pemeriksaan resmi di akhir suatu tahap kerja untuk memutuskan apakah sebuah produk layak dilanjutkan ke pengembangan penuh, diperbaiki, atau dihentikan.</div></div><div class="print-gloss-item"><div class="print-gloss-term">Hauling Road <span class="print-gloss-slide">(Slide 10)</span></div><div class="print-gloss-def">Jalan angkut utama di area tambang, hutan, atau perkebunan tempat truk bermuatan berat melintas setiap hari. Kualitas jalan sangat menentukan kecepatan kirim dan keawetan truk.</div></div><div class="print-gloss-item"><div class="print-gloss-term">HM (Hour Meter) <span class="print-gloss-slide">(Slide 05)</span></div><div class="print-gloss-def">Penghitung total jam mesin alat berat menyala — berfungsi seperti kilometer pada mobil, menjadi dasar utama perhitungan sewa alat dan jadwal servis.</div></div><div class="print-gloss-item"><div class="print-gloss-term">Idle Time <span class="print-gloss-slide">(Slide 05)</span></div><div class="print-gloss-def">Waktu ketika mesin alat berat dibiarkan menyala terus, tetapi alat tidak sedang menggali, memuat, atau bekerja produktif (memboroskan BBM dan mempercepat keausan).</div></div><div class="print-gloss-item"><div class="print-gloss-term">IMU (Inertial Measurement Unit) <span class="print-gloss-slide">(Slide 02)</span></div><div class="print-gloss-def">Sensor gerak dan kemiringan pintar di dalam perangkat yang bisa merasakan sudut miring, guncangan, dan arah gerakan bagian alat berat secara langsung.</div></div><div class="print-gloss-item"><div class="print-gloss-term">IoT Gateway <span class="print-gloss-slide">(Slide 04)</span></div><div class="print-gloss-def">Perangkat penghubung pintar yang mengumpulkan data dari berbagai sensor dan komputer mesin di alat berat, mengolahnya, lalu meneruskannya ke server pusat.</div></div><div class="print-gloss-item"><div class="print-gloss-term">IP67 <span class="print-gloss-slide">(Slide 02)</span></div><div class="print-gloss-def">Standar ketahanan casing perangkat industri yang artinya debu tidak bisa masuk sama sekali dan alat tetap aman walau terendam air sementara.</div></div><div class="print-gloss-item"><div class="print-gloss-term">Komoditas (Commodity Hardware) <span class="print-gloss-slide">(Slide 04)</span></div><div class="print-gloss-def">Komponen atau perangkat standar yang sudah diproduksi massal oleh banyak pabrik di dunia sehingga persaingan utamanya tinggal adu murah.</div></div><div class="print-gloss-item"><div class="print-gloss-term">KPI (Key Performance Indicator) <span class="print-gloss-slide">(Slide 20)</span></div><div class="print-gloss-def">Angka ukuran utama yang dipakai untuk menilai secara objektif apakah suatu pekerjaan atau produk sudah mencapai target yang diinginkan.</div></div><div class="print-gloss-item"><div class="print-gloss-term">Listen-Only / Read-Only Mode <span class="print-gloss-slide">(Slide 12)</span></div><div class="print-gloss-def">Pengaturan perangkat agar hanya &#x27;mendengarkan&#x27; dan membaca data yang lewat di kabel mesin tanpa pernah mengirim sinyal balik, sehingga aman dan tidak bisa mengacaukan kerja mesin.</div></div><div class="print-gloss-item"><div class="print-gloss-term">Modular Architecture <span class="print-gloss-slide">(Slide 10)</span></div><div class="print-gloss-def">Rancangan produk seperti balok susun: perangkat dasarnya satu, lalu sensor BBM, pembaca ECU, atau sensor getaran bisa dipasang/dilepas sesuai kebutuhan masing-masing pelanggan.</div></div><div class="print-gloss-item"><div class="print-gloss-term">MoU (Memorandum of Understanding) <span class="print-gloss-slide">(Slide 19)</span></div><div class="print-gloss-def">Nota kesepahaman tertulis sederhana yang menyepakati tujuan, batas waktu, hak, dan kewajiban masing-masing pihak selama masa uji coba (pilot).</div></div><div class="print-gloss-item"><div class="print-gloss-term">MQTT &amp; Webhook <span class="print-gloss-slide">(Slide 13)</span></div><div class="print-gloss-def">Dua cara modern untuk mengirim data otomatis secara instan: MQTT sangat ringan untuk pengiriman data sensor dari jaringan lemah, sedangkan Webhook langsung &#x27;mengetuk&#x27; sistem klien begitu ada kejadian penting (misal alarm bahaya).</div></div><div class="print-gloss-item"><div class="print-gloss-term">MTTR (Mean Time to Repair) <span class="print-gloss-slide">(Slide 20)</span></div><div class="print-gloss-def">Rata-rata waktu yang dibutuhkan tim teknis untuk memperbaiki sebuah perangkat sejak gangguan dilaporkan hingga alat kembali bekerja normal.</div></div><div class="print-gloss-item"><div class="print-gloss-term">Multi-Tenant Architecture <span class="print-gloss-slide">(Slide 02)</span></div><div class="print-gloss-def">Rancangan aplikasi web di mana banyak perusahaan pelanggan bisa memakai satu sistem pusat yang sama, tetapi data masing-masing perusahaan terkunci rapat dan tidak bisa saling melihat.</div></div><div class="print-gloss-item"><div class="print-gloss-term">Niche Market <span class="print-gloss-slide">(Slide 10)</span></div><div class="print-gloss-def">Segmen pasar khusus yang ukurannya lebih sempit dibanding pasar umum, tetapi punya kebutuhan sangat spesifik dan biasanya bersedia membayar harga lebih tinggi.</div></div><div class="print-gloss-item"><div class="print-gloss-term">Non-Intrusive Installation <span class="print-gloss-slide">(Slide 06)</span></div><div class="print-gloss-def">Cara pemasangan kabel atau sensor tanpa memotong kabel asli bawaan pabrik alat berat, sehingga aman, rapi, dan tidak menggugurkan garansi mesin.</div></div><div class="print-gloss-item"><div class="print-gloss-term">Non-Leading Question <span class="print-gloss-slide">(Slide 15)</span></div><div class="print-gloss-def">Pertanyaan wawancara yang netral dan terbuka sehingga tidak mengarahkan narasumber untuk menjawab &#x27;ya&#x27; atau membenarkan asumsi si pewawancara.</div></div><div class="print-gloss-item"><div class="print-gloss-term">OEM (Original Equipment Manufacturer) <span class="print-gloss-slide">(Slide 08)</span></div><div class="print-gloss-def">Pabrik pembuat asli alat berat tersebut — misalnya Hitachi, Komatsu, atau Caterpillar beserta sistem elektronik dan garansi resminya.</div></div><div class="print-gloss-item"><div class="print-gloss-term">Offline-First <span class="print-gloss-slide">(Slide 04)</span></div><div class="print-gloss-def">Prinsip perancangan sistem di mana perangkat dan aplikasi tetap berjalan normal serta menyimpan data dengan aman tanpa internet, lalu mengirimnya otomatis begitu koneksi tersedia.</div></div><div class="print-gloss-item"><div class="print-gloss-term">Over-Engineering <span class="print-gloss-slide">(Slide 07)</span></div><div class="print-gloss-def">Merancang solusi teknologi yang terlalu rumit, canggih, dan mahal dibandingkan kebutuhan nyata pengguna sehingga justru sulit dipakai dan tidak laku di pasar.</div></div><div class="print-gloss-item"><div class="print-gloss-term">Overhaul <span class="print-gloss-slide">(Slide 06)</span></div><div class="print-gloss-def">Pembongkaran dan perbaikan total mesin alat berat karena kerusakan parah — biayanya sangat besar dan membuat alat berhenti beroperasi berminggu-minggu.</div></div><div class="print-gloss-item"><div class="print-gloss-term">Payload <span class="print-gloss-slide">(Slide 17)</span></div><div class="print-gloss-def">Bentuk susunan isi data yang dikirim dari perangkat keras di alat berat menuju server pusat (misalnya urutan angka waktu, lokasi, suhu mesin, dan sisa liter BBM).</div></div><div class="print-gloss-item"><div class="print-gloss-term">Peak Crop <span class="print-gloss-slide">(Slide 15)</span></div><div class="print-gloss-def">Musim puncak panen buah sawit di mana volume buah melonjak drastis sehingga kekurangan tenaga kerja, kerusakan jalan, dan keterlambatan angkut paling terasa dampaknya.</div></div><div class="print-gloss-item"><div class="print-gloss-term">PIC (Person in Charge) <span class="print-gloss-slide">(Slide 17)</span></div><div class="print-gloss-def">Orang atau pimpinan tim yang ditunjuk sebagai penanggung jawab utama agar suatu pekerjaan selesai tepat waktu sesuai standar.</div></div><div class="print-gloss-item"><div class="print-gloss-term">Pilot Project <span class="print-gloss-slide">(Slide 01)</span></div><div class="print-gloss-def">Uji coba penerapan produk dalam skala kecil di lokasi pelanggan sungguhan sebelum diproduksi atau dijual secara massal.</div></div><div class="print-gloss-item"><div class="print-gloss-term">Pivot <span class="print-gloss-slide">(Slide 16)</span></div><div class="print-gloss-def">Keputusan cerdas untuk mengubah arah desain produk atau target pasar secara terkendali berdasarkan fakta lapangan baru, alih-alih memaksakan rencana awal yang ternyata tidak cocok.</div></div><div class="print-gloss-item"><div class="print-gloss-term">PKS (Pabrik Kelapa Sawit) <span class="print-gloss-slide">(Slide 07)</span></div><div class="print-gloss-def">Pabrik tempat menimbang dan mengolah TBS menjadi minyak sawit mentah (CPO). Selisih berat antara kebun dan timbangan PKS sering menjadi sumber kecurigaan kebocoran.</div></div><div class="print-gloss-item"><div class="print-gloss-term">PLC &amp; SCADA <span class="print-gloss-slide">(Slide 02)</span></div><div class="print-gloss-def">Perangkat pengendali mesin otomatis di pabrik/industri (PLC) beserta sistem ruang kontrol pusat untuk memantau dan mengaturnya dari jarak jauh (SCADA).</div></div><div class="print-gloss-item"><div class="print-gloss-term">Plug-and-Play <span class="print-gloss-slide">(Slide 21)</span></div><div class="print-gloss-def">Rancangan perangkat dengan soket khusus yang mudah dicabut dan dipasang ulang seperti colokan listrik, sehingga mekanik di lokasi bisa mengganti modul rusak sendiri tanpa harus menunggu teknisi dari kota.</div></div><div class="print-gloss-item"><div class="print-gloss-term">PoC (Proof of Concept) <span class="print-gloss-slide">(Slide 09)</span></div><div class="print-gloss-def">Uji pembuktian teknis berskala kecil untuk memastikan alat TOHO benar-benar bisa membaca data dan tersambung mulus ke sistem internal perusahaan besar.</div></div><div class="print-gloss-item"><div class="print-gloss-term">Predictive Maintenance (Berbasis Getaran) <span class="print-gloss-slide">(Slide 11)</span></div><div class="print-gloss-def">Teknik memprediksi kerusakan bagian dalam mesin yang berputar (seperti laher/bearing) jauh sebelum rusak dengan menganalisis pola getaran super halus — membutuhkan sensor khusus berkecepatan tinggi dan pengalaman data panjang.</div></div><div class="print-gloss-item"><div class="print-gloss-term">Proprietary IoT Product <span class="print-gloss-slide">(Slide 01)</span></div><div class="print-gloss-def">Produk perangkat pintar terhubung internet yang rancangan, hak cipta, dan mereknya dimiliki sepenuhnya oleh Satunol sendiri — bukan sekadar membeli lalu menjual ulang alat milik pabrik lain.</div></div><div class="print-gloss-item"><div class="print-gloss-term">Proprietary Protocol <span class="print-gloss-slide">(Slide 12)</span></div><div class="print-gloss-def">Bahasa komunikasi data rahasia milik satu merek pabrik tertentu yang formatnya tidak dibuka untuk umum, sehingga butuh riset khusus untuk membacanya.</div></div><div class="print-gloss-item"><div class="print-gloss-term">Prototype <span class="print-gloss-slide">(Slide 03)</span></div><div class="print-gloss-def">Purwarupa atau versi contoh awal yang dibuat untuk membuktikan apakah ide teknis bisa berjalan, belum dirancang untuk pemakaian jangka panjang oleh pelanggan umum.</div></div><div class="print-gloss-item"><div class="print-gloss-term">R&amp;D (Research &amp; Development) <span class="print-gloss-slide">(Slide 01)</span></div><div class="print-gloss-def">Kegiatan riset, eksperimen, dan perancangan teknis di internal perusahaan untuk menciptakan perangkat atau teknologi baru.</div></div><div class="print-gloss-item"><div class="print-gloss-term">Recurring Revenue (Pendapatan Berulang) <span class="print-gloss-slide">(Slide 19)</span></div><div class="print-gloss-def">Pemasukan yang diterima perusahaan secara rutin setiap bulan atau tahun (seperti biaya langganan platform dan kontrak pemeliharaan), membuat keuangan jauh lebih stabil dibanding jual putus sekali saja.</div></div><div class="print-gloss-item"><div class="print-gloss-term">Regional Partner <span class="print-gloss-slide">(Slide 19)</span></div><div class="print-gloss-def">Mitra lokal di luar kota pusat (misalnya di Riau/Sumatra atau Kalimantan) yang dilatih untuk membantu pemasangan dan perawatan perangkat agar teknisi pusat tidak selalu harus terbang.</div></div><div class="print-gloss-item"><div class="print-gloss-term">Remote Diagnostics <span class="print-gloss-slide">(Slide 21)</span></div><div class="print-gloss-def">Kemampuan tim teknis di kantor pusat untuk memeriksa kondisi dan sumber gangguan perangkat di lapangan dari jarak jauh melalui jaringan data.</div></div><div class="print-gloss-item"><div class="print-gloss-term">Restan <span class="print-gloss-slide">(Slide 14)</span></div><div class="print-gloss-def">Buah sawit yang sudah dipanen tetapi tertinggal atau menginap tidak terangkut ke pabrik pada hari yang sama, sehingga kualitas minyaknya menurun dan merugikan pemilik kebun.</div></div><div class="print-gloss-item"><div class="print-gloss-term">Rework <span class="print-gloss-slide">(Slide 05)</span></div><div class="print-gloss-def">Pekerjaan yang harus diulang kembali karena hasil galian, kemiringan, atau pemadatan tidak sesuai target gambar kerja — membuang waktu, upah, dan solar.</div></div><div class="print-gloss-item"><div class="print-gloss-term">Road Roughness <span class="print-gloss-slide">(Slide 13)</span></div><div class="print-gloss-def">Tingkat ketidakrataan atau kerusakan permukaan jalan yang diukur dari seberapa keras guncangan kendaraan saat melintasinya, lalu ditandai di peta digital.</div></div><div class="print-gloss-item"><div class="print-gloss-term">ROI (Return on Investment) <span class="print-gloss-slide">(Slide 20)</span></div><div class="print-gloss-def">Perbandingan antara keuntungan/penghematan yang didapat pelanggan dengan biaya yang mereka keluarkan untuk membeli dan berlangganan TOHO.</div></div><div class="print-gloss-item"><div class="print-gloss-term">RTK &amp; NTRIP <span class="print-gloss-slide">(Slide 02)</span></div><div class="print-gloss-def">Teknologi pengoreksi sinyal satelit menggunakan stasiun acuan di darat. RTK mengirim koreksi lewat gelombang radio lokal, sedangkan NTRIP mengirimnya lewat jaringan internet agar ketepatan posisi mencapai hitungan sentimeter.</div></div><div class="print-gloss-item"><div class="print-gloss-term">Sales Pipeline <span class="print-gloss-slide">(Slide 18)</span></div><div class="print-gloss-def">Daftar calon pelanggan yang sedang diproses dari tahap perkenalan, demo, uji coba, negosiasi harga, hingga tanda tangan kontrak.</div></div><div class="print-gloss-item"><div class="print-gloss-term">Sampling Frequency <span class="print-gloss-slide">(Slide 03)</span></div><div class="print-gloss-def">Seberapa cepat sensor mengambil catatan data dalam satu detik. Untuk mendeteksi kerusakan bantalan mesin (bearing), sensor harus mencatat ribuan kali per detik, jauh lebih cepat dibanding sekadar mengukur kemiringan.</div></div><div class="print-gloss-item"><div class="print-gloss-term">Sandbox Environment <span class="print-gloss-slide">(Slide 17)</span></div><div class="print-gloss-def">Ruang uji coba sistem terpisah yang aman bagi tim IT pelanggan untuk mencoba sambungan API tanpa berisiko mengganggu sistem operasional utama mereka.</div></div><div class="print-gloss-item"><div class="print-gloss-term">Scope Creep <span class="print-gloss-slide">(Slide 09)</span></div><div class="print-gloss-def">Melebarnya permintaan fitur tambahan di tengah proyek secara tidak terkendali tanpa penambahan biaya atau waktu, yang sering membuat proyek rugi.</div></div><div class="print-gloss-item"><div class="print-gloss-term">Sensus Pokok <span class="print-gloss-slide">(Slide 14)</span></div><div class="print-gloss-def">Kegiatan menghitung jumlah pohon sawit yang benar-benar hidup dan produktif di setiap blok sebagai dasar menghitung kebutuhan pupuk dan target hasil panen.</div></div><div class="print-gloss-item"><div class="print-gloss-term">SLA (Service Level Agreement) <span class="print-gloss-slide">(Slide 09)</span></div><div class="print-gloss-def">Perjanjian tertulis mengenai standar kecepatan layanan — misalnya batas waktu maksimal teknisi merespons gangguan dan jaminan ketersediaan sistem.</div></div><div class="print-gloss-item"><div class="print-gloss-term">SOP (Standard Operating Procedure) <span class="print-gloss-slide">(Slide 05)</span></div><div class="print-gloss-def">Aturan langkah kerja baku yang harus dipatuhi pekerja di lapangan agar operasional berjalan tertib tanpa harus selalu mengandalkan perangkat elektronik.</div></div><div class="print-gloss-item"><div class="print-gloss-term">Stage-Gated Roadmap <span class="print-gloss-slide">(Slide 19)</span></div><div class="print-gloss-def">Rencana kerja bertahap di mana setiap perpindahan ke tahap berikutnya harus melewati pemeriksaan syarat keberhasilan terlebih dahulu agar risiko gagal bisa ditekan sejak dini.</div></div><div class="print-gloss-item"><div class="print-gloss-term">Tamper Alert <span class="print-gloss-slide">(Slide 21)</span></div><div class="print-gloss-def">Peringatan otomatis yang langsung terkirim ke manajemen jika perangkat mendeteksi ada yang berusaha membuka casing, mencabut kabel power, atau memutus jalur sensor secara sengaja.</div></div><div class="print-gloss-item"><div class="print-gloss-term">TBS (Tandan Buah Segar) <span class="print-gloss-slide">(Slide 07)</span></div><div class="print-gloss-def">Hasil panen buah kelapa sawit yang baru dipotong dari pohon dan harus segera diangkut ke pabrik pengolahan agar kualitas minyaknya tidak turun.</div></div><div class="print-gloss-item"><div class="print-gloss-term">Telematics <span class="print-gloss-slide">(Slide 08)</span></div><div class="print-gloss-def">Gabungan teknologi pelacakan lokasi dan pengiriman data kondisi mesin dari jarak jauh melalui jaringan komunikasi.</div></div><div class="print-gloss-item"><div class="print-gloss-term">Titik Impas (Break-Even Point) <span class="print-gloss-slide">(Slide 21)</span></div><div class="print-gloss-def">Jumlah penjualan minimal di mana total pendapatan sudah menutupi seluruh biaya produksi dan operasional, sehingga unit penjualan berikutnya mulai menghasilkan laba bersih.</div></div><div class="print-gloss-item"><div class="print-gloss-term">TPH (Tempat Pengumpulan Hasil) <span class="print-gloss-slide">(Slide 14)</span></div><div class="print-gloss-def">Titik pinggir jalan di dalam blok kebun tempat pekerja menumpuk tandan sawit yang baru dipanen sebelum diangkut oleh truk.</div></div><div class="print-gloss-item"><div class="print-gloss-term">Triangulasi Data <span class="print-gloss-slide">(Slide 14)</span></div><div class="print-gloss-def">Cara memastikan kebenaran temuan lapangan dengan mencocokkan 3 sumber berbeda sekaligus: ucapan narasumber, pengamatan mata sendiri di lokasi, dan bukti catatan/dokumen tertulis.</div></div><div class="print-gloss-item"><div class="print-gloss-term">Unplanned Downtime <span class="print-gloss-slide">(Slide 20)</span></div><div class="print-gloss-def">Waktu berhentinya alat berat secara mendadak akibat kerusakan tak terduga (berbeda dengan waktu berhenti terencana untuk servis rutin).</div></div><div class="print-gloss-item"><div class="print-gloss-term">Uptime <span class="print-gloss-slide">(Slide 16)</span></div><div class="print-gloss-def">Persentase waktu perangkat dan sistem berhasil bekerja normal mengumpulkan serta mengirim data tanpa mati atau macet.</div></div><div class="print-gloss-item"><div class="print-gloss-term">User Persona <span class="print-gloss-slide">(Slide 15)</span></div><div class="print-gloss-def">Gambaran nyata tentang kebiasaan, kendala, dan tingkat kemahiran teknologi dari calon pengguna harian (misal mandor lapangan berbeda jauh kebutuhannya dengan pemilik kebun di kota).</div></div><div class="print-gloss-item"><div class="print-gloss-term">Wet Lease <span class="print-gloss-slide">(Slide 10)</span></div><div class="print-gloss-def">Skema penyewaan alat berat di mana biaya sewa sudah termasuk operator dan bahan bakar, sehingga pemilik alat sangat rentan rugi jika solar boros atau dicuri.</div></div><div class="print-gloss-item"><div class="print-gloss-term">Workstream <span class="print-gloss-slide">(Slide 17)</span></div><div class="print-gloss-def">Kelompok alur pekerjaan yang dikelompokkan berdasarkan bidang keahliannya (misalnya tim perangkat keras, tim aplikasi, atau tim pengujian lapangan) agar tanggung jawabnya tidak tumpang tindih.</div></div><div class="print-gloss-item"><div class="print-gloss-term">Y-Harness <span class="print-gloss-slide">(Slide 12)</span></div><div class="print-gloss-def">Kabel adaptor bercabang yang dicolokkan ke soket asli alat berat tanpa perlu mengupas atau memotong kabel bawaan pabrik.</div></div>
       </div>
     </section>
+    <!-- DOCUMENT MODE ONLY: End Footer -->
+    <div class="doc-end-note">
+      <strong>PT Satunol MikroSistem</strong> · Akhir Dokumen TOHO Product Strategy &amp; Implementation Work Plan · 21 Bagian + Lampiran Glosarium Terpadu (102 Istilah)
+    </div>
   </main>
 
   <script>
@@ -2542,8 +3030,14 @@
       const btnNext = document.getElementById('btn-next');
       const tocOverlay = document.getElementById('toc-overlay');
       const tocItems = Array.from(document.querySelectorAll('.toc-item'));
-      const btnView = document.getElementById('btn-view');
+      const modeBtns = Array.from(document.querySelectorAll('.mode-btn'));
+      const btnDocPrint = document.getElementById('btn-doc-print');
+      const btnDocBack = document.getElementById('btn-doc-back');
+      const btnPrint = document.getElementById('btn-print');
+      const docTocList = document.getElementById('doc-toc-list');
+      const dynamicPageStyle = document.getElementById('dynamic-page-style');
       const btnTheme = document.getElementById('btn-theme');
+      let viewMode = 'all'; // 'slide' | 'all' | 'doc'
       const btnToggleDetail = document.getElementById('btn-toggle-detail');
       const helpWrap = document.getElementById('help-wrap');
       const btnHelp = document.getElementById('btn-help');
@@ -2642,21 +3136,79 @@
         }
       }
 
+      // Populate Document Mode TOC from existing TOC items
+      if (docTocList) {
+        tocItems.forEach((item, idx) => {
+          const numEl = item.querySelector('.toc-num');
+          const titleEl = item.querySelector('.toc-text strong');
+          const secEl = item.querySelector('.toc-text small');
+          const a = document.createElement('a');
+          a.className = 'doc-toc-row';
+          a.href = '#slide-' + (idx + 1);
+          a.innerHTML =
+            '<span class="doc-toc-row-left"><span class="doc-toc-num">' + (numEl ? numEl.textContent : pad(idx + 1)) + '</span>' +
+            '<span>' + (titleEl ? titleEl.innerHTML : ('Bagian ' + (idx + 1))) + '</span></span>' +
+            '<span class="doc-toc-tag">' + (secEl ? secEl.textContent : '') + '</span>';
+          a.addEventListener('click', (e) => {
+            e.preventDefault();
+            showSlide(idx, 'smooth');
+          });
+          docTocList.appendChild(a);
+        });
+      }
+
+      function setPageOrientation(mode) {
+        if (!dynamicPageStyle) return;
+        dynamicPageStyle.textContent = mode === 'portrait'
+          ? '@media print { @page { size: A4 portrait; margin: 12mm 11mm 14mm 11mm; } }'
+          : '@media print { @page { size: A4 landscape; margin: 8mm; } }';
+      }
+
+      function setViewMode(mode, skipHash) {
+        viewMode = mode;
+        document.body.classList.toggle('view-all', mode === 'all');
+        document.body.classList.toggle('doc-mode', mode === 'doc');
+
+        modeBtns.forEach((b) => {
+          const active = b.dataset.mode === mode;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+
+        if (mode === 'doc') {
+          btnPrint.textContent = '🖨 PDF (A4)';
+          btnPrint.title = 'Cetak atau Simpan PDF (A4 Portrait)';
+          setPageOrientation('portrait');
+          window.scrollTo({ top: 0, behavior: 'auto' });
+          if (!skipHash) { try { history.replaceState(null, '', '#doc'); } catch (_) {} }
+        } else {
+          btnPrint.textContent = '🖨 PDF';
+          btnPrint.title = 'Cetak atau Simpan PDF (A4 Landscape)';
+          setPageOrientation('landscape');
+          showSlide(current, 'instant');
+          if (!skipHash) {
+            const nextHash = mode === 'all' ? '#all' : ('#slide-' + (current + 1));
+            try { history.replaceState(null, '', nextHash); } catch (_) {}
+          }
+        }
+      }
+
       function showSlide(index, scrollBehavior = 'smooth') {
         current = Math.max(0, Math.min(total - 1, index));
         const isViewAll = document.body.classList.contains('view-all');
+        const isDocMode = document.body.classList.contains('doc-mode');
 
         slides.forEach((s, i) => s.classList.toggle('active', i === current));
         updateNavIndicators();
 
-        if (isViewAll) {
+        if (isViewAll || isDocMode) {
           if (scrollBehavior !== false) {
             const topbar = document.querySelector('.topbar');
             const topbarHeight = topbar ? topbar.offsetHeight : 60;
             const y = slides[current].getBoundingClientRect().top + window.scrollY - topbarHeight - 14;
             window.scrollTo({ top: Math.max(0, y), behavior: scrollBehavior === 'instant' ? 'auto' : 'smooth' });
           }
-          updateScrollProgressInViewAll();
+          if (isViewAll) updateScrollProgressInViewAll();
         } else if (scrollBehavior !== false) {
           window.scrollTo({ top: 0, behavior: scrollBehavior === 'instant' ? 'auto' : 'smooth' });
         }
@@ -2837,16 +3389,11 @@
         });
       });
 
-      // View mode toggle (Slide vs Semua Halaman)
-      btnView.addEventListener('click', () => {
-        const all = document.body.classList.toggle('view-all');
-        btnView.textContent = all ? '🖥 Mode Slide' : '📄 Lihat Semua';
-        if (all) {
-          showSlide(current, 'instant');
-        } else {
-          showSlide(current, 'smooth');
-        }
+      // Segmented mode switcher (Slide | Semua | Dokumen)
+      modeBtns.forEach((b) => {
+        b.addEventListener('click', () => setViewMode(b.dataset.mode));
       });
+      if (btnDocBack) btnDocBack.addEventListener('click', () => setViewMode('slide'));
 
       window.addEventListener('scroll', updateScrollProgressInViewAll, { passive: true });
       window.addEventListener('resize', updateScrollProgressInViewAll, { passive: true });
@@ -2860,7 +3407,7 @@
       });
 
       // Print / PDF
-      document.getElementById('btn-print').addEventListener('click', () => {
+      function triggerPrint() {
         const htmlEl = document.documentElement;
         const prevTheme = htmlEl.getAttribute('data-theme');
         htmlEl.setAttribute('data-theme', 'light');
@@ -2868,7 +3415,9 @@
           window.print();
           htmlEl.setAttribute('data-theme', prevTheme);
         }, 120);
-      });
+      }
+      btnPrint.addEventListener('click', triggerPrint);
+      if (btnDocPrint) btnDocPrint.addEventListener('click', triggerPrint);
 
       // Keyboard navigation
       window.addEventListener('keydown', (e) => {
@@ -2903,8 +3452,12 @@
         } else if (e.key === 'm' || e.key === 'M') {
           if (tocOverlay.classList.contains('open')) tocOverlay.classList.remove('open');
           else openToc();
+        } else if (e.key === 's' || e.key === 'S') {
+          setViewMode('slide');
         } else if (e.key === 'v' || e.key === 'V') {
-          btnView.click();
+          setViewMode(viewMode === 'all' ? 'slide' : 'all');
+        } else if (e.key === 'd' || e.key === 'D') {
+          setViewMode(viewMode === 'doc' ? 'slide' : 'doc');
         } else if (e.key === '?') {
           e.preventDefault();
           toggleHelp();
@@ -2923,7 +3476,18 @@
       });
 
       setAllDetails(false);
-      showSlide(0, false);
+      const initHash = location.hash || '';
+      if (initHash === '#doc') {
+        showSlide(0, false);
+        setViewMode('doc', true);
+      } else if (/^#slide-(\d+)$/.test(initHash)) {
+        const idx = parseInt(initHash.match(/^#slide-(\d+)$/)[1], 10) - 1;
+        current = Math.max(0, Math.min(total - 1, Number.isFinite(idx) ? idx : 0));
+        setViewMode('slide', true);
+      } else {
+        showSlide(0, false);
+        setViewMode('all', true);
+      }
     })();
   </script>
 </body>

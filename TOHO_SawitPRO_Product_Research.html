@@ -85,11 +85,11 @@
     }
     .brand-text { min-width: 0; }
     .brand-title {
-      font-size: 13.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      font-size: 14.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
       line-height: 1.2;
     }
     .brand-sub {
-      font-size: 11px; color: rgba(255,255,255,0.68); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      font-size: 12px; color: rgba(255,255,255,0.68); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
 
     .controls {
@@ -101,9 +101,9 @@
       color: var(--white);
       border: 1px solid rgba(255,255,255,0.16);
       border-radius: 7px;
-      padding: 6px 10px;
+      padding: 6px 11px;
       font-family: inherit;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex; align-items: center; gap: 5px;
@@ -120,14 +120,57 @@
       border: 1px solid rgba(217,168,65,0.38);
       border-radius: 7px;
       padding: 6px 10px;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       cursor: pointer;
-      min-width: 68px;
+      min-width: 72px;
       text-align: center;
     }
     .counter-btn:hover { background: rgba(217,168,65,0.14); }
+    .nav-sep {
+      width: 1px;
+      height: 22px;
+      background: rgba(255,255,255,0.18);
+      margin: 0 2px;
+      flex-shrink: 0;
+    }
+    .mode-switch {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .mode-btn {
+      appearance: none;
+      background: transparent;
+      color: rgba(255,255,255,0.78);
+      border: none;
+      border-radius: 6px;
+      padding: 4.5px 10px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.14s ease, color 0.14s ease;
+      white-space: nowrap;
+    }
+    .mode-btn:hover {
+      color: var(--white);
+      background: rgba(255,255,255,0.12);
+    }
+    .mode-btn:focus-visible { outline: 2px solid var(--brass-400); outline-offset: 2px; }
+    .mode-btn.active {
+      background: var(--brass-500);
+      color: var(--forest-950);
+      font-weight: 700;
+    }
 
     .progress-rail {
       position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
@@ -160,16 +203,16 @@
       color: var(--white);
       display: flex; align-items: center; justify-content: space-between;
     }
-    .toc-header h2 { margin: 0; font-size: 15px; font-weight: 700; }
+    .toc-header h2 { margin: 0; font-size: 16.5px; font-weight: 700; }
     .toc-list {
-      overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 5px;
+      overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 6px;
     }
     .toc-item {
       width: 100%; text-align: left;
       background: var(--surface-alt);
       border: 1px solid var(--line);
       border-radius: 8px;
-      padding: 8px 11px;
+      padding: 9px 12px;
       display: flex; align-items: flex-start; gap: 10px;
       cursor: pointer; font-family: inherit;
       transition: border-color 0.12s ease, background 0.12s ease;
@@ -177,14 +220,14 @@
     .toc-item:hover { border-color: var(--palm-500); background: var(--palm-050); }
     .toc-item.current { border-color: var(--forest-800); background: var(--palm-100); }
     .toc-num {
-      font-size: 11px; font-weight: 800; color: var(--forest-800);
+      font-size: 12px; font-weight: 800; color: var(--forest-800);
       background: var(--white); border: 1px solid var(--line-strong);
-      border-radius: 5px; padding: 2px 6px; font-variant-numeric: tabular-nums;
+      border-radius: 5px; padding: 2px 7px; font-variant-numeric: tabular-nums;
       flex-shrink: 0; margin-top: 1px;
     }
     .toc-item.current .toc-num { background: var(--forest-900); color: var(--brass-400); border-color: var(--forest-900); }
-    .toc-title { display: block; font-size: 12.5px; font-weight: 700; color: var(--ink); line-height: 1.25; }
-    .toc-group { display: block; font-size: 11px; color: var(--ink-muted); margin-top: 1px; }
+    .toc-title { display: block; font-size: 14px; font-weight: 700; color: var(--ink); line-height: 1.3; }
+    .toc-group { display: block; font-size: 12.5px; color: var(--ink-muted); margin-top: 2px; }
 
     /* ================= DECK & SLIDE SHELL ================= */
     .deck {
@@ -228,45 +271,47 @@
     }
     .s-kicker {
       display: inline-flex; align-items: center; gap: 8px;
-      font-size: 12px; font-weight: 600; color: var(--palm-600);
+      font-size: 13.5px; font-weight: 600; color: var(--palm-600);
     }
     .s-num-badge {
       font-variant-numeric: tabular-nums;
-      font-size: 11px; font-weight: 700;
-      padding: 2px 7px; border-radius: 5px;
+      font-size: 12.5px; font-weight: 700;
+      padding: 2px 8px; border-radius: 5px;
       background: var(--forest-900); color: var(--brass-400);
     }
     .s-title {
       margin: 0;
-      font-size: clamp(1.32rem, 2.05vw, 1.85rem);
+      font-size: clamp(1.5rem, 2.35vw, 2.1rem);
       font-weight: 700;
       letter-spacing: -0.02em;
-      line-height: 1.2;
+      line-height: 1.22;
       color: var(--forest-950);
     }
     .s-assertion {
-      margin: 5px 0 0;
-      font-size: 13.5px;
+      margin: 6px 0 0;
+      font-size: 15.5px;
       color: var(--ink-sec);
-      max-width: 960px;
+      max-width: 980px;
+      line-height: 1.5;
     }
 
     .s-body {
-      padding: 18px 26px 16px;
+      padding: 20px 26px 18px;
       flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 15px;
+      font-size: 14.5px;
     }
 
     .s-foot {
       margin-top: auto;
-      padding: 9px 26px;
+      padding: 10px 26px;
       background: var(--surface-alt);
       border-top: 1px solid var(--line);
       display: flex; align-items: center; justify-content: space-between; gap: 14px;
       flex-wrap: wrap;
-      font-size: 11px;
+      font-size: 12.5px;
       color: var(--ink-muted);
     }
     .s-foot-sources {
@@ -293,33 +338,33 @@
       background: rgba(255,255,255,0.09);
       border: 1px solid rgba(255,255,255,0.18);
       border-radius: 999px;
-      padding: 5px 13px;
-      font-size: 12px; font-weight: 600; color: var(--brass-400);
+      padding: 6px 14px;
+      font-size: 13.5px; font-weight: 600; color: var(--brass-400);
       margin-bottom: 18px;
     }
     .cover-title {
       margin: 0 0 14px;
-      font-size: clamp(2rem, 3.6vw, 3.05rem);
+      font-size: clamp(2.15rem, 3.8vw, 3.25rem);
       font-weight: 700;
-      line-height: 1.1;
+      line-height: 1.12;
       letter-spacing: -0.025em;
       color: var(--white);
     }
     .cover-sub {
       margin: 0 0 26px;
-      font-size: 16px;
-      color: rgba(255,255,255,0.82);
-      max-width: 600px;
-      line-height: 1.5;
+      font-size: 18px;
+      color: rgba(255,255,255,0.84);
+      max-width: 620px;
+      line-height: 1.55;
     }
     .cover-meta-grid {
       display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
       border-top: 1px solid rgba(255,255,255,0.16);
       padding-top: 18px;
-      max-width: 660px;
+      max-width: 680px;
     }
-    .cm-label { font-size: 11px; color: rgba(255,255,255,0.62); display: block; margin-bottom: 3px; }
-    .cm-val { font-size: 13px; font-weight: 600; color: var(--white); }
+    .cm-label { font-size: 12.5px; color: rgba(255,255,255,0.66); display: block; margin-bottom: 3px; }
+    .cm-val { font-size: 15px; font-weight: 600; color: var(--white); }
     .cover-graphic {
       background: rgba(255,255,255,0.04);
       border: 1px solid rgba(255,255,255,0.12);
@@ -327,10 +372,10 @@
       padding: 18px;
     }
     .cover-footer {
-      padding: 12px 44px;
+      padding: 13px 44px;
       border-top: 1px solid rgba(255,255,255,0.12);
       display: flex; justify-content: space-between; align-items: center;
-      font-size: 11.5px; color: rgba(255,255,255,0.68);
+      font-size: 13px; color: rgba(255,255,255,0.72);
       gap: 12px; flex-wrap: wrap;
     }
 
@@ -338,8 +383,8 @@
     .tag-row { display: inline-flex; gap: 5px; flex-wrap: wrap; }
     .etag {
       display: inline-flex; align-items: center;
-      font-size: 10.5px; font-weight: 700;
-      padding: 2px 8px; border-radius: 999px;
+      font-size: 12px; font-weight: 700;
+      padding: 3px 9px; border-radius: 999px;
       border: 1px solid transparent;
       white-space: nowrap;
     }
@@ -353,8 +398,8 @@
     .etag.risk   { background: var(--st-risk-bg);  color: var(--st-risk-tx);  border-color: var(--st-risk-bd); }
 
     .st {
-      display: inline-block; font-size: 10.5px; font-weight: 700;
-      padding: 2px 7px; border-radius: 5px; white-space: nowrap;
+      display: inline-block; font-size: 12px; font-weight: 700;
+      padding: 2.5px 8px; border-radius: 5px; white-space: nowrap;
       border: 1px solid transparent;
     }
     .st.avail { background: var(--st-avail-bg); color: var(--st-avail-tx); border-color: var(--st-avail-bd); }
@@ -396,18 +441,18 @@
     .panel.accent-left-brass { border-left: 4px solid var(--brass-500); }
 
     .p-title {
-      font-size: 12.5px; font-weight: 700; color: var(--forest-900);
-      margin: 0 0 8px;
+      font-size: 14.5px; font-weight: 700; color: var(--forest-900);
+      margin: 0 0 9px;
       display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
     }
     .muted { color: var(--ink-muted); }
-    .small { font-size: 11.5px; }
+    .small { font-size: 13.5px; }
 
     .callout {
-      padding: 10px 14px;
+      padding: 12px 16px;
       border-radius: var(--radius-sm);
-      font-size: 12.5px;
-      line-height: 1.45;
+      font-size: 14.5px;
+      line-height: 1.52;
       border: 1px solid var(--line);
       background: var(--palm-050);
       border-left: 4px solid var(--palm-600);
@@ -418,12 +463,13 @@
 
     /* Lists */
     .b-list {
-      margin: 0; padding-left: 17px;
-      display: flex; flex-direction: column; gap: 5px;
-      font-size: 12.5px; color: var(--ink-sec);
+      margin: 0; padding-left: 19px;
+      display: flex; flex-direction: column; gap: 7px;
+      font-size: 14.5px; color: var(--ink-sec);
+      line-height: 1.5;
     }
     .b-list strong { color: var(--ink); }
-    .panel.forest .b-list { color: rgba(255,255,255,0.86); }
+    .panel.forest .b-list { color: rgba(255,255,255,0.88); }
     .panel.forest .b-list strong { color: var(--white); }
 
     /* Stat strips */
@@ -432,35 +478,36 @@
     }
     .stat-box {
       background: var(--white); border: 1px solid var(--line);
-      border-radius: var(--radius-sm); padding: 10px 12px;
+      border-radius: var(--radius-sm); padding: 11px 14px;
       border-top: 3px solid var(--forest-800);
     }
     .stat-box.brass { border-top-color: var(--brass-500); }
-    .stat-val { font-size: 18px; font-weight: 700; color: var(--forest-950); font-variant-numeric: tabular-nums; line-height: 1.2; }
-    .stat-lbl { font-size: 11px; color: var(--ink-muted); margin-top: 2px; }
+    .stat-val { font-size: 22px; font-weight: 700; color: var(--forest-950); font-variant-numeric: tabular-nums; line-height: 1.2; }
+    .stat-lbl { font-size: 13px; color: var(--ink-muted); margin-top: 3px; }
 
     /* Tables */
     .tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--white); }
     table.tbl {
-      width: 100%; border-collapse: collapse; font-size: 11.7px;
+      width: 100%; border-collapse: collapse; font-size: 13.8px;
     }
-    table.tbl.dense { font-size: 10.7px; }
-    table.tbl.dense th, table.tbl.dense td { padding: 5.5px 7px; }
+    table.tbl.dense { font-size: 12.5px; }
+    table.tbl.dense th, table.tbl.dense td { padding: 6.5px 8px; }
     table.tbl th {
       background: var(--forest-900);
       color: var(--white);
       text-align: left;
-      padding: 7.5px 9px;
+      padding: 8.5px 10px;
       font-weight: 600;
-      font-size: 11px;
+      font-size: 13px;
       border-bottom: 1px solid var(--forest-800);
       vertical-align: bottom;
     }
     table.tbl td {
-      padding: 6.5px 9px;
+      padding: 8px 10px;
       border-bottom: 1px solid #e4eae6;
       vertical-align: top;
       color: var(--ink-sec);
+      line-height: 1.45;
     }
     table.tbl tr:nth-child(even) td { background: #f9fbf9; }
     table.tbl tr:last-child td { border-bottom: none; }
@@ -475,8 +522,8 @@
       border: 1px solid var(--line-strong);
       color: var(--ink-sec);
       border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 11px; font-weight: 600;
+      padding: 5px 12px;
+      font-size: 12.5px; font-weight: 600;
       cursor: pointer; font-family: inherit;
     }
     .fchip:hover { border-color: var(--palm-600); color: var(--forest-900); }
@@ -492,51 +539,51 @@
       background: var(--white); border: 1px solid var(--line);
       border-top: 3px solid var(--palm-600);
       border-radius: var(--radius-sm);
-      padding: 9px 10px;
-      font-size: 11.5px;
+      padding: 10px 12px;
+      font-size: 13.5px;
       min-width: 0;
     }
-    .flow-step strong { display: block; font-size: 12px; color: var(--forest-950); margin-bottom: 2px; }
-    .flow-arrow { display: grid; place-items: center; color: var(--palm-600); font-weight: 700; font-size: 14px; flex-shrink: 0; }
+    .flow-step strong { display: block; font-size: 14px; color: var(--forest-950); margin-bottom: 3px; }
+    .flow-arrow { display: grid; place-items: center; color: var(--palm-600); font-weight: 700; font-size: 16px; flex-shrink: 0; }
 
     /* Key-value lines */
     .kv-item {
       display: flex; gap: 10px; align-items: flex-start;
-      padding: 7px 10px;
+      padding: 8px 11px;
       background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-sm);
-      font-size: 12px;
+      font-size: 14px;
     }
     .kv-dot {
       width: 8px; height: 8px; border-radius: 50%; background: var(--palm-600);
-      margin-top: 5px; flex-shrink: 0;
+      margin-top: 6px; flex-shrink: 0;
     }
     .kv-dot.brass { background: var(--brass-500); }
     .kv-dot.gray { background: #7b8a93; }
 
     /* Numbered executive cards (only for true sequences / Q1-Q8) */
-    .q-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    .q-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     .q-card {
       background: var(--surface-alt); border: 1px solid var(--line);
-      border-radius: var(--radius-sm); padding: 9px 12px;
+      border-radius: var(--radius-sm); padding: 11px 13px;
       display: flex; gap: 10px; align-items: flex-start;
     }
     .q-badge {
-      font-size: 11px; font-weight: 800; color: var(--brass-400); background: var(--forest-900);
-      border-radius: 5px; padding: 2px 6px; flex-shrink: 0; margin-top: 1px;
+      font-size: 12.5px; font-weight: 800; color: var(--brass-400); background: var(--forest-900);
+      border-radius: 5px; padding: 2px 7px; flex-shrink: 0; margin-top: 1px;
       font-variant-numeric: tabular-nums;
     }
-    .q-card h4 { margin: 0 0 2px; font-size: 12px; color: var(--forest-950); }
-    .q-card p { margin: 0; font-size: 11.5px; color: var(--ink-sec); line-height: 1.4; }
+    .q-card h4 { margin: 0 0 3px; font-size: 14px; color: var(--forest-950); }
+    .q-card p { margin: 0; font-size: 13.5px; color: var(--ink-sec); line-height: 1.45; }
 
     /* Decision Cards */
-    .dec-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px; }
+    .dec-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
     .dec-card {
       background: var(--white); border: 1px solid var(--line); border-top: 4px solid var(--brass-500);
-      border-radius: var(--radius-sm); padding: 12px 13px;
+      border-radius: var(--radius-sm); padding: 13px 15px;
     }
-    .dec-card h4 { margin: 0 0 5px; font-size: 12.5px; color: var(--forest-950); }
-    .dec-card p { margin: 0 0 6px; font-size: 11.5px; color: var(--ink-sec); }
-    .dec-opt { font-size: 11px; background: var(--palm-050); border: 1px solid #cce3d7; padding: 5px 8px; border-radius: 5px; color: var(--forest-900); }
+    .dec-card h4 { margin: 0 0 6px; font-size: 14.5px; color: var(--forest-950); }
+    .dec-card p { margin: 0 0 8px; font-size: 13.5px; color: var(--ink-sec); }
+    .dec-opt { font-size: 13px; background: var(--palm-050); border: 1px solid #cce3d7; padding: 6px 9px; border-radius: 5px; color: var(--forest-900); }
 
     /* SVG wrapper */
     .svg-box {
@@ -562,7 +609,7 @@
       .topbar { padding: 0 10px; height: auto; min-height: 54px; flex-wrap: wrap; padding-top: 6px; padding-bottom: 8px; }
       .controls { width: 100%; justify-content: space-between; flex-wrap: wrap; }
       .s-head, .s-body, .s-foot { padding-left: 14px; padding-right: 14px; }
-      .btn-lbl-hide { display: none; }
+      .btn-lbl-hide, .nav-sep { display: none; }
     }
 
     /* ================= DOCUMENT MODE (A4 PORTRAIT REPORT) ================= */
@@ -570,14 +617,8 @@
 
     body.doc-mode { background: #e3e9e5; }
     body.doc-mode .step-only,
-    body.doc-mode #btn-view,
     body.doc-mode #btn-fs,
     body.doc-mode #counter { display: none !important; }
-    body.doc-mode #btn-doc {
-      background: var(--brass-500);
-      border-color: var(--brass-500);
-      color: var(--forest-950);
-    }
     body.doc-mode .progress-rail { display: none; }
 
     body.doc-mode .deck {
@@ -589,8 +630,8 @@
     body.doc-mode .doc-banner {
       display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
       background: var(--forest-900); color: var(--white);
-      border-radius: 10px; padding: 10px 16px; margin-bottom: 18px;
-      box-shadow: var(--shadow-sm); font-size: 12px;
+      border-radius: 10px; padding: 11px 16px; margin-bottom: 18px;
+      box-shadow: var(--shadow-sm); font-size: 13.5px;
     }
     body.doc-mode .doc-banner strong { color: var(--brass-400); }
     body.doc-mode .doc-banner-actions { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -615,32 +656,32 @@
       border-bottom: 5px solid var(--brass-500);
     }
     .doc-cover-kicker {
-      display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.04em;
+      display: inline-block; font-size: 12.5px; font-weight: 700; letter-spacing: 0.04em;
       color: var(--brass-400); background: rgba(255,255,255,0.08);
       border: 1px solid rgba(255,255,255,0.18); border-radius: 999px;
       padding: 5px 14px; margin-bottom: 22px;
     }
     .doc-cover-title {
-      margin: 0 0 16px; font-size: 34px; line-height: 1.15; font-weight: 700;
+      margin: 0 0 16px; font-size: 36px; line-height: 1.15; font-weight: 700;
       letter-spacing: -0.02em; color: var(--white);
     }
     .doc-cover-sub {
-      margin: 0; font-size: 15px; line-height: 1.55; color: rgba(255,255,255,0.84);
+      margin: 0; font-size: 17px; line-height: 1.55; color: rgba(255,255,255,0.86);
       max-width: 640px;
     }
     .doc-cover-body { padding: 36px 50px; flex: 1; display: flex; flex-direction: column; gap: 24px; }
-    .doc-meta-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    .doc-meta-table { width: 100%; border-collapse: collapse; font-size: 14px; }
     .doc-meta-table td { padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
     .doc-meta-table td:first-child { width: 32%; font-weight: 700; color: var(--forest-900); background: var(--surface-alt); }
     .doc-exec-box {
       background: var(--palm-050); border: 1px solid #c6ddd0; border-left: 4px solid var(--palm-600);
       border-radius: 8px; padding: 16px 20px;
     }
-    .doc-exec-box h3 { margin: 0 0 8px; font-size: 13px; color: var(--forest-950); }
-    .doc-exec-box ul { margin: 0; padding-left: 18px; font-size: 12.5px; color: var(--ink-sec); display: flex; flex-direction: column; gap: 6px; }
+    .doc-exec-box h3 { margin: 0 0 8px; font-size: 15px; color: var(--forest-950); }
+    .doc-exec-box ul { margin: 0; padding-left: 19px; font-size: 14px; color: var(--ink-sec); display: flex; flex-direction: column; gap: 7px; }
     .doc-cover-foot {
       padding: 16px 50px; background: var(--surface-alt); border-top: 1px solid var(--line);
-      display: flex; justify-content: space-between; font-size: 11px; color: var(--ink-muted); gap: 12px; flex-wrap: wrap;
+      display: flex; justify-content: space-between; font-size: 12.5px; color: var(--ink-muted); gap: 12px; flex-wrap: wrap;
     }
 
     /* Dedicated A4 Document TOC Page */
@@ -660,23 +701,23 @@
       padding-bottom: 10px; margin-bottom: 18px;
       display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
     }
-    .doc-toc-head h2 { margin: 0; font-size: 20px; color: var(--forest-950); }
-    .doc-toc-head span { font-size: 11.5px; color: var(--ink-muted); }
-    .doc-toc-grid { display: flex; flex-direction: column; gap: 4px; }
+    .doc-toc-head h2 { margin: 0; font-size: 22px; color: var(--forest-950); }
+    .doc-toc-head span { font-size: 13px; color: var(--ink-muted); }
+    .doc-toc-grid { display: flex; flex-direction: column; gap: 5px; }
     .doc-toc-group {
-      margin-top: 10px; margin-bottom: 3px;
-      font-size: 10.5px; font-weight: 700; color: var(--palm-600);
-      border-bottom: 1px solid var(--line); padding-bottom: 2px;
+      margin-top: 12px; margin-bottom: 4px;
+      font-size: 12px; font-weight: 700; color: var(--palm-600);
+      border-bottom: 1px solid var(--line); padding-bottom: 3px;
     }
     .doc-toc-row {
       display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
-      padding: 3.5px 4px; font-size: 12px; color: var(--ink);
+      padding: 4.5px 4px; font-size: 14px; color: var(--ink);
       border-bottom: 1px dotted #dfe6e2; text-decoration: none;
     }
     .doc-toc-row:hover { background: var(--palm-050); border-bottom-style: solid; }
     .doc-toc-row-left { display: flex; gap: 10px; align-items: baseline; }
-    .doc-toc-num { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--forest-800); min-width: 24px; font-size: 11.5px; }
-    .doc-toc-tag { font-size: 10px; color: var(--ink-muted); white-space: nowrap; }
+    .doc-toc-num { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--forest-800); min-width: 26px; font-size: 13px; }
+    .doc-toc-tag { font-size: 11.5px; color: var(--ink-muted); white-space: nowrap; }
 
     /* Hide Slide 01 cover in doc-mode (replaced by A4 doc cover) */
     body.doc-mode .slide.cover { display: none !important; }
@@ -703,11 +744,11 @@
       page-break-after: avoid;
     }
     body.doc-mode .s-head::before { width: 4px; background: var(--brass-500); }
-    body.doc-mode .s-title { font-size: 18px; line-height: 1.25; }
-    body.doc-mode .s-assertion { font-size: 12.2px; color: var(--ink-sec); margin-top: 5px; }
-    body.doc-mode .s-body { padding: 16px 30px 14px; gap: 12px; }
+    body.doc-mode .s-title { font-size: 21px; line-height: 1.25; }
+    body.doc-mode .s-assertion { font-size: 14.5px; color: var(--ink-sec); margin-top: 6px; }
+    body.doc-mode .s-body { padding: 18px 30px 16px; gap: 13px; }
     body.doc-mode .s-foot {
-      padding: 8px 30px; font-size: 10px; background: var(--surface-alt);
+      padding: 9px 30px; font-size: 12px; background: var(--surface-alt);
       border-top: 1px solid var(--line);
       break-inside: avoid;
     }
@@ -720,23 +761,23 @@
     body.doc-mode .q-grid { grid-template-columns: 1fr; gap: 10px; }
     body.doc-mode .grid-4,
     body.doc-mode .stat-row,
-    body.doc-mode .dec-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    body.doc-mode .dec-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     body.doc-mode .grid-2 { grid-template-columns: 1fr 1fr; gap: 10px; }
     body.doc-mode .flow-strip {
       display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px;
     }
     body.doc-mode .flow-arrow { display: none; }
-    body.doc-mode .flow-step { font-size: 10.5px; padding: 7px 8px; }
-    body.doc-mode .flow-step strong { font-size: 11px; }
+    body.doc-mode .flow-step { font-size: 12.2px; padding: 8px 9px; }
+    body.doc-mode .flow-step strong { font-size: 12.8px; }
 
     /* Always show all table rows & hide interactive filters in doc-mode */
     body.doc-mode .filter-bar { display: none !important; }
     body.doc-mode .row-hidden { display: table-row !important; }
     body.doc-mode .tbl-wrap { overflow-x: visible; border-color: #c8d3cd; }
-    body.doc-mode table.tbl { font-size: 10.6px; width: 100%; }
-    body.doc-mode table.tbl th, body.doc-mode table.tbl td { padding: 5.5px 7px; overflow-wrap: break-word; }
-    body.doc-mode table.tbl.dense { font-size: 9.8px; }
-    body.doc-mode table.tbl.dense th, body.doc-mode table.tbl.dense td { padding: 4.5px 6px; }
+    body.doc-mode table.tbl { font-size: 12.8px; width: 100%; }
+    body.doc-mode table.tbl th, body.doc-mode table.tbl td { padding: 6.5px 8px; overflow-wrap: break-word; }
+    body.doc-mode table.tbl.dense { font-size: 11.8px; }
+    body.doc-mode table.tbl.dense th, body.doc-mode table.tbl.dense td { padding: 5.5px 6.5px; }
     body.doc-mode thead { display: table-header-group; }
     body.doc-mode tr, body.doc-mode .panel, body.doc-mode .callout,
     body.doc-mode .stat-row, body.doc-mode .svg-box, body.doc-mode .q-card,
@@ -746,7 +787,7 @@
     }
     body.doc-mode .svg-box { overflow: visible; padding: 8px; }
     body.doc-mode .doc-end-note {
-      display: block; text-align: center; font-size: 11px; color: var(--ink-muted);
+      display: block; text-align: center; font-size: 12.5px; color: var(--ink-muted);
       padding: 16px 0 6px; border-top: 1px solid var(--line-strong); margin-top: 10px;
     }
     body.doc-mode .doc-page-break-before {
@@ -809,19 +850,19 @@
       }
       body.doc-mode .slide:last-of-type { border-bottom: none !important; }
       body.doc-mode .s-head { padding: 3mm 2mm 2.5mm !important; }
-      body.doc-mode .s-title { font-size: 14pt !important; }
-      body.doc-mode .s-assertion { font-size: 9pt !important; }
+      body.doc-mode .s-title { font-size: 15.5pt !important; }
+      body.doc-mode .s-assertion { font-size: 10pt !important; }
       body.doc-mode .s-body { padding: 3.5mm 2mm 3mm !important; gap: 3mm !important; }
-      body.doc-mode .s-foot { padding: 2mm 2mm !important; font-size: 7.5pt !important; background: transparent !important; }
-      body.doc-mode table.tbl { font-size: 8pt !important; table-layout: auto !important; }
-      body.doc-mode table.tbl th, body.doc-mode table.tbl td { padding: 3pt 4pt !important; line-height: 1.28 !important; overflow-wrap: break-word !important; }
-      body.doc-mode table.tbl.dense { font-size: 7.1pt !important; }
-      body.doc-mode table.tbl.dense th, body.doc-mode table.tbl.dense td { padding: 2.5pt 3pt !important; overflow-wrap: anywhere !important; }
-      body.doc-mode .b-list, body.doc-mode .callout, body.doc-mode .kv-item, body.doc-mode .panel p { font-size: 8.4pt !important; line-height: 1.4 !important; }
-      body.doc-mode .st, body.doc-mode .etag { font-size: 7pt !important; padding: 1pt 4.5pt !important; }
-      body.doc-mode .panel { padding: 7pt 9pt !important; }
-      body.doc-mode .stat-val { font-size: 12pt !important; }
-      body.doc-mode .doc-end-note { font-size: 8pt !important; }
+      body.doc-mode .s-foot { padding: 2mm 2mm !important; font-size: 8.5pt !important; background: transparent !important; }
+      body.doc-mode table.tbl { font-size: 9pt !important; table-layout: auto !important; }
+      body.doc-mode table.tbl th, body.doc-mode table.tbl td { padding: 3.5pt 4.5pt !important; line-height: 1.32 !important; overflow-wrap: break-word !important; }
+      body.doc-mode table.tbl.dense { font-size: 8pt !important; }
+      body.doc-mode table.tbl.dense th, body.doc-mode table.tbl.dense td { padding: 3pt 3.5pt !important; overflow-wrap: anywhere !important; }
+      body.doc-mode .b-list, body.doc-mode .callout, body.doc-mode .kv-item, body.doc-mode .panel p { font-size: 9.5pt !important; line-height: 1.44 !important; }
+      body.doc-mode .st, body.doc-mode .etag { font-size: 8pt !important; padding: 1.5pt 5pt !important; }
+      body.doc-mode .panel { padding: 8pt 10pt !important; }
+      body.doc-mode .stat-val { font-size: 13.5pt !important; }
+      body.doc-mode .doc-end-note { font-size: 9pt !important; }
     }
   </style>
   <style id="dynamic-page-style">@media print { @page { size: A4 landscape; margin: 8mm; } }</style>
@@ -839,8 +880,13 @@
     </div>
     <nav class="controls" aria-label="Navigasi presentasi">
       <button type="button" class="btn" id="btn-toc" title="Daftar Slide (M)">☰ <span class="btn-lbl-hide">Daftar Isi</span></button>
-      <button type="button" class="btn" id="btn-doc" title="Mode Dokumen A4 Portrait untuk Cetak PDF (D)">▤ <span class="btn-lbl-hide">Mode Dokumen</span></button>
-      <button type="button" class="btn" id="btn-view" title="Tampilkan Semua Slide (V)">⊞ <span class="btn-lbl-hide">Semua Slide</span></button>
+      <span class="nav-sep" aria-hidden="true"></span>
+      <div class="mode-switch" role="group" aria-label="Mode Tampilan">
+        <button type="button" class="mode-btn active" id="mode-slide" data-mode="slide" aria-pressed="true" title="Mode Presentasi Slide (S)">▣ <span class="btn-lbl-hide">Slide</span></button>
+        <button type="button" class="mode-btn" id="mode-all" data-mode="all" aria-pressed="false" title="Tampilkan Semua Slide (V)">⊞ <span class="btn-lbl-hide">Semua</span></button>
+        <button type="button" class="mode-btn" id="mode-doc" data-mode="doc" aria-pressed="false" title="Mode Dokumen A4 Portrait untuk Cetak PDF (D)">▤ <span class="btn-lbl-hide">Dokumen</span></button>
+      </div>
+      <span class="nav-sep" aria-hidden="true"></span>
       <button type="button" class="btn" id="btn-fs" title="Mode Layar Penuh (F)">⛶ <span class="btn-lbl-hide">Fullscreen</span></button>
       <button type="button" class="btn" id="btn-print" title="Cetak / Simpan sebagai PDF">⎙ <span class="btn-lbl-hide">PDF</span></button>
       <button type="button" class="counter-btn" id="counter" title="Klik untuk memilih slide">01 / 24</button>
@@ -885,7 +931,7 @@
           <tbody>
             <tr><td>Perusahaan / Penerima</td><td>Manajemen PT Satunol MikroSistem</td></tr>
             <tr><td>Merek Produk Dievaluasi</td><td><strong>TOHO</strong> (Proprietary Industrial IoT Brand)</td></tr>
-            <tr><td>Dokumen Baseline Acuan</td><td>TOHO Product Strategy &amp; Implementation Work Plan (<code>index.html</code>, 21 Slide)</td></tr>
+            <tr><td>Dokumen Baseline Acuan</td><td>TOHO Product Strategy &amp; Implementation Work Plan (<code>TOHO_Product_Strategy_Workplan.html</code>, 21 Slide)</td></tr>
             <tr><td>Subjek Riset Kompetitif</td><td>SawitPRO — PT Digital Sawit Pro (<code>sawitpro.id</code>, <code>iot.sawitpro.com</code>, Google Play)</td></tr>
             <tr><td>Tanggal Akses Riset Publik</td><td>23 Desember 2026</td></tr>
             <tr><td>Disiplin Verifikasi</td><td>Memisahkan Fakta Publik, Klaim Pemasaran, Observasi, Baseline TOHO, Inferensi Strategis, Belum Terverifikasi &amp; Rekomendasi</td></tr>
@@ -1001,7 +1047,7 @@
               <div class="kv-item" style="padding:5.5px 9px;"><span class="etag public">Fakta Publik</span><span class="small">Tercantum eksplisit di situs resmi, Google Play, atau profil legal.</span></div>
               <div class="kv-item" style="padding:5.5px 9px;"><span class="etag claim">Klaim Pemasaran</span><span class="small">Angka/manfaat yang diklaim vendor, <strong>belum</strong> terverifikasi independen.</span></div>
               <div class="kv-item" style="padding:5.5px 9px;"><span class="etag obs">Observasi</span><span class="small">Pola/analisis objektif dari struktur produk dan industri sawit.</span></div>
-              <div class="kv-item" style="padding:5.5px 9px;"><span class="etag base">Baseline TOHO</span><span class="small">Diambil langsung dari dokumen strategi <code>index.html</code>.</span></div>
+              <div class="kv-item" style="padding:5.5px 9px;"><span class="etag base">Baseline TOHO</span><span class="small">Diambil langsung dari dokumen strategi <code>TOHO_Product_Strategy_Workplan.html</code>.</span></div>
               <div class="kv-item" style="padding:5.5px 9px;"><span class="etag infer">Inferensi Strategis</span><span class="small">Kesimpulan analitis dari perbandingan bukti yang ada.</span></div>
               <div class="kv-item" style="padding:5.5px 9px;"><span class="etag unver">Belum Terverifikasi</span><span class="small">Data/spesifikasi tidak ditemukan secara publik (bukan berarti tidak ada).</span></div>
               <div class="kv-item" style="padding:5.5px 9px;"><span class="etag rec">Rekomendasi</span><span class="small">Usulan tindakan berbasis bukti untuk keputusan manajemen.</span></div>
@@ -1013,7 +1059,7 @@
         </div>
       </div>
       <div class="s-foot">
-        <div class="s-foot-sources"><strong>Baseline:</strong> index.html (TOHO Strategy, 21 Slide) · <strong>Sumber Riset:</strong> sawitpro.id, iot.sawitpro.com, Google Play PT Digital Sawit Pro</div>
+        <div class="s-foot-sources"><strong>Baseline:</strong> TOHO_Product_Strategy_Workplan.html (TOHO Strategy, 21 Slide) · <strong>Sumber Riset:</strong> sawitpro.id, iot.sawitpro.com, Google Play PT Digital Sawit Pro</div>
         <span>Akses: 23 Des 2026</span>
       </div>
     </section>
@@ -1073,7 +1119,7 @@
         </div>
       </div>
       <div class="s-foot">
-        <div class="s-foot-sources"><strong>Sumber:</strong> Baseline internal <code>index.html</code> (Slide 02–03, 06–11, 14–21) merujuk pada <code>toho-gps.com</code></div>
+        <div class="s-foot-sources"><strong>Sumber:</strong> Baseline internal <code>TOHO_Product_Strategy_Workplan.html</code> (Slide 02–03, 06–11, 14–21) merujuk pada <code>toho-gps.com</code></div>
         <span>Baseline Tidak Diubah Tanpa Bukti Riset</span>
       </div>
     </section>
@@ -1511,7 +1557,7 @@
         </div>
       </div>
       <div class="s-foot">
-        <div class="s-foot-sources"><strong>Sumber:</strong> sawitpro.id, iot.sawitpro.com, Google Play PT Digital Sawit Pro vs TOHO Baseline <code>index.html</code></div>
+        <div class="s-foot-sources"><strong>Sumber:</strong> sawitpro.id, iot.sawitpro.com, Google Play PT Digital Sawit Pro vs TOHO Baseline <code>TOHO_Product_Strategy_Workplan.html</code></div>
         <span>Akses: 23 Des 2026</span>
       </div>
     </section>
@@ -1587,7 +1633,7 @@
         </div>
       </div>
       <div class="s-foot">
-        <div class="s-foot-sources"><strong>Dasar Analisis:</strong> Perbandingan fitur publik SawitPRO vs baseline TOHO (<code>index.html</code> Slide 07, 10–13)</div>
+        <div class="s-foot-sources"><strong>Dasar Analisis:</strong> Perbandingan fitur publik SawitPRO vs baseline TOHO (<code>TOHO_Product_Strategy_Workplan.html</code> Slide 07, 10–13)</div>
         <span>Inferensi Strategis Berbasis Bukti</span>
       </div>
     </section>
@@ -1723,7 +1769,7 @@
         </div>
       </div>
       <div class="s-foot">
-        <div class="s-foot-sources"><strong>Sumber:</strong> Baseline kapabilitas R&amp;D Satunol (<code>index.html</code> Slide 02–04, 12–13) vs temuan publik SawitPRO</div>
+        <div class="s-foot-sources"><strong>Sumber:</strong> Baseline kapabilitas R&amp;D Satunol (<code>TOHO_Product_Strategy_Workplan.html</code> Slide 02–04, 12–13) vs temuan publik SawitPRO</div>
         <span>Evaluasi Teknis Internal</span>
       </div>
     </section>
@@ -1921,7 +1967,7 @@
         </div>
       </div>
       <div class="s-foot">
-        <div class="s-foot-sources"><strong>Dasar Arsitektur:</strong> Mengembangkan fondasi <code>index.html</code> (Slide 02, 12–13) — <em>buffer 7–30 hari</em> [Perlu Konfirmasi Spesifikasi Hardware Satunol]</div>
+        <div class="s-foot-sources"><strong>Dasar Arsitektur:</strong> Mengembangkan fondasi <code>TOHO_Product_Strategy_Workplan.html</code> (Slide 02, 12–13) — <em>buffer 7–30 hari</em> [Perlu Konfirmasi Spesifikasi Hardware Satunol]</div>
         <span>Arsitektur Referensi v1</span>
       </div>
     </section>
@@ -1969,7 +2015,7 @@
         </div>
       </div>
       <div class="s-foot">
-        <div class="s-foot-sources"><strong>Sumber:</strong> Pengembangan dari Baseline Kebun Lae (<code>index.html</code> Slide 14–15, 6 peran wawancara) · Benchmark proses SawitPRO</div>
+        <div class="s-foot-sources"><strong>Sumber:</strong> Pengembangan dari Baseline Kebun Lae (<code>TOHO_Product_Strategy_Workplan.html</code> Slide 14–15, 6 peran wawancara) · Benchmark proses SawitPRO</div>
         <span>Durasi Survei Est.: 3–5 Hari Lapangan</span>
       </div>
     </section>
@@ -2066,7 +2112,7 @@
         <p class="small muted" style="margin:0;">*Catatan skala: Untuk <em>Persaingan, Biaya Dev, dan Kompleksitas Pasang</em>, nilai lebih tinggi berarti <strong>lebih menguntungkan</strong> (persaingan lebih rendah / biaya lebih hemat / pasang lebih mudah). Skor adalah evaluasi analitis awal, bukan angka pasar absolut.</p>
       </div>
       <div class="s-foot">
-        <div class="s-foot-sources"><strong>Sumber:</strong> Sintesis baseline <code>index.html</code> (Slide 11) + hasil analisis kompetitif SawitPRO (Slide 10–13)</div>
+        <div class="s-foot-sources"><strong>Sumber:</strong> Sintesis baseline <code>TOHO_Product_Strategy_Workplan.html</code> (Slide 11) + hasil analisis kompetitif SawitPRO (Slide 10–13)</div>
         <span>10 Kriteria Evaluasi</span>
       </div>
     </section>
@@ -2114,7 +2160,7 @@
         </div>
       </div>
       <div class="s-foot">
-        <div class="s-foot-sources"><strong>Sumber:</strong> Revisi dari Baseline Work Plan <code>index.html</code> (Slide 17–18) — Timeline indikatif pasca konfirmasi kapasitas tim</div>
+        <div class="s-foot-sources"><strong>Sumber:</strong> Revisi dari Baseline Work Plan <code>TOHO_Product_Strategy_Workplan.html</code> (Slide 17–18) — Timeline indikatif pasca konfirmasi kapasitas tim</div>
         <span>8 Workstream Terpadu</span>
       </div>
     </section>
@@ -2216,7 +2262,7 @@
         </div>
       </div>
       <div class="s-foot">
-        <div class="s-foot-sources"><strong>Sumber:</strong> Diselaraskan dengan Stage-Gated Roadmap <code>index.html</code> (Slide 19) · <em>Estimasi durasi bergantung kapasitas tim aktif</em></div>
+        <div class="s-foot-sources"><strong>Sumber:</strong> Diselaraskan dengan Stage-Gated Roadmap <code>TOHO_Product_Strategy_Workplan.html</code> (Slide 19) · <em>Estimasi durasi bergantung kapasitas tim aktif</em></div>
         <span>Gerbang Keputusan Ketat</span>
       </div>
     </section>
@@ -2284,7 +2330,7 @@
         </div>
       </div>
       <div class="s-foot">
-        <div class="s-foot-sources"><strong>Sumber:</strong> Sintesis risiko baseline <code>index.html</code> (Slide 21) + risiko kompetitif SawitPRO</div>
+        <div class="s-foot-sources"><strong>Sumber:</strong> Sintesis risiko baseline <code>TOHO_Product_Strategy_Workplan.html</code> (Slide 21) + risiko kompetitif SawitPRO</div>
         <span>Manajemen Risiko Strategis</span>
       </div>
     </section>
@@ -2412,7 +2458,7 @@
         </div>
       </div>
       <div class="s-foot">
-        <div class="s-foot-sources"><strong>Terkait:</strong> 7 Pertanyaan Klarifikasi Internal pada <code>index.html</code> (Slide 21)</div>
+        <div class="s-foot-sources"><strong>Terkait:</strong> 7 Pertanyaan Klarifikasi Internal pada <code>TOHO_Product_Strategy_Workplan.html</code> (Slide 21)</div>
         <span>Checklist Pasca Presentasi</span>
       </div>
     </section>
@@ -2449,7 +2495,7 @@
               <tr><td><strong>Google Play: PT Digital Sawit Pro</strong></td><td><a href="https://play.google.com/store/apps/developer?id=PT+Digital+Sawit+Pro" target="_blank" rel="noopener">play.google.com (PT Digital Sawit Pro)</a></td><td>23 Des 2026</td><td>PetaniPRO, TimPRO, AgenPRO, SupirPRO, KUDPRO, DutaPRO</td><td><span class="etag public">Fakta Publik</span></td></tr>
               <tr><td><strong>Profil Legal &amp; Akademik</strong></td><td><a href="https://companieshouse.id/" target="_blank" rel="noopener">companieshouse.id</a> · <a href="https://ulb.ac.id/" target="_blank" rel="noopener">ulb.ac.id</a></td><td>23 Des 2026</td><td>Pendirian Des 2022; kepemimpinan Petra Barus</td><td><span class="etag public">Fakta Publik</span></td></tr>
               <tr><td><strong>Tracxn Company Listing</strong></td><td><a href="https://tracxn.com/" target="_blank" rel="noopener">tracxn.com (PT Digital Sawit Pro)</a></td><td>23 Des 2026</td><td>Konfirmasi belum ada pengungkapan Seri A luas</td><td><span class="etag unver">Belum Terverifikasi</span></td></tr>
-              <tr><td><strong>Baseline Strategi TOHO</strong></td><td><a href="index.html">index.html (Folder Lokal Workspace)</a></td><td>23 Des 2026</td><td>21 Slide Strategi &amp; Work Plan TOHO (rujukan toho-gps.com)</td><td><span class="etag base">Baseline TOHO</span></td></tr>
+              <tr><td><strong>Baseline Strategi TOHO</strong></td><td><a href="TOHO_Product_Strategy_Workplan.html">TOHO_Product_Strategy_Workplan.html (Folder Lokal Workspace)</a></td><td>23 Des 2026</td><td>21 Slide Strategi &amp; Work Plan TOHO (rujukan toho-gps.com)</td><td><span class="etag base">Baseline TOHO</span></td></tr>
             </tbody>
           </table>
         </div>
@@ -2485,8 +2531,7 @@
       const progress = document.getElementById('progress');
       const btnPrev = document.getElementById('btn-prev');
       const btnNext = document.getElementById('btn-next');
-      const btnView = document.getElementById('btn-view');
-      const btnDoc = document.getElementById('btn-doc');
+      const modeBtns = Array.from(document.querySelectorAll('.mode-btn'));
       const btnDocPrint = document.getElementById('btn-doc-print');
       const btnDocBack = document.getElementById('btn-doc-back');
       const docTocList = document.getElementById('doc-toc-list');
@@ -2499,6 +2544,7 @@
       const tocList = document.getElementById('toc-list');
 
       let current = 0;
+      let viewMode = 'slide'; // 'slide' | 'all' | 'doc'
 
       const pad = (n) => String(n).padStart(2, '0');
 
@@ -2558,19 +2604,31 @@
           : '@media print { @page { size: A4 landscape; margin: 8mm; } }';
       }
 
-      function setDocMode(enable) {
-        document.body.classList.toggle('doc-mode', enable);
-        if (enable) {
-          document.body.classList.remove('view-all');
-          btnView.innerHTML = '⊞ <span class="btn-lbl-hide">Semua Slide</span>';
-          btnDoc.innerHTML = '▣ <span class="btn-lbl-hide">Mode Slide</span>';
+      function setViewMode(mode, skipHash) {
+        viewMode = mode;
+        document.body.classList.toggle('view-all', mode === 'all');
+        document.body.classList.toggle('doc-mode', mode === 'doc');
+
+        modeBtns.forEach((b) => {
+          const active = b.dataset.mode === mode;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+
+        if (mode === 'doc') {
           btnPrint.innerHTML = '⎙ <span class="btn-lbl-hide">PDF (A4)</span>';
+          btnPrint.title = 'Cetak / Simpan sebagai PDF (A4 Portrait)';
           setPageOrientation('portrait');
           window.scrollTo({ top: 0, behavior: 'auto' });
-          try { history.replaceState(null, '', '#doc'); } catch (_) {}
-        } else {
-          btnDoc.innerHTML = '▤ <span class="btn-lbl-hide">Mode Dokumen</span>';
+          if (!skipHash) { try { history.replaceState(null, '', '#doc'); } catch (_) {} }
+        } else if (mode === 'all') {
           btnPrint.innerHTML = '⎙ <span class="btn-lbl-hide">PDF</span>';
+          btnPrint.title = 'Cetak / Simpan sebagai PDF (A4 Landscape)';
+          setPageOrientation('landscape');
+          if (!skipHash) { try { history.replaceState(null, '', '#all'); } catch (_) {} }
+        } else {
+          btnPrint.innerHTML = '⎙ <span class="btn-lbl-hide">PDF</span>';
+          btnPrint.title = 'Cetak / Simpan sebagai PDF (A4 Landscape)';
           setPageOrientation('landscape');
           goTo(current);
         }
@@ -2606,14 +2664,6 @@
         tocBackdrop.setAttribute('aria-hidden', 'true');
       }
 
-      function toggleViewAll() {
-        const on = document.body.classList.toggle('view-all');
-        btnView.innerHTML = on
-          ? '▢ <span class="btn-lbl-hide">Mode Slide</span>'
-          : '⊞ <span class="btn-lbl-hide">Semua Slide</span>';
-        if (!on) goTo(current);
-      }
-
       function toggleFullscreen() {
         if (!document.fullscreenElement) {
           document.documentElement.requestFullscreen?.().catch(() => {});
@@ -2635,9 +2685,8 @@
       btnToc.addEventListener('click', openToc);
       btnTocClose.addEventListener('click', closeToc);
       tocBackdrop.addEventListener('click', (e) => { if (e.target === tocBackdrop) closeToc(); });
-      btnView.addEventListener('click', toggleViewAll);
-      btnDoc.addEventListener('click', () => setDocMode(!document.body.classList.contains('doc-mode')));
-      if (btnDocBack) btnDocBack.addEventListener('click', () => setDocMode(false));
+      modeBtns.forEach((b) => b.addEventListener('click', () => setViewMode(b.dataset.mode)));
+      if (btnDocBack) btnDocBack.addEventListener('click', () => setViewMode('slide'));
       if (btnDocPrint) btnDocPrint.addEventListener('click', () => window.print());
       btnFs.addEventListener('click', toggleFullscreen);
       btnPrint.addEventListener('click', () => window.print());
@@ -2653,12 +2702,9 @@
         if (tocOpen) return;
 
         if (e.key === 'm' || e.key === 'M') { openToc(); return; }
-        if (e.key === 'd' || e.key === 'D') { setDocMode(!document.body.classList.contains('doc-mode')); return; }
-        if (e.key === 'v' || e.key === 'V') {
-          if (document.body.classList.contains('doc-mode')) setDocMode(false);
-          toggleViewAll();
-          return;
-        }
+        if (e.key === 's' || e.key === 'S') { setViewMode('slide'); return; }
+        if (e.key === 'd' || e.key === 'D') { setViewMode(viewMode === 'doc' ? 'slide' : 'doc'); return; }
+        if (e.key === 'v' || e.key === 'V') { setViewMode(viewMode === 'all' ? 'slide' : 'all'); return; }
         if (e.key === 'f' || e.key === 'F') { toggleFullscreen(); return; }
 
         if (document.body.classList.contains('view-all') || document.body.classList.contains('doc-mode')) return;
@@ -2692,11 +2738,15 @@
       });
 
       // Init from URL hash if present
-      if ((location.hash || '') === '#doc') {
+      const initHash = location.hash || '';
+      if (initHash === '#doc') {
         updateIndicators(0);
-        setDocMode(true);
+        setViewMode('doc', true);
+      } else if (initHash === '#all') {
+        updateIndicators(0);
+        setViewMode('all', true);
       } else {
-        const match = (location.hash || '').match(/^#slide-(\d+)$/);
+        const match = initHash.match(/^#slide-(\d+)$/);
         const initial = match ? parseInt(match[1], 10) - 1 : 0;
         goTo(Number.isFinite(initial) ? initial : 0);
       }
