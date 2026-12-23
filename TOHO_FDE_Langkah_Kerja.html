@@ -510,6 +510,34 @@
       font-size: 14.5px; line-height: 1.52;
     }
 
+    /* Gantt Chart Card */
+    .gantt-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-top: 4px solid var(--gold); border-radius: var(--radius);
+      padding: 18px 20px; box-shadow: var(--shadow);
+    }
+    .gantt-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap; margin-bottom: 12px;
+    }
+    .gantt-head .card-label { margin-bottom: 0; }
+    .gantt-legend {
+      display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+      font-size: 13.5px; font-weight: 600; color: var(--text-muted);
+    }
+    .gantt-leg-item { display: inline-flex; align-items: center; gap: 6px; }
+    .gantt-swatch { width: 14px; height: 11px; border-radius: 3px; display: inline-block; }
+    .gantt-swatch.gold { background: var(--gold); }
+    .gantt-swatch.green { background: #16a34a; }
+    .gantt-swatch.blue { background: #0284c7; }
+    .gantt-swatch.purple { background: #9333ea; }
+    .gantt-swatch.cond { background: var(--amber-soft); border: 1.5px dashed var(--amber); }
+    .gantt-scroll { overflow-x: auto; }
+    .gantt-svg { display: block; width: 100%; min-width: 880px; height: auto; }
+    body.doc-mode .gantt-scroll { overflow-x: visible; }
+    body.doc-mode .gantt-svg { min-width: 0; width: 100%; }
+    body.doc-mode .gantt-card { box-shadow: none; break-inside: avoid; page-break-inside: avoid; }
+
     code {
       background: var(--bg-subtle); border: 1px solid var(--border);
       padding: 1px 6px; border-radius: 5px; font-size: 14.5px;
@@ -1021,6 +1049,108 @@
           <h1 class="slide-title">Peta Jalan FDE: 30 / 60 / 90 / 180 Hari</h1>
           <p class="slide-subtitle">Setiap Fase Hanya Boleh Berlanjut Jika Bukti Validasi pada Gerbang Keputusan Sebelumnya Terpenuhi</p>
         </header>
+
+        <div class="gantt-card">
+          <div class="gantt-head">
+            <div class="card-label">Gantt Chart Eksekusi FDE (Hari 1–180 &amp; 4 Gerbang Keputusan)</div>
+            <div class="gantt-legend">
+              <span class="gantt-leg-item"><span class="gantt-swatch green"></span>Riset &amp; Pilot</span>
+              <span class="gantt-leg-item"><span class="gantt-swatch gold"></span>Hardware &amp; Deploy</span>
+              <span class="gantt-leg-item"><span class="gantt-swatch purple"></span>Handoff / QA AI</span>
+              <span class="gantt-leg-item"><span class="gantt-swatch blue"></span>After-Sales / SLA</span>
+              <span class="gantt-leg-item"><span class="gantt-swatch cond"></span>Kondisional (Gate 1)</span>
+            </div>
+          </div>
+          <div class="gantt-scroll">
+            <svg class="gantt-svg" viewBox="0 0 1200 326" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gantt Chart Peta Jalan FDE 30 60 90 180 Hari">
+              <!-- Surface -->
+              <rect x="0" y="0" width="1200" height="326" rx="10" fill="var(--bg-subtle)" stroke="var(--border)" stroke-width="1.2"/>
+
+              <!-- Phase Column Headers -->
+              <text x="20" y="34" fill="var(--text-muted)" font-size="13.5" font-weight="800">ALUR KERJA FDE</text>
+
+              <rect x="276" y="12" width="220" height="34" rx="7" fill="var(--gold)"/>
+              <text x="386" y="34" fill="#111111" font-size="14" font-weight="800" text-anchor="middle">Hari 1–30 · Fase 1</text>
+
+              <rect x="504" y="12" width="220" height="34" rx="7" fill="#16a34a"/>
+              <text x="614" y="34" fill="#ffffff" font-size="14" font-weight="800" text-anchor="middle">Hari 31–60 · Fase 2</text>
+
+              <rect x="732" y="12" width="220" height="34" rx="7" fill="#0284c7"/>
+              <text x="842" y="34" fill="#ffffff" font-size="14" font-weight="800" text-anchor="middle">Hari 61–90 · Fase 3</text>
+
+              <rect x="960" y="12" width="224" height="34" rx="7" fill="#7c3aed"/>
+              <text x="1072" y="34" fill="#ffffff" font-size="14" font-weight="800" text-anchor="middle">Hari 91–180 · Fase 4</text>
+
+              <!-- Swimlane Horizontal Dividers -->
+              <line x1="16" y1="58" x2="1184" y2="58" stroke="var(--border-strong)" stroke-width="1.2"/>
+              <line x1="16" y1="102" x2="1184" y2="102" stroke="var(--border)" stroke-width="1"/>
+              <line x1="16" y1="146" x2="1184" y2="146" stroke="var(--border)" stroke-width="1"/>
+              <line x1="16" y1="190" x2="1184" y2="190" stroke="var(--border)" stroke-width="1"/>
+              <line x1="16" y1="234" x2="1184" y2="234" stroke="var(--border)" stroke-width="1"/>
+              <line x1="16" y1="278" x2="1184" y2="278" stroke="var(--border-strong)" stroke-width="1.2"/>
+
+              <!-- Vertical Gate Boundary Guides -->
+              <line x1="500" y1="54" x2="500" y2="286" stroke="var(--gold)" stroke-width="1.5" stroke-dasharray="5 4" opacity="0.7"/>
+              <line x1="728" y1="54" x2="728" y2="286" stroke="var(--gold)" stroke-width="1.5" stroke-dasharray="5 4" opacity="0.7"/>
+              <line x1="956" y1="54" x2="956" y2="286" stroke="var(--gold)" stroke-width="1.5" stroke-dasharray="5 4" opacity="0.7"/>
+              <line x1="1182" y1="54" x2="1182" y2="286" stroke="var(--gold)" stroke-width="1.5" stroke-dasharray="5 4" opacity="0.7"/>
+
+              <!-- Row 1: Audit ECU & Kebun Lae -->
+              <text x="20" y="85" fill="var(--text)" font-size="14" font-weight="700">1. Audit ECU &amp; Kebun Lae</text>
+              <rect x="280" y="66" width="214" height="28" rx="6" fill="#16a34a"/>
+              <text x="387" y="85" fill="#ffffff" font-size="12.5" font-weight="700" text-anchor="middle">Audit ECU + Survei Kebun Lae</text>
+              <rect x="964" y="66" width="168" height="28" rx="6" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="1.5" stroke-dasharray="5 3"/>
+              <text x="1048" y="85" fill="var(--amber)" font-size="12.5" font-weight="800" text-anchor="middle">Mini-Pilot Lae (Jika Go)</text>
+
+              <!-- Row 2: Hardware, Kalibrasi & IMU -->
+              <text x="20" y="129" fill="var(--text)" font-size="14" font-weight="700">2. Hardware, Kalibrasi &amp; IMU</text>
+              <rect x="424" y="110" width="298" height="28" rx="6" fill="var(--gold)"/>
+              <text x="573" y="129" fill="#111111" font-size="12.5" font-weight="800" text-anchor="middle">Rakit &amp; Bench-Test 5 Unit + SOP &amp; BOM</text>
+              <rect x="736" y="110" width="214" height="28" rx="6" fill="var(--gold)"/>
+              <text x="843" y="129" fill="#111111" font-size="12.5" font-weight="800" text-anchor="middle">Uji IMU Jalan / Compactor</text>
+
+              <!-- Row 3: Handoff & QA ke AI (BE/FE) -->
+              <text x="20" y="173" fill="var(--text)" font-size="14" font-weight="700">3. Handoff &amp; QA AI (BE/FE)</text>
+              <rect x="352" y="154" width="142" height="28" rx="6" fill="#9333ea"/>
+              <text x="423" y="173" fill="#ffffff" font-size="12.5" font-weight="700" text-anchor="middle">Kontrak Payload</text>
+              <rect x="508" y="154" width="214" height="28" rx="6" fill="#9333ea"/>
+              <text x="615" y="173" fill="#ffffff" font-size="12.5" font-weight="700" text-anchor="middle">E2E Test AI (Alert &amp; Excel)</text>
+              <rect x="736" y="154" width="214" height="28" rx="6" fill="#9333ea"/>
+              <text x="843" y="173" fill="#ffffff" font-size="12.5" font-weight="700" text-anchor="middle">Field QA + Cek OpenAPI</text>
+
+              <!-- Row 4: Pilot A & Komersialisasi -->
+              <text x="20" y="217" fill="var(--text)" font-size="14" font-weight="700">4. Pilot A &amp; Komersialisasi</text>
+              <rect x="316" y="198" width="178" height="28" rx="6" fill="#16a34a"/>
+              <text x="405" y="217" fill="#ffffff" font-size="12.5" font-weight="700" text-anchor="middle">Kunci MoU Pilot A</text>
+              <rect x="736" y="198" width="214" height="28" rx="6" fill="#16a34a"/>
+              <text x="843" y="217" fill="#ffffff" font-size="12.5" font-weight="700" text-anchor="middle">Eksekusi Pilot A (3–5 Unit)</text>
+              <rect x="964" y="198" width="214" height="28" rx="6" fill="var(--gold)"/>
+              <text x="1071" y="217" fill="#111111" font-size="12.5" font-weight="800" text-anchor="middle">Deploy + PoC Enterprise</text>
+
+              <!-- Row 5: After-Sales & SLA -->
+              <text x="20" y="261" fill="var(--text)" font-size="14" font-weight="700">5. After-Sales &amp; SLA Proaktif</text>
+              <rect x="600" y="242" width="122" height="28" rx="6" fill="#0284c7"/>
+              <text x="661" y="261" fill="#ffffff" font-size="12.5" font-weight="700" text-anchor="middle">SOP &amp; BAST</text>
+              <rect x="964" y="242" width="214" height="28" rx="6" fill="#0284c7"/>
+              <text x="1071" y="261" fill="#ffffff" font-size="12.5" font-weight="700" text-anchor="middle">Heartbeat &amp; SLA &lt; 4 Jam</text>
+
+              <!-- Bottom Gate Milestones Strip -->
+              <text x="20" y="308" fill="var(--gold)" font-size="13.5" font-weight="800">GERBANG KEPUTUSAN (GATE)</text>
+
+              <polygon points="500,270 508,278 500,286 492,278" fill="var(--gold)"/>
+              <text x="386" y="308" fill="var(--text)" font-size="12.5" font-weight="700" text-anchor="middle">Gate 1 (H30): ECU + MoU + Lae</text>
+
+              <polygon points="728,270 736,278 728,286 720,278" fill="var(--gold)"/>
+              <text x="614" y="308" fill="var(--text)" font-size="12.5" font-weight="700" text-anchor="middle">Gate 2 (H60): 5 Unit + AI Siap</text>
+
+              <polygon points="956,270 964,278 956,286 948,278" fill="var(--gold)"/>
+              <text x="842" y="308" fill="var(--text)" font-size="12.5" font-weight="700" text-anchor="middle">Gate 3 (H90): Pilot A + ROI</text>
+
+              <polygon points="1182,270 1190,278 1182,286 1174,278" fill="var(--gold)"/>
+              <text x="1072" y="308" fill="var(--text)" font-size="12.5" font-weight="700" text-anchor="middle">Gate 4 (H180): Skala &amp; SLA</text>
+            </svg>
+          </div>
+        </div>
 
         <div class="four-col">
           <div class="stage-card">
